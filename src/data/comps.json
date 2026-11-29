@@ -1,7 +1,7 @@
 {
   "set": 18,
   "patch": null,
-  "updatedAt": "2026-11-29T23:17:26.870Z",
+  "updatedAt": "2026-11-29T23:29:06.430Z",
   "matches": 120,
   "comps": [
     {
@@ -23,6 +23,8 @@
       "units": [
         {
           "id": "DA_18_Yorick",
+          "name_en": "Yorick",
+          "name_de": "Yorick",
           "count": 15,
           "items": [
             "DA_TacticiansCape"
@@ -30,6 +32,8 @@
         },
         {
           "id": "DA_18_Rengar",
+          "name_en": "Rengar",
+          "name_de": "Rengar",
           "count": 15,
           "items": [
             "DA_GuinsoosRageblade",
@@ -39,6 +43,8 @@
         },
         {
           "id": "DA_Vi18",
+          "name_en": "Vi",
+          "name_de": "Vi",
           "count": 15,
           "items": [
             "DA_WarmogsArmor",
@@ -48,6 +54,8 @@
         },
         {
           "id": "DA_18_MasterYi_AD",
+          "name_en": "Master Yi",
+          "name_de": "Master Yi",
           "count": 15,
           "items": [
             "DA_GuinsoosRageblade",
@@ -57,6 +65,8 @@
         },
         {
           "id": "DA_KogMaw18_AD",
+          "name_en": "Kog'Maw",
+          "name_de": "Kog'Maw",
           "count": 15,
           "items": [
             "DA_SpearOfShojin",
@@ -66,6 +76,8 @@
         },
         {
           "id": "DA_18_Sett",
+          "name_en": "Sett",
+          "name_de": "Sett",
           "count": 14,
           "items": [
             "DA_GargoyleStoneplate",
@@ -75,6 +87,8 @@
         },
         {
           "id": "DA_Nidalee18_AP",
+          "name_en": "Nidalee",
+          "name_de": "Nidalee",
           "count": 14,
           "items": [
             "DA_HandOfJustice",
@@ -84,6 +98,8 @@
         },
         {
           "id": "DA_Krug18",
+          "name_en": "Krug",
+          "name_de": "Krugg",
           "count": 11,
           "items": [
             "DA_SpiritVisage",
@@ -93,6 +109,8 @@
         },
         {
           "id": "DA_Taric18",
+          "name_en": "Taric",
+          "name_de": "Taric",
           "count": 2,
           "items": [
             "DA_GargoyleStoneplate",
@@ -122,6 +140,8 @@
       "units": [
         {
           "id": "DA_Krug18",
+          "name_en": "Krug",
+          "name_de": "Krugg",
           "count": 48,
           "items": [
             "DA_GargoyleStoneplate",
@@ -131,6 +151,8 @@
         },
         {
           "id": "DA_Sentinel18",
+          "name_en": "Sentinel",
+          "name_de": "Wächter",
           "count": 48,
           "items": [
             "DA_GargoyleStoneplate",
@@ -140,6 +162,8 @@
         },
         {
           "id": "DA_Taric18",
+          "name_en": "Taric",
+          "name_de": "Taric",
           "count": 48,
           "items": [
             "DA_SteraksGage",
@@ -149,6 +173,8 @@
         },
         {
           "id": "DA_Murkwolf18",
+          "name_en": "Murkwolf",
+          "name_de": "Düsterwolf",
           "count": 47,
           "items": [
             "DA_InfinityEdge",
@@ -158,6 +184,8 @@
         },
         {
           "id": "DA_Brambleback18",
+          "name_en": "Brambleback",
+          "name_de": "Dornenrücken",
           "count": 47,
           "items": [
             "DA_GuinsoosRageblade",
@@ -167,6 +195,8 @@
         },
         {
           "id": "DA_18_Sentry",
+          "name_en": "Pebbles",
+          "name_de": "Kiesel",
           "count": 45,
           "items": [
             "DA_JeweledGauntlet",
@@ -176,6 +206,8 @@
         },
         {
           "id": "DA_18_ElderDragon",
+          "name_en": "Elder Dragon",
+          "name_de": "Ahnendrache",
           "count": 39,
           "items": [
             "DA_LastWhisper",
@@ -185,6 +217,8 @@
         },
         {
           "id": "DA_Scuttlecrab18",
+          "name_en": "Scuttlecrab",
+          "name_de": "Kluftkrabbler",
           "count": 17,
           "items": [
             "DA_ProtectorsVow",
@@ -194,6 +228,8 @@
         },
         {
           "id": "DA_Cinderling18",
+          "name_en": "Cinderling",
+          "name_de": "Zunderling",
           "count": 10,
           "items": [
             "DA_GuinsoosRageblade",
@@ -224,6 +260,8 @@
       "units": [
         {
           "id": "DA_18_Alistar",
+          "name_en": "Alistar",
+          "name_de": "Alistar",
           "count": 15,
           "items": [
             "DA_BrambleVest",
@@ -233,6 +271,8 @@
         },
         {
           "id": "DA_18_Hecarim",
+          "name_en": "Hecarim",
+          "name_de": "Hecarim",
           "count": 15,
           "items": [
             "DA_DragonsClaw",
@@ -242,6 +282,8 @@
         },
         {
           "id": "DA_18_Ivern",
+          "name_en": "Ivern",
+          "name_de": "Ivern",
           "count": 15,
           "items": [
             "DA_SpearOfShojin",
@@ -251,6 +293,8 @@
         },
         {
           "id": "DA_18_Ornn",
+          "name_en": "Ornn",
+          "name_de": "Ornn",
           "count": 13,
           "items": [
             "DA_TacticiansCrown"
@@ -258,6 +302,8 @@
         },
         {
           "id": "DA_18_Ezreal",
+          "name_en": "Ezreal",
+          "name_de": "Ezreal",
           "count": 13,
           "items": [
             "DA_LastWhisper",
@@ -267,6 +313,8 @@
         },
         {
           "id": "DA_18_LeBlanc",
+          "name_en": "LeBlanc",
+          "name_de": "LeBlanc",
           "count": 9,
           "items": [
             "DA_VoidStaff",
@@ -276,11 +324,15 @@
         },
         {
           "id": "DA_18_Xayah",
+          "name_en": "Xayah",
+          "name_de": "Xayah",
           "count": 8,
           "items": []
         },
         {
           "id": "DA_Lux18_Base",
+          "name_en": "Lux",
+          "name_de": "Lux",
           "count": 7,
           "items": [
             "DA_SpearOfShojin",
@@ -290,6 +342,8 @@
         },
         {
           "id": "DA_18_Kennen",
+          "name_en": "Kennen",
+          "name_de": "Kennen",
           "count": 5,
           "items": [
             "DA_EdgeOfNight",
@@ -320,6 +374,8 @@
       "units": [
         {
           "id": "DA_Krug18",
+          "name_en": "Krug",
+          "name_de": "Krugg",
           "count": 13,
           "items": [
             "DA_Evenshroud",
@@ -329,6 +385,8 @@
         },
         {
           "id": "DA_18_Zyra",
+          "name_en": "Zyra",
+          "name_de": "Zyra",
           "count": 13,
           "items": [
             "DA_SpearOfShojin",
@@ -338,6 +396,8 @@
         },
         {
           "id": "DA_18_Xayah",
+          "name_en": "Xayah",
+          "name_de": "Xayah",
           "count": 10,
           "items": [
             "DA_LastWhisper",
@@ -346,6 +406,8 @@
         },
         {
           "id": "DA_CrimsonRaptor18",
+          "name_en": "Mama Beak",
+          "name_de": "Mama Schnabel",
           "count": 10,
           "items": [
             "DA_GuinsoosRageblade",
@@ -355,6 +417,8 @@
         },
         {
           "id": "DA_18_Hecarim",
+          "name_en": "Hecarim",
+          "name_de": "Hecarim",
           "count": 10,
           "items": [
             "DA_ProtectorsVow",
@@ -364,6 +428,8 @@
         },
         {
           "id": "DA_18_Alistar",
+          "name_en": "Alistar",
+          "name_de": "Alistar",
           "count": 10,
           "items": [
             "DA_BrambleVest"
@@ -371,6 +437,8 @@
         },
         {
           "id": "DA_Sentinel18",
+          "name_en": "Sentinel",
+          "name_de": "Wächter",
           "count": 10,
           "items": [
             "DA_ThiefsGloves",
@@ -380,11 +448,15 @@
         },
         {
           "id": "DA_Fiddlesticks18",
+          "name_en": "Fiddlesticks",
+          "name_de": "Fiddlesticks",
           "count": 3,
           "items": []
         },
         {
           "id": "DA_18_Rakan",
+          "name_en": "Rakan",
+          "name_de": "Rakan",
           "count": 3,
           "items": []
         }
@@ -411,6 +483,8 @@
       "units": [
         {
           "id": "DA_18_Zyra",
+          "name_en": "Zyra",
+          "name_de": "Zyra",
           "count": 15,
           "items": [
             "DA_VoidStaff",
@@ -420,6 +494,8 @@
         },
         {
           "id": "DA_Taric18",
+          "name_en": "Taric",
+          "name_de": "Taric",
           "count": 15,
           "items": [
             "DA_Crownguard",
@@ -429,11 +505,15 @@
         },
         {
           "id": "DA_18_Rakan",
+          "name_en": "Rakan",
+          "name_de": "Rakan",
           "count": 14,
           "items": []
         },
         {
           "id": "DA_18_Lillia",
+          "name_en": "Lillia",
+          "name_de": "Lillia",
           "count": 13,
           "items": [
             "DA_GargoyleStoneplate",
@@ -443,6 +523,8 @@
         },
         {
           "id": "DA_18_Ahri",
+          "name_en": "Ahri",
+          "name_de": "Ahri",
           "count": 13,
           "items": [
             "DA_JeweledGauntlet",
@@ -452,11 +534,15 @@
         },
         {
           "id": "DA_18_Yorick",
+          "name_en": "Yorick",
+          "name_de": "Yorick",
           "count": 13,
           "items": []
         },
         {
           "id": "DA_Fiddlesticks18",
+          "name_en": "Fiddlesticks",
+          "name_de": "Fiddlesticks",
           "count": 13,
           "items": [
             "DA_DragonsClaw",
@@ -466,6 +552,8 @@
         },
         {
           "id": "DA_18_Sett",
+          "name_en": "Sett",
+          "name_de": "Sett",
           "count": 13,
           "items": [
             "DA_WarmogsArmor",
@@ -475,6 +563,8 @@
         },
         {
           "id": "DA_18_Diana",
+          "name_en": "Diana",
+          "name_de": "Diana",
           "count": 2,
           "items": [
             "DA_IonicSpark"
@@ -503,6 +593,8 @@
       "units": [
         {
           "id": "DA_Fiddlesticks18",
+          "name_en": "Fiddlesticks",
+          "name_de": "Fiddlesticks",
           "count": 12,
           "items": [
             "DA_SunfireCape",
@@ -512,6 +604,8 @@
         },
         {
           "id": "DA_18_Soraka",
+          "name_en": "Soraka",
+          "name_de": "Soraka",
           "count": 12,
           "items": [
             "DA_RabadonsDeathcap",
@@ -521,6 +615,8 @@
         },
         {
           "id": "DA_18_Ezreal",
+          "name_en": "Ezreal",
+          "name_de": "Ezreal",
           "count": 11,
           "items": [
             "DA_Deathblade",
@@ -530,6 +626,8 @@
         },
         {
           "id": "DA_18_Kennen",
+          "name_en": "Kennen",
+          "name_de": "Kennen",
           "count": 7,
           "items": [
             "DA_HandOfJustice",
@@ -539,6 +637,8 @@
         },
         {
           "id": "DA_18_Azir",
+          "name_en": "Azir",
+          "name_de": "Azir",
           "count": 6,
           "items": [
             "DA_GuinsoosRageblade",
@@ -548,6 +648,8 @@
         },
         {
           "id": "DA_Amumu18",
+          "name_en": "Amumu",
+          "name_de": "Amumu",
           "count": 5,
           "items": [
             "DA_GargoyleStoneplate"
@@ -555,6 +657,8 @@
         },
         {
           "id": "DA_18_Yunara",
+          "name_en": "Yunara",
+          "name_de": "Yunara",
           "count": 5,
           "items": [
             "DA_SpearOfShojin",
@@ -564,11 +668,15 @@
         },
         {
           "id": "DA_18_Alistar",
+          "name_en": "Alistar",
+          "name_de": "Alistar",
           "count": 4,
           "items": []
         },
         {
           "id": "DA_18_Ornn",
+          "name_en": "Ornn",
+          "name_de": "Ornn",
           "count": 4,
           "items": [
             "DA_GargoyleStoneplate",
@@ -598,6 +706,8 @@
       "units": [
         {
           "id": "DA_Lux18_Base",
+          "name_en": "Lux",
+          "name_de": "Lux",
           "count": 27,
           "items": [
             "DA_JeweledGauntlet",
@@ -607,6 +717,8 @@
         },
         {
           "id": "DA_18_Ivern",
+          "name_en": "Ivern",
+          "name_de": "Ivern",
           "count": 25,
           "items": [
             "DA_SpearOfShojin",
@@ -616,6 +728,8 @@
         },
         {
           "id": "DA_Taric18",
+          "name_en": "Taric",
+          "name_de": "Taric",
           "count": 21,
           "items": [
             "DA_AdaptiveHelm",
@@ -625,6 +739,8 @@
         },
         {
           "id": "DA_Amumu18",
+          "name_en": "Amumu",
+          "name_de": "Amumu",
           "count": 18,
           "items": [
             "DA_GargoyleStoneplate",
@@ -634,6 +750,8 @@
         },
         {
           "id": "DA_18_Maokai",
+          "name_en": "Maokai",
+          "name_de": "Maokai",
           "count": 17,
           "items": [
             "DA_WarmogsArmor",
@@ -643,6 +761,8 @@
         },
         {
           "id": "DA_Sentinel18",
+          "name_en": "Sentinel",
+          "name_de": "Wächter",
           "count": 15,
           "items": [
             "DA_ProtectorsVow",
@@ -652,6 +772,8 @@
         },
         {
           "id": "DA_18_Kennen",
+          "name_en": "Kennen",
+          "name_de": "Kennen",
           "count": 12,
           "items": [
             "DA_HandOfJustice",
@@ -661,6 +783,8 @@
         },
         {
           "id": "DA_Draven18",
+          "name_en": "Draven",
+          "name_de": "Draven",
           "count": 11,
           "items": [
             "DA_GuinsoosRageblade",
@@ -670,6 +794,8 @@
         },
         {
           "id": "DA_18_Alune",
+          "name_en": "Alune",
+          "name_de": "Alune",
           "count": 11,
           "items": [
             "DA_SpearOfShojin",
@@ -700,6 +826,8 @@
       "units": [
         {
           "id": "DA_18_Ivern",
+          "name_en": "Ivern",
+          "name_de": "Ivern",
           "count": 16,
           "items": [
             "DA_SpearOfShojin",
@@ -709,6 +837,8 @@
         },
         {
           "id": "DA_Taric18",
+          "name_en": "Taric",
+          "name_de": "Taric",
           "count": 16,
           "items": [
             "DA_Artifact_Hullcrusher",
@@ -718,6 +848,8 @@
         },
         {
           "id": "DA_Fiddlesticks18",
+          "name_en": "Fiddlesticks",
+          "name_de": "Fiddlesticks",
           "count": 11,
           "items": [
             "DA_SpiritVisage",
@@ -727,6 +859,8 @@
         },
         {
           "id": "DA_Sentinel18",
+          "name_en": "Sentinel",
+          "name_de": "Wächter",
           "count": 10,
           "items": [
             "DA_GargoyleStoneplate",
@@ -736,11 +870,15 @@
         },
         {
           "id": "DA_18_Diana",
+          "name_en": "Diana",
+          "name_de": "Diana",
           "count": 9,
           "items": []
         },
         {
           "id": "DA_18_Lillia",
+          "name_en": "Lillia",
+          "name_de": "Lillia",
           "count": 9,
           "items": [
             "DA_SpiritVisage",
@@ -750,6 +888,8 @@
         },
         {
           "id": "DA_18_Alune",
+          "name_en": "Alune",
+          "name_de": "Alune",
           "count": 9,
           "items": [
             "DA_JeweledGauntlet",
@@ -759,11 +899,15 @@
         },
         {
           "id": "DA_18_Rakan",
+          "name_en": "Rakan",
+          "name_de": "Rakan",
           "count": 8,
           "items": []
         },
         {
           "id": "DA_18_Morgana",
+          "name_en": "Morgana",
+          "name_de": "Morgana",
           "count": 8,
           "items": [
             "DA_VoidStaff",
@@ -790,6 +934,8 @@
       "units": [
         {
           "id": "DA_18_Leona",
+          "name_en": "Leona",
+          "name_de": "Leona",
           "count": 58,
           "items": [
             "DA_WarmogsArmor",
@@ -799,6 +945,8 @@
         },
         {
           "id": "DA_18_Sejuani",
+          "name_en": "Sejuani",
+          "name_de": "Sejuani",
           "count": 58,
           "items": [
             "DA_GargoyleStoneplate",
@@ -808,6 +956,8 @@
         },
         {
           "id": "DA_18_Kayle",
+          "name_en": "Kayle",
+          "name_de": "Kayle",
           "count": 58,
           "items": [
             "DA_GuinsoosRageblade",
@@ -817,6 +967,8 @@
         },
         {
           "id": "DA_Karma18",
+          "name_en": "Karma",
+          "name_de": "Karma",
           "count": 36,
           "items": [
             "DA_BlueBuff",
@@ -826,6 +978,8 @@
         },
         {
           "id": "DA_18_Yorick",
+          "name_en": "Yorick",
+          "name_de": "Yorick",
           "count": 36,
           "items": [
             "DA_WarmogsArmor",
@@ -835,6 +989,8 @@
         },
         {
           "id": "DA_18_Yunara",
+          "name_en": "Yunara",
+          "name_de": "Yunara",
           "count": 36,
           "items": [
             "DA_SpearOfShojin",
@@ -844,6 +1000,8 @@
         },
         {
           "id": "DA_18_LeBlanc",
+          "name_en": "LeBlanc",
+          "name_de": "LeBlanc",
           "count": 32,
           "items": [
             "DA_VoidStaff",
@@ -853,6 +1011,8 @@
         },
         {
           "id": "DA_18_Azir",
+          "name_en": "Azir",
+          "name_de": "Azir",
           "count": 22,
           "items": [
             "DA_VoidStaff",
@@ -862,6 +1022,8 @@
         },
         {
           "id": "DA_18_Ornn",
+          "name_en": "Ornn",
+          "name_de": "Ornn",
           "count": 22,
           "items": [
             "DA_GargoyleStoneplate",
@@ -888,6 +1050,8 @@
       "units": [
         {
           "id": "DA_18_Morgana",
+          "name_en": "Morgana",
+          "name_de": "Morgana",
           "count": 23,
           "items": [
             "DA_VoidStaff",
@@ -897,6 +1061,8 @@
         },
         {
           "id": "DA_Sentinel18",
+          "name_en": "Sentinel",
+          "name_de": "Wächter",
           "count": 22,
           "items": [
             "DA_ProtectorsVow",
@@ -906,6 +1072,8 @@
         },
         {
           "id": "DA_18_Hecarim",
+          "name_en": "Hecarim",
+          "name_de": "Hecarim",
           "count": 20,
           "items": [
             "DA_SteadfastHeart",
@@ -915,6 +1083,8 @@
         },
         {
           "id": "DA_18_Teemo",
+          "name_en": "Teemo",
+          "name_de": "Teemo",
           "count": 17,
           "items": [
             "DA_JeweledGauntlet",
@@ -924,6 +1094,8 @@
         },
         {
           "id": "DA_18_Alistar",
+          "name_en": "Alistar",
+          "name_de": "Alistar",
           "count": 17,
           "items": [
             "DA_GargoyleStoneplate",
@@ -933,6 +1105,8 @@
         },
         {
           "id": "DA_18_Kobuko",
+          "name_en": "Kobuko",
+          "name_de": "Kobuko",
           "count": 17,
           "items": [
             "DA_WarmogsArmor",
@@ -942,6 +1116,8 @@
         },
         {
           "id": "DA_18_LeBlanc",
+          "name_en": "LeBlanc",
+          "name_de": "LeBlanc",
           "count": 17,
           "items": [
             "DA_SpearOfShojin",
@@ -951,6 +1127,8 @@
         },
         {
           "id": "DA_18_Veigar",
+          "name_en": "Veigar",
+          "name_de": "Veigar",
           "count": 16,
           "items": [
             "DA_VoidStaff",
@@ -960,6 +1138,8 @@
         },
         {
           "id": "DA_18_Sentry",
+          "name_en": "Pebbles",
+          "name_de": "Kiesel",
           "count": 7,
           "items": []
         }
@@ -986,6 +1166,8 @@
       "units": [
         {
           "id": "DA_Fiddlesticks18",
+          "name_en": "Fiddlesticks",
+          "name_de": "Fiddlesticks",
           "count": 13,
           "items": [
             "DA_SpiritVisage",
@@ -995,6 +1177,8 @@
         },
         {
           "id": "DA_18_Zyra",
+          "name_en": "Zyra",
+          "name_de": "Zyra",
           "count": 13,
           "items": [
             "DA_VoidStaff",
@@ -1004,11 +1188,15 @@
         },
         {
           "id": "DA_18_Veigar",
+          "name_en": "Veigar",
+          "name_de": "Veigar",
           "count": 11,
           "items": []
         },
         {
           "id": "DA_18_Azir",
+          "name_en": "Azir",
+          "name_de": "Azir",
           "count": 11,
           "items": [
             "DA_GuinsoosRageblade",
@@ -1018,6 +1206,8 @@
         },
         {
           "id": "DA_18_Rammus",
+          "name_en": "Rammus",
+          "name_de": "Rammus",
           "count": 11,
           "items": [
             "DA_GargoyleStoneplate",
@@ -1027,11 +1217,15 @@
         },
         {
           "id": "DA_18_Teemo",
+          "name_en": "Teemo",
+          "name_de": "Teemo",
           "count": 11,
           "items": []
         },
         {
           "id": "DA_18_Soraka",
+          "name_en": "Soraka",
+          "name_de": "Soraka",
           "count": 11,
           "items": [
             "DA_AdaptiveHelm",
@@ -1041,6 +1235,8 @@
         },
         {
           "id": "DA_18_Kennen",
+          "name_en": "Kennen",
+          "name_de": "Kennen",
           "count": 2,
           "items": [
             "DA_ThiefsGloves",
@@ -1050,6 +1246,8 @@
         },
         {
           "id": "DA_18_Ezreal",
+          "name_en": "Ezreal",
+          "name_de": "Ezreal",
           "count": 2,
           "items": [
             "DA_ThiefsGloves",
@@ -1080,6 +1278,8 @@
       "units": [
         {
           "id": "DA_18_Ivern",
+          "name_en": "Ivern",
+          "name_de": "Ivern",
           "count": 55,
           "items": [
             "DA_SpearOfShojin",
@@ -1089,6 +1289,8 @@
         },
         {
           "id": "DA_18_Maokai",
+          "name_en": "Maokai",
+          "name_de": "Maokai",
           "count": 53,
           "items": [
             "DA_GargoyleStoneplate",
@@ -1098,6 +1300,8 @@
         },
         {
           "id": "DA_Amumu18",
+          "name_en": "Amumu",
+          "name_de": "Amumu",
           "count": 45,
           "items": [
             "DA_Crownguard",
@@ -1107,6 +1311,8 @@
         },
         {
           "id": "DA_18_Kennen",
+          "name_en": "Kennen",
+          "name_de": "Kennen",
           "count": 39,
           "items": [
             "DA_EdgeOfNight",
@@ -1116,6 +1322,8 @@
         },
         {
           "id": "DA_Taric18",
+          "name_en": "Taric",
+          "name_de": "Taric",
           "count": 38,
           "items": [
             "DA_GargoyleStoneplate",
@@ -1125,6 +1333,8 @@
         },
         {
           "id": "DA_Draven18",
+          "name_en": "Draven",
+          "name_de": "Draven",
           "count": 36,
           "items": [
             "DA_GuinsoosRageblade",
@@ -1134,6 +1344,8 @@
         },
         {
           "id": "DA_Sentinel18",
+          "name_en": "Sentinel",
+          "name_de": "Wächter",
           "count": 21,
           "items": [
             "DA_WarmogsArmor",
@@ -1143,6 +1355,8 @@
         },
         {
           "id": "DA_18_Ezreal",
+          "name_en": "Ezreal",
+          "name_de": "Ezreal",
           "count": 21,
           "items": [
             "DA_LastWhisper",
@@ -1152,6 +1366,8 @@
         },
         {
           "id": "DA_18_ElderDragon",
+          "name_en": "Elder Dragon",
+          "name_de": "Ahnendrache",
           "count": 19,
           "items": [
             "DA_InfinityEdge",
@@ -1182,6 +1398,8 @@
       "units": [
         {
           "id": "DA_18_Alistar",
+          "name_en": "Alistar",
+          "name_de": "Alistar",
           "count": 14,
           "items": [
             "DA_ThiefsGloves",
@@ -1191,6 +1409,8 @@
         },
         {
           "id": "DA_Fiddlesticks18",
+          "name_en": "Fiddlesticks",
+          "name_de": "Fiddlesticks",
           "count": 14,
           "items": [
             "DA_SpiritVisage",
@@ -1200,6 +1420,8 @@
         },
         {
           "id": "DA_18_Soraka",
+          "name_en": "Soraka",
+          "name_de": "Soraka",
           "count": 14,
           "items": [
             "DA_RabadonsDeathcap",
@@ -1209,6 +1431,8 @@
         },
         {
           "id": "DA_18_Ezreal",
+          "name_en": "Ezreal",
+          "name_de": "Ezreal",
           "count": 14,
           "items": [
             "DA_LastWhisper",
@@ -1218,6 +1442,8 @@
         },
         {
           "id": "DA_18_Hecarim",
+          "name_en": "Hecarim",
+          "name_de": "Hecarim",
           "count": 13,
           "items": [
             "DA_GargoyleStoneplate",
@@ -1227,11 +1453,15 @@
         },
         {
           "id": "DA_18_Ornn",
+          "name_en": "Ornn",
+          "name_de": "Ornn",
           "count": 13,
           "items": []
         },
         {
           "id": "DA_18_LeBlanc",
+          "name_en": "LeBlanc",
+          "name_de": "LeBlanc",
           "count": 9,
           "items": [
             "DA_EdgeOfNight",
@@ -1240,6 +1470,8 @@
         },
         {
           "id": "DA_18_Ivern",
+          "name_en": "Ivern",
+          "name_de": "Ivern",
           "count": 4,
           "items": [
             "DA_RedBuff"
@@ -1247,6 +1479,8 @@
         },
         {
           "id": "DA_18_Kennen",
+          "name_en": "Kennen",
+          "name_de": "Kennen",
           "count": 3,
           "items": [
             "DA_Morellonomicon",
@@ -1276,6 +1510,8 @@
       "units": [
         {
           "id": "DA_18_Alistar",
+          "name_en": "Alistar",
+          "name_de": "Alistar",
           "count": 11,
           "items": [
             "DA_WarmogsArmor",
@@ -1285,6 +1521,8 @@
         },
         {
           "id": "DA_Lux18_Base",
+          "name_en": "Lux",
+          "name_de": "Lux",
           "count": 11,
           "items": [
             "DA_SpearOfShojin",
@@ -1294,6 +1532,8 @@
         },
         {
           "id": "DA_18_Hecarim",
+          "name_en": "Hecarim",
+          "name_de": "Hecarim",
           "count": 9,
           "items": [
             "DA_Crownguard",
@@ -1303,6 +1543,8 @@
         },
         {
           "id": "DA_18_Ornn",
+          "name_en": "Ornn",
+          "name_de": "Ornn",
           "count": 9,
           "items": [
             "DA_ThiefsGloves",
@@ -1312,6 +1554,8 @@
         },
         {
           "id": "DA_18_Ezreal",
+          "name_en": "Ezreal",
+          "name_de": "Ezreal",
           "count": 9,
           "items": [
             "DA_LastWhisper",
@@ -1321,11 +1565,15 @@
         },
         {
           "id": "DA_18_LeBlanc",
+          "name_en": "LeBlanc",
+          "name_de": "LeBlanc",
           "count": 6,
           "items": []
         },
         {
           "id": "DA_18_Xayah",
+          "name_en": "Xayah",
+          "name_de": "Xayah",
           "count": 6,
           "items": [
             "DA_KrakensFury",
@@ -1334,6 +1582,8 @@
         },
         {
           "id": "DA_18_Lillia",
+          "name_en": "Lillia",
+          "name_de": "Lillia",
           "count": 6,
           "items": [
             "DA_ProtectorsVow",
@@ -1343,6 +1593,8 @@
         },
         {
           "id": "DA_18_Aphelios",
+          "name_en": "Aphelios",
+          "name_de": "Aphelios",
           "count": 4,
           "items": [
             "DA_GuinsoosRageblade",
@@ -1368,6 +1620,8 @@
       "units": [
         {
           "id": "DA_KogMaw18_AD",
+          "name_en": "Kog'Maw",
+          "name_de": "Kog'Maw",
           "count": 39,
           "items": [
             "DA_RedBuff",
@@ -1377,6 +1631,8 @@
         },
         {
           "id": "DA_Nidalee18_AP",
+          "name_en": "Nidalee",
+          "name_de": "Nidalee",
           "count": 39,
           "items": [
             "DA_SteraksGage",
@@ -1386,6 +1642,8 @@
         },
         {
           "id": "DA_Sentinel18",
+          "name_en": "Sentinel",
+          "name_de": "Wächter",
           "count": 38,
           "items": [
             "DA_GargoyleStoneplate",
@@ -1395,6 +1653,8 @@
         },
         {
           "id": "DA_Amumu18",
+          "name_en": "Amumu",
+          "name_de": "Amumu",
           "count": 38,
           "items": [
             "DA_WarmogsArmor",
@@ -1404,11 +1664,15 @@
         },
         {
           "id": "DA_18_Rakan",
+          "name_en": "Rakan",
+          "name_de": "Rakan",
           "count": 26,
           "items": []
         },
         {
           "id": "DA_18_Shen",
+          "name_en": "Shen",
+          "name_de": "Shen",
           "count": 24,
           "items": [
             "DA_ThiefsGloves",
@@ -1418,6 +1682,8 @@
         },
         {
           "id": "DA_18_Sivir",
+          "name_en": "Sivir",
+          "name_de": "Sivir",
           "count": 24,
           "items": [
             "DA_InfinityEdge",
@@ -1427,6 +1693,8 @@
         },
         {
           "id": "DA_18_Lillia",
+          "name_en": "Lillia",
+          "name_de": "Lillia",
           "count": 24,
           "items": [
             "DA_ProtectorsVow",
@@ -1436,6 +1704,8 @@
         },
         {
           "id": "DA_18_Diana",
+          "name_en": "Diana",
+          "name_de": "Diana",
           "count": 15,
           "items": [
             "DA_HextechGunblade"
@@ -1464,6 +1734,8 @@
       "units": [
         {
           "id": "DA_Brambleback18",
+          "name_en": "Brambleback",
+          "name_de": "Dornenrücken",
           "count": 39,
           "items": [
             "DA_GuinsoosRageblade",
@@ -1473,6 +1745,8 @@
         },
         {
           "id": "DA_Murkwolf18",
+          "name_en": "Murkwolf",
+          "name_de": "Düsterwolf",
           "count": 37,
           "items": [
             "DA_Deathblade",
@@ -1482,6 +1756,8 @@
         },
         {
           "id": "DA_Sentinel18",
+          "name_en": "Sentinel",
+          "name_de": "Wächter",
           "count": 37,
           "items": [
             "DA_AdaptiveHelm",
@@ -1491,6 +1767,8 @@
         },
         {
           "id": "DA_18_ElderDragon",
+          "name_en": "Elder Dragon",
+          "name_de": "Ahnendrache",
           "count": 37,
           "items": [
             "DA_InfinityEdge",
@@ -1500,6 +1778,8 @@
         },
         {
           "id": "DA_Krug18",
+          "name_en": "Krug",
+          "name_de": "Krugg",
           "count": 36,
           "items": [
             "DA_GargoyleStoneplate",
@@ -1509,6 +1789,8 @@
         },
         {
           "id": "DA_18_Sentry",
+          "name_en": "Pebbles",
+          "name_de": "Kiesel",
           "count": 31,
           "items": [
             "DA_ArchangelsStaff",
@@ -1518,6 +1800,8 @@
         },
         {
           "id": "DA_18_Sett",
+          "name_en": "Sett",
+          "name_de": "Sett",
           "count": 14,
           "items": [
             "DA_SteraksGage",
@@ -1527,6 +1811,8 @@
         },
         {
           "id": "DA_Scuttlecrab18",
+          "name_en": "Scuttlecrab",
+          "name_de": "Kluftkrabbler",
           "count": 10,
           "items": [
             "DA_IonicSpark",
@@ -1535,6 +1821,8 @@
         },
         {
           "id": "DA_18_Diana",
+          "name_en": "Diana",
+          "name_de": "Diana",
           "count": 7,
           "items": [
             "DA_AdaptiveHelm",
@@ -1561,6 +1849,8 @@
       "units": [
         {
           "id": "DA_18_Ornn",
+          "name_en": "Ornn",
+          "name_de": "Ornn",
           "count": 10,
           "items": [
             "DA_GargoyleStoneplate",
@@ -1570,6 +1860,8 @@
         },
         {
           "id": "DA_18_Veigar",
+          "name_en": "Veigar",
+          "name_de": "Veigar",
           "count": 10,
           "items": [
             "DA_JeweledGauntlet",
@@ -1579,6 +1871,8 @@
         },
         {
           "id": "DA_18_Alistar",
+          "name_en": "Alistar",
+          "name_de": "Alistar",
           "count": 10,
           "items": [
             "DA_ThiefsGloves",
@@ -1588,6 +1882,8 @@
         },
         {
           "id": "DA_18_LeBlanc",
+          "name_en": "LeBlanc",
+          "name_de": "LeBlanc",
           "count": 10,
           "items": [
             "DA_VoidStaff",
@@ -1597,6 +1893,8 @@
         },
         {
           "id": "DA_18_RekSai",
+          "name_en": "Rek'Sai",
+          "name_de": "Rek'Sai",
           "count": 10,
           "items": [
             "DA_WarmogsArmor",
@@ -1606,6 +1904,8 @@
         },
         {
           "id": "DA_18_Cassiopeia",
+          "name_en": "Cassiopeia",
+          "name_de": "Cassiopeia",
           "count": 10,
           "items": [
             "DA_VoidStaff",
@@ -1615,6 +1915,8 @@
         },
         {
           "id": "DA_Fiddlesticks18",
+          "name_en": "Fiddlesticks",
+          "name_de": "Fiddlesticks",
           "count": 10,
           "items": [
             "DA_Crownguard",
@@ -1624,6 +1926,8 @@
         },
         {
           "id": "DA_18_Ahri",
+          "name_en": "Ahri",
+          "name_de": "Ahri",
           "count": 3,
           "items": [
             "DA_SpearOfShojin",
@@ -1633,6 +1937,8 @@
         },
         {
           "id": "DA_Gromp18_AP",
+          "name_en": "Gromp",
+          "name_de": "Gromp",
           "count": 1,
           "items": []
         }
@@ -1659,6 +1965,8 @@
       "units": [
         {
           "id": "DA_Vi18",
+          "name_en": "Vi",
+          "name_de": "Vi",
           "count": 12,
           "items": [
             "DA_BrambleVest",
@@ -1668,6 +1976,8 @@
         },
         {
           "id": "DA_Amumu18",
+          "name_en": "Amumu",
+          "name_de": "Amumu",
           "count": 12,
           "items": [
             "DA_GargoyleStoneplate",
@@ -1677,6 +1987,8 @@
         },
         {
           "id": "DA_18_Maokai",
+          "name_en": "Maokai",
+          "name_de": "Maokai",
           "count": 12,
           "items": [
             "DA_AdaptiveHelm",
@@ -1686,11 +1998,15 @@
         },
         {
           "id": "DA_18_Rakan",
+          "name_en": "Rakan",
+          "name_de": "Rakan",
           "count": 10,
           "items": []
         },
         {
           "id": "DA_Scuttlecrab18",
+          "name_en": "Scuttlecrab",
+          "name_de": "Kluftkrabbler",
           "count": 9,
           "items": [
             "DA_WarmogsArmor",
@@ -1700,6 +2016,8 @@
         },
         {
           "id": "DA_18_Sivir",
+          "name_en": "Sivir",
+          "name_de": "Sivir",
           "count": 9,
           "items": [
             "DA_InfinityEdge",
@@ -1709,6 +2027,8 @@
         },
         {
           "id": "DA_18_Sejuani",
+          "name_en": "Sejuani",
+          "name_de": "Sejuani",
           "count": 7,
           "items": [
             "DA_Evenshroud",
@@ -1718,11 +2038,15 @@
         },
         {
           "id": "DA_18_Yorick",
+          "name_en": "Yorick",
+          "name_de": "Yorick",
           "count": 5,
           "items": []
         },
         {
           "id": "DA_18_Zyra",
+          "name_en": "Zyra",
+          "name_de": "Zyra",
           "count": 5,
           "items": [
             "DA_ArchangelsStaff",
@@ -1753,6 +2077,8 @@
       "units": [
         {
           "id": "DA_18_Yorick",
+          "name_en": "Yorick",
+          "name_de": "Yorick",
           "count": 16,
           "items": [
             "DA_WarmogsArmor"
@@ -1760,6 +2086,8 @@
         },
         {
           "id": "DA_18_Azir",
+          "name_en": "Azir",
+          "name_de": "Azir",
           "count": 16,
           "items": [
             "DA_GuinsoosRageblade",
@@ -1769,6 +2097,8 @@
         },
         {
           "id": "DA_18_Zyra",
+          "name_en": "Zyra",
+          "name_de": "Zyra",
           "count": 16,
           "items": [
             "DA_VoidStaff",
@@ -1778,6 +2108,8 @@
         },
         {
           "id": "DA_Fiddlesticks18",
+          "name_en": "Fiddlesticks",
+          "name_de": "Fiddlesticks",
           "count": 16,
           "items": [
             "DA_AdaptiveHelm",
@@ -1787,6 +2119,8 @@
         },
         {
           "id": "DA_18_Soraka",
+          "name_en": "Soraka",
+          "name_de": "Soraka",
           "count": 16,
           "items": [
             "DA_RabadonsDeathcap",
@@ -1796,6 +2130,8 @@
         },
         {
           "id": "DA_18_Malphite",
+          "name_en": "Malphite",
+          "name_de": "Malphite",
           "count": 13,
           "items": [
             "DA_GargoyleStoneplate",
@@ -1805,6 +2141,8 @@
         },
         {
           "id": "DA_Amumu18",
+          "name_en": "Amumu",
+          "name_de": "Amumu",
           "count": 11,
           "items": [
             "DA_GargoyleStoneplate",
@@ -1814,6 +2152,8 @@
         },
         {
           "id": "DA_18_Kennen",
+          "name_en": "Kennen",
+          "name_de": "Kennen",
           "count": 5,
           "items": [
             "DA_ThiefsGloves",
@@ -1823,6 +2163,8 @@
         },
         {
           "id": "DA_18_Shen",
+          "name_en": "Shen",
+          "name_de": "Shen",
           "count": 3,
           "items": []
         }
@@ -1849,6 +2191,8 @@
       "units": [
         {
           "id": "DA_Nidalee18_AP",
+          "name_en": "Nidalee",
+          "name_de": "Nidalee",
           "count": 13,
           "items": [
             "DA_GuinsoosRageblade",
@@ -1858,6 +2202,8 @@
         },
         {
           "id": "DA_KogMaw18_AD",
+          "name_en": "Kog'Maw",
+          "name_de": "Kog'Maw",
           "count": 13,
           "items": [
             "DA_RedBuff",
@@ -1867,6 +2213,8 @@
         },
         {
           "id": "DA_Vi18",
+          "name_en": "Vi",
+          "name_de": "Vi",
           "count": 12,
           "items": [
             "DA_GargoyleStoneplate",
@@ -1876,6 +2224,8 @@
         },
         {
           "id": "DA_18_MasterYi_AD",
+          "name_en": "Master Yi",
+          "name_de": "Master Yi",
           "count": 11,
           "items": [
             "DA_GuinsoosRageblade",
@@ -1885,11 +2235,15 @@
         },
         {
           "id": "DA_18_Yorick",
+          "name_en": "Yorick",
+          "name_de": "Yorick",
           "count": 10,
           "items": []
         },
         {
           "id": "DA_18_Sett",
+          "name_en": "Sett",
+          "name_de": "Sett",
           "count": 10,
           "items": [
             "DA_WarmogsArmor",
@@ -1899,6 +2253,8 @@
         },
         {
           "id": "DA_Krug18",
+          "name_en": "Krug",
+          "name_de": "Krugg",
           "count": 9,
           "items": [
             "DA_GargoyleStoneplate",
@@ -1908,11 +2264,15 @@
         },
         {
           "id": "DA_Gromp18_AP",
+          "name_en": "Gromp",
+          "name_de": "Gromp",
           "count": 4,
           "items": []
         },
         {
           "id": "DA_18_Akali_AD",
+          "name_en": "Akali",
+          "name_de": "Akali",
           "count": 2,
           "items": []
         }
@@ -1935,6 +2295,8 @@
       "units": [
         {
           "id": "DA_18_Alistar",
+          "name_en": "Alistar",
+          "name_de": "Alistar",
           "count": 15,
           "items": [
             "DA_SpiritVisage",
@@ -1943,6 +2305,8 @@
         },
         {
           "id": "DA_18_Ornn",
+          "name_en": "Ornn",
+          "name_de": "Ornn",
           "count": 15,
           "items": [
             "DA_WarmogsArmor",
@@ -1952,6 +2316,8 @@
         },
         {
           "id": "DA_18_Hecarim",
+          "name_en": "Hecarim",
+          "name_de": "Hecarim",
           "count": 15,
           "items": [
             "DA_Evenshroud",
@@ -1961,6 +2327,8 @@
         },
         {
           "id": "DA_18_Ezreal",
+          "name_en": "Ezreal",
+          "name_de": "Ezreal",
           "count": 15,
           "items": [
             "DA_LastWhisper",
@@ -1970,6 +2338,8 @@
         },
         {
           "id": "DA_18_Xayah",
+          "name_en": "Xayah",
+          "name_de": "Xayah",
           "count": 14,
           "items": [
             "DA_InfinityEdge",
@@ -1979,6 +2349,8 @@
         },
         {
           "id": "DA_18_Lillia",
+          "name_en": "Lillia",
+          "name_de": "Lillia",
           "count": 13,
           "items": [
             "DA_AdaptiveHelm",
@@ -1988,6 +2360,8 @@
         },
         {
           "id": "DA_18_Aphelios",
+          "name_en": "Aphelios",
+          "name_de": "Aphelios",
           "count": 10,
           "items": [
             "DA_KrakensFury",
@@ -1997,6 +2371,8 @@
         },
         {
           "id": "DA_18_LeBlanc",
+          "name_en": "LeBlanc",
+          "name_de": "LeBlanc",
           "count": 5,
           "items": [
             "DA_Morellonomicon"
@@ -2004,6 +2380,8 @@
         },
         {
           "id": "DA_18_Kennen",
+          "name_en": "Kennen",
+          "name_de": "Kennen",
           "count": 4,
           "items": [
             "DA_Bloodthirster",
@@ -2034,6 +2412,8 @@
       "units": [
         {
           "id": "DA_18_Shen",
+          "name_en": "Shen",
+          "name_de": "Shen",
           "count": 11,
           "items": [
             "DA_ThiefsGloves",
@@ -2043,6 +2423,8 @@
         },
         {
           "id": "DA_18_Cassiopeia",
+          "name_en": "Cassiopeia",
+          "name_de": "Cassiopeia",
           "count": 10,
           "items": [
             "DA_SpearOfShojin",
@@ -2052,6 +2434,8 @@
         },
         {
           "id": "DA_18_Rengar",
+          "name_en": "Rengar",
+          "name_de": "Rengar",
           "count": 10,
           "items": [
             "DA_GuinsoosRageblade",
@@ -2061,6 +2445,8 @@
         },
         {
           "id": "DA_Fiddlesticks18",
+          "name_en": "Fiddlesticks",
+          "name_de": "Fiddlesticks",
           "count": 10,
           "items": [
             "DA_Crownguard",
@@ -2070,6 +2456,8 @@
         },
         {
           "id": "DA_18_Rammus",
+          "name_en": "Rammus",
+          "name_de": "Rammus",
           "count": 10,
           "items": [
             "DA_WarmogsArmor",
@@ -2079,6 +2467,8 @@
         },
         {
           "id": "DA_18_Lillia",
+          "name_en": "Lillia",
+          "name_de": "Lillia",
           "count": 9,
           "items": [
             "DA_ProtectorsVow",
@@ -2088,6 +2478,8 @@
         },
         {
           "id": "DA_18_Ornn",
+          "name_en": "Ornn",
+          "name_de": "Ornn",
           "count": 7,
           "items": [
             "DA_SpiritVisage",
@@ -2096,6 +2488,8 @@
         },
         {
           "id": "DA_18_Leona",
+          "name_en": "Leona",
+          "name_de": "Leona",
           "count": 5,
           "items": [
             "DA_SunfireCape",
@@ -2105,6 +2499,8 @@
         },
         {
           "id": "DA_18_Varus",
+          "name_en": "Varus",
+          "name_de": "Varus",
           "count": 1,
           "items": []
         }
@@ -2127,6 +2523,8 @@
       "units": [
         {
           "id": "DA_18_Zyra",
+          "name_en": "Zyra",
+          "name_de": "Zyra",
           "count": 29,
           "items": [
             "DA_VoidStaff",
@@ -2136,6 +2534,8 @@
         },
         {
           "id": "DA_18_Sett",
+          "name_en": "Sett",
+          "name_de": "Sett",
           "count": 29,
           "items": [
             "DA_GargoyleStoneplate",
@@ -2145,6 +2545,8 @@
         },
         {
           "id": "DA_18_Ahri",
+          "name_en": "Ahri",
+          "name_de": "Ahri",
           "count": 28,
           "items": [
             "DA_JeweledGauntlet",
@@ -2154,11 +2556,15 @@
         },
         {
           "id": "DA_18_Yorick",
+          "name_en": "Yorick",
+          "name_de": "Yorick",
           "count": 28,
           "items": []
         },
         {
           "id": "DA_Fiddlesticks18",
+          "name_en": "Fiddlesticks",
+          "name_de": "Fiddlesticks",
           "count": 28,
           "items": [
             "DA_SteadfastHeart",
@@ -2168,6 +2574,8 @@
         },
         {
           "id": "DA_18_Lillia",
+          "name_en": "Lillia",
+          "name_de": "Lillia",
           "count": 23,
           "items": [
             "DA_ProtectorsVow",
@@ -2177,11 +2585,15 @@
         },
         {
           "id": "DA_18_Rakan",
+          "name_en": "Rakan",
+          "name_de": "Rakan",
           "count": 20,
           "items": []
         },
         {
           "id": "DA_Sentinel18",
+          "name_en": "Sentinel",
+          "name_de": "Wächter",
           "count": 7,
           "items": [
             "DA_SpiritVisage",
@@ -2191,6 +2603,8 @@
         },
         {
           "id": "DA_Krug18",
+          "name_en": "Krug",
+          "name_de": "Krugg",
           "count": 6,
           "items": [
             "DA_BrambleVest",
@@ -2217,6 +2631,8 @@
       "units": [
         {
           "id": "DA_Murkwolf18",
+          "name_en": "Murkwolf",
+          "name_de": "Düsterwolf",
           "count": 32,
           "items": [
             "DA_ThiefsGloves",
@@ -2226,6 +2642,8 @@
         },
         {
           "id": "DA_Brambleback18",
+          "name_en": "Brambleback",
+          "name_de": "Dornenrücken",
           "count": 32,
           "items": [
             "DA_EdgeOfNight",
@@ -2235,6 +2653,8 @@
         },
         {
           "id": "DA_18_Sentry",
+          "name_en": "Pebbles",
+          "name_de": "Kiesel",
           "count": 32,
           "items": [
             "DA_GiantSlayer",
@@ -2244,6 +2664,8 @@
         },
         {
           "id": "DA_Krug18",
+          "name_en": "Krug",
+          "name_de": "Krugg",
           "count": 31,
           "items": [
             "DA_GargoyleStoneplate",
@@ -2253,6 +2675,8 @@
         },
         {
           "id": "DA_Sentinel18",
+          "name_en": "Sentinel",
+          "name_de": "Wächter",
           "count": 31,
           "items": [
             "DA_ProtectorsVow",
@@ -2262,6 +2686,8 @@
         },
         {
           "id": "DA_Scuttlecrab18",
+          "name_en": "Scuttlecrab",
+          "name_de": "Kluftkrabbler",
           "count": 28,
           "items": [
             "DA_SunfireCape",
@@ -2271,6 +2697,8 @@
         },
         {
           "id": "DA_CrimsonRaptor18",
+          "name_en": "Mama Beak",
+          "name_de": "Mama Schnabel",
           "count": 13,
           "items": [
             "DA_LastWhisper",
@@ -2280,6 +2708,8 @@
         },
         {
           "id": "DA_18_Sett",
+          "name_en": "Sett",
+          "name_de": "Sett",
           "count": 13,
           "items": [
             "DA_GargoyleStoneplate",
@@ -2289,6 +2719,8 @@
         },
         {
           "id": "DA_Cinderling18",
+          "name_en": "Cinderling",
+          "name_de": "Zunderling",
           "count": 12,
           "items": [
             "DA_LastWhisper",
