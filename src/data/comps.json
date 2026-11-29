@@ -5,7 +5,8 @@
     "units": [
       { "name": "Aurelion", "cost": 4, "stars": 2, "image": "", "items": ["Sternenklinge", "Mondschild"], "itemInfo": "Sternenklinge: +AD, +Crit. Mondschild: reduziert Schaden um 20 % (fiktiv)." },
       { "name": "Vexara", "cost": 3, "stars": 2, "image": "", "items": ["Bogen des Sturms"], "itemInfo": "Bogen des Sturms: +Angriffstempo (fiktiv)." },
-      { "name": "Korrin", "cost": 2, "stars": 1, "image": "", "items": ["Heilkristall"], "itemInfo": "Heilkristall: +Heilung (fiktiv)." }
+      { "name": "Korrin", "cost": 2, "stars": 1, "image": "", "items": ["Heilkristall"], "itemInfo": "Heilkristall: +Heilung (fiktiv)." },
+      { "name": "TODO_Wächter", "cost": 1, "stars": 1, "image": "", "items": [], "itemInfo": "TODO: Champion-Name Wächter ergänzen" }
     ]
   },
   {
@@ -14,7 +15,9 @@
     "units": [
       { "name": "Nyxa", "cost": 4, "stars": 2, "image": "", "items": ["Nachtdolch", "Seelenkette"], "itemInfo": "Nachtdolch: +Crit. Seelenkette: Lebensraub (fiktiv)." },
       { "name": "Morrow", "cost": 2, "stars": 1, "image": "", "items": ["Schattenmantel"], "itemInfo": "Schattenmantel: +Ausweichen (fiktiv)." },
-      { "name": "Thalis", "cost": 1, "stars": 1, "image": "", "items": [], "itemInfo": "" }
+      { "name": "Thalis", "cost": 1, "stars": 1, "image": "", "items": [], "itemInfo": "" },
+      { "name": "TODO_Yunara", "cost": 1, "stars": 1, "image": "", "items": [], "itemInfo": "TODO: Champion-Name Yunara ergänzen" },
+      { "name": "TODO_Kobuko", "cost": 1, "stars": 1, "image": "", "items": [], "itemInfo": "TODO: Champion-Name Kobuko ergänzen" }
     ]
   }
 ]
