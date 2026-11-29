@@ -1,13 +1,13 @@
-// Laedt TFT-Daten (de_de und en_us) von CommunityDragon und schreibt data/champions.json.
+// Laedt TFT-Daten (de_de und en_us) von CommunityDragon und schreibt src/data/champions.json.
 // Champion-Namen und Icons bleiben so bei Set-Wechseln automatisch aktuell.
 
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { buildChampionMap } from '../src/lib/champions.js';
+import { buildChampionMap } from '../src/lib/champions.mjs';
 
 const BASE = 'https://raw.communitydragon.org/latest/cdragon/tft/';
-const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data', 'champions.json');
+const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'src', 'data', 'champions.json');
 
 async function load(locale) {
   const res = await fetch(BASE + locale + '.json');
