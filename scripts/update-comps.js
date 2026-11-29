@@ -1,5 +1,6 @@
-// Holt Ranked-Matches (EUW) über die Riot-API, wertet Endboards aus und schreibt data/comps.json.
-// Benötigt die Umgebungsvariable RIOT_API_KEY (GitHub Secret).
+// Holt Matches hochrangiger EUW-Spieler ueber die Riot-API, gruppiert Endboards nach Haupt-Traits
+// und schreibt data/comps.json (inkl. Items, Augments, Tier S/A/B/C).
+// Benoetigt die Umgebungsvariable RIOT_API_KEY (GitHub Secret).
 
 const fs = require("fs");
 const path = require("path");
@@ -10,68 +11,137 @@ if (!KEY) {
   process.exit(1);
 }
 
-const GAME_NAME = "TonaldXDrump";
-const TAG_LINE = "EUW";
-const ACCOUNT_ROUTING = "europe";   // Account-API
-const TFT_ROUTING = "europe";       // TFT-Match-API (Regionen-Routing)
-const MATCH_COUNT = 5;              // wenige Matches wegen Personal-Key-Limits
+const PLATFORM = "euw1";            // Liga-API (Plattform-Routing)
+const TFT_ROUTING = "europe";       // Match-API (Regionen-Routing)
+const PLAYER_COUNT = Number(process.env.PLAYER_COUNT || 10);  // Spieler aus Challenger
+const MATCHES_PER_PLAYER = Number(process.env.MATCHES_PER_PLAYER || 5);
+const MAX_MATCHES = Number(process.env.MAX_MATCHES || 60);    // Obergrenze pro Lauf
+const MIN_GAMES = Number(process.env.MIN_GAMES || 2);         // Mindestanzahl je Comp
 const OUT_FILE = path.join(__dirname, "..", "data", "comps.json");
 
-async function riot(url) {
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function riot(url, attempt = 0) {
   const res = await fetch(url, { headers: { "X-Riot-Token": KEY } });
+  if (res.status === 429 && attempt < 6) {
+    const wait = (Number(res.headers.get("retry-after")) || 5) * 1000;
+    console.log(`429 Rate Limit, warte ${wait} ms`);
+    await sleep(wait + 500);
+    return riot(url, attempt + 1);
+  }
   if (!res.ok) throw new Error(`Riot-API ${res.status} bei ${url}`);
   return res.json();
 }
 
-async function getPuuid() {
-  const url = `https://${ACCOUNT_ROUTING}.api.riotgames.com/riot/account/v1/accounts/by-riot-id/${encodeURIComponent(GAME_NAME)}/${encodeURIComponent(TAG_LINE)}`;
-  const acc = await riot(url);
-  return acc.puuid;
+async function getTopPuuids() {
+  const league = await riot(`https://${PLATFORM}.api.riotgames.com/tft/league/v1/challenger`);
+  const entries = (league.entries || []).sort((a, b) => b.leaguePoints - a.leaguePoints);
+  return entries.slice(0, PLAYER_COUNT).map((e) => e.puuid).filter(Boolean);
 }
 
 async function getMatchIds(puuid) {
-  const url = `https://${TFT_ROUTING}.api.riotgames.com/tft/match/v1/matches/by-puuid/${puuid}/ids?count=${MATCH_COUNT}`;
-  return riot(url);
+  return riot(`https://${TFT_ROUTING}.api.riotgames.com/tft/match/v1/matches/by-puuid/${puuid}/ids?count=${MATCHES_PER_PLAYER}`);
 }
 
 async function getMatch(id) {
   return riot(`https://${TFT_ROUTING}.api.riotgames.com/tft/match/v1/matches/${id}`);
 }
 
-// Gruppiert Endboards (Platz 1-4) nach Champion-Set und Items
+function mainTraits(p) {
+  return (p.traits || [])
+    .filter((t) => t.tier_current > 0 && t.style >= 2)
+    .sort((a, b) => b.style - a.style || b.num_units - a.num_units)
+    .slice(0, 2);
+}
+
+function topN(counter, n) {
+  return [...counter.entries()].sort((a, b) => b[1] - a[1]).slice(0, n);
+}
+
 function extractComps(matches) {
   const map = new Map();
+  let totalBoards = 0;
   for (const m of matches) {
     for (const p of m.info.participants) {
-      if (p.placement > 4) continue;
-      const units = p.units.map((u) => u.character_id).sort();
-      const key = units.join("|");
-      const entry = map.get(key) || { units, count: 0, placementSum: 0 };
-      entry.count += 1;
-      entry.placementSum += p.placement;
-      map.set(key, entry);
+      totalBoards += 1;
+      const traits = mainTraits(p);
+      if (!traits.length) continue;
+      const key = traits.map((t) => t.name).sort().join("|");
+      const e = map.get(key) || {
+        traits: traits.map((t) => ({ name: t.name, units: t.num_units })),
+        games: 0, placementSum: 0, top4: 0, wins: 0,
+        units: new Map(), items: new Map(), augments: new Map(),
+      };
+      e.games += 1;
+      e.placementSum += p.placement;
+      if (p.placement <= 4) e.top4 += 1;
+      if (p.placement === 1) e.wins += 1;
+      for (const u of p.units || []) {
+        const ue = e.units.get(u.character_id) || { count: 0, items: new Map() };
+        ue.count += 1;
+        for (const it of u.itemNames || []) ue.items.set(it, (ue.items.get(it) || 0) + 1);
+        e.units.set(u.character_id, ue);
+      }
+      for (const a of p.augments || []) e.augments.set(a, (e.augments.get(a) || 0) + 1);
+      map.set(key, e);
     }
   }
-  return [...map.values()]
+
+  const comps = [...map.values()]
+    .filter((e) => e.games >= MIN_GAMES)
     .map((e) => ({
-      units: e.units,
-      games: e.count,
-      avgPlacement: Number((e.placementSum / e.count).toFixed(2)),
+      traits: e.traits,
+      games: e.games,
+      pickRate: Number((e.games / totalBoards).toFixed(3)),
+      avgPlacement: Number((e.placementSum / e.games).toFixed(2)),
+      top4Rate: Number((e.top4 / e.games).toFixed(2)),
+      winRate: Number((e.wins / e.games).toFixed(2)),
+      units: topN(new Map([...e.units].map(([k, v]) => [k, v.count])), 9).map(([id, count]) => ({
+        id,
+        count,
+        items: topN(e.units.get(id).items, 3).map(([item]) => item),
+      })),
+      augments: topN(e.augments, 6).map(([id, count]) => ({ id, count })),
     }))
     .sort((a, b) => a.avgPlacement - b.avgPlacement);
+
+  const n = comps.length;
+  comps.forEach((c, i) => {
+    const r = n > 1 ? i / (n - 1) : 0;
+    c.tier = c.avgPlacement <= 4.0 && r <= 0.2 ? "S" : r <= 0.45 ? "A" : r <= 0.75 ? "B" : "C";
+  });
+  return comps;
 }
 
 (async () => {
-  const puuid = await getPuuid();
-  const ids = await getMatchIds(puuid);
-  const matches = [];
-  for (const id of ids) matches.push(await getMatch(id));
+  const puuids = await getTopPuuids();
+  console.log(`${puuids.length} Spieler geladen`);
 
-  const set = matches[0]?.info?.tft_set_number ?? 18;
+  const ids = new Set();
+  for (const puuid of puuids) {
+    try {
+      for (const id of await getMatchIds(puuid)) ids.add(id);
+    } catch (e) {
+      console.warn("Matchliste fehlgeschlagen:", e.message);
+    }
+    if (ids.size >= MAX_MATCHES) break;
+  }
+
+  const matches = [];
+  for (const id of [...ids].slice(0, MAX_MATCHES)) {
+    try {
+      matches.push(await getMatch(id));
+    } catch (e) {
+      console.warn("Match fehlgeschlagen:", e.message);
+    }
+  }
+  if (!matches.length) throw new Error("Keine Matches geladen");
+
   const data = {
-    set,
-    patch: matches[0]?.info?.game_version ?? null,
+    set: matches[0].info.tft_set_number ?? null,
+    patch: matches[0].info.game_version ?? null,
     updatedAt: new Date().toISOString(),
+    matches: matches.length,
     comps: extractComps(matches),
   };
 
