@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import augments from './data/augments.json';
 import comps from './data/comps.json';
 import { useCommunityDragon } from './useCommunityDragon.js';
+import Splash from './Splash.jsx';
 
 const TIER_COLOR = { S: '#f5c542', A: '#7c5cff', B: '#3fa7ff', C: '#8a8fb0' };
 
@@ -58,6 +59,7 @@ function Comps({ cdn }) {
 export default function App() {
   const [tab, setTab] = useState('augments');
   const [live, setLive] = useState(null);
+  const [showSplash, setShowSplash] = useState(true);
   const cdn = useCommunityDragon();
 
   useEffect(() => {
@@ -73,9 +75,13 @@ export default function App() {
   }, []);
 
   return (
-    <div className="h-full rounded-2xl bg-panel border border-white/10 p-3 flex flex-col">
+    <div className="relative h-full rounded-2xl bg-panel border border-white/10 p-3 flex flex-col">
+      {showSplash && <Splash onDone={() => setShowSplash(false)} />}
       <div className="drag flex items-center justify-between mb-3">
-        <div className="font-bold tracking-wide">TFT <span className="text-accent">Overlay</span></div>
+        <div className="flex items-center gap-2 font-bold tracking-wide">
+          <img src="./logo.jpeg" alt="Logo" className="w-8 h-8 rounded-full ring-1 ring-white/20" />
+          <span>TFT <span className="text-accent">Overlay</span></span>
+        </div>
         <div className="flex items-center gap-2 no-drag">
           <span className={`w-2 h-2 rounded-full ${live ? 'bg-green-400' : 'bg-red-400'}`} title={live ? 'Spiel erkannt' : 'Kein Spiel'} />
           <button onClick={() => window.tft?.quit()} className="text-white/50 hover:text-white">✕</button>
