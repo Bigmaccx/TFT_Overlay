@@ -11,12 +11,12 @@ if (!KEY) {
   process.exit(1);
 }
 
-const PLATFORM = "euw1";            // Liga-API (Plattform-Routing)
-const TFT_ROUTING = "europe";       // Match-API (Regionen-Routing)
-const PLAYER_COUNT = Number(process.env.PLAYER_COUNT || 10);  // Spieler aus Challenger
+const PLATFORM = "euw1";
+const TFT_ROUTING = "europe";
+const PLAYER_COUNT = Number(process.env.PLAYER_COUNT || 10);
 const MATCHES_PER_PLAYER = Number(process.env.MATCHES_PER_PLAYER || 5);
-const MAX_MATCHES = Number(process.env.MAX_MATCHES || 60);    // Obergrenze pro Lauf
-const MIN_GAMES = Number(process.env.MIN_GAMES || 2);         // Mindestanzahl je Comp
+const MAX_MATCHES = Number(process.env.MAX_MATCHES || 60);
+const MIN_GAMES = Number(process.env.MIN_GAMES || 5);
 const OUT_FILE = path.join(__dirname, "..", "data", "comps.json");
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -47,11 +47,21 @@ async function getMatch(id) {
   return riot(`https://${TFT_ROUTING}.api.riotgames.com/tft/match/v1/matches/${id}`);
 }
 
+// Nur echte Traits mit mindestens einer Einheit (num_units > 0) und Style >= 2
 function mainTraits(p) {
   return (p.traits || [])
-    .filter((t) => t.tier_current > 0 && t.style >= 2)
+    .filter((t) => t.tier_current > 0 && (t.num_units ?? 0) > 0 && (t.style ?? 0) >= 2)
     .sort((a, b) => b.style - a.style || b.num_units - a.num_units)
     .slice(0, 2);
+}
+
+// Item-Namen vereinheitlichen: Radiant-Varianten auf Basis-Item mappen,
+// Emblems und Komponenten (Bausteine) herausfiltern
+function normalizeItem(name) {
+  if (!name) return null;
+  if (name.startsWith("DA_Component_")) return null;
+  if (name.includes("_Emblem") || /^DA_18_Emblem/.test(name)) return null;
+  return name.replace(/Radiant$/, "");
 }
 
 function topN(counter, n) {
@@ -61,16 +71,18 @@ function topN(counter, n) {
 function extractComps(matches) {
   const map = new Map();
   let totalBoards = 0;
+  let augmentCount = 0;
   for (const m of matches) {
     for (const p of m.info.participants) {
       totalBoards += 1;
+      augmentCount += (p.augments || []).length;
       const traits = mainTraits(p);
       if (!traits.length) continue;
       const key = traits.map((t) => t.name).sort().join("|");
       const e = map.get(key) || {
         traits: traits.map((t) => ({ name: t.name, units: t.num_units })),
         games: 0, placementSum: 0, top4: 0, wins: 0,
-        units: new Map(), items: new Map(), augments: new Map(),
+        units: new Map(), augments: new Map(),
       };
       e.games += 1;
       e.placementSum += p.placement;
@@ -79,13 +91,18 @@ function extractComps(matches) {
       for (const u of p.units || []) {
         const ue = e.units.get(u.character_id) || { count: 0, items: new Map() };
         ue.count += 1;
-        for (const it of u.itemNames || []) ue.items.set(it, (ue.items.get(it) || 0) + 1);
+        for (const raw of u.itemNames || []) {
+          const it = normalizeItem(raw);
+          if (it) ue.items.set(it, (ue.items.get(it) || 0) + 1);
+        }
         e.units.set(u.character_id, ue);
       }
       for (const a of p.augments || []) e.augments.set(a, (e.augments.get(a) || 0) + 1);
       map.set(key, e);
     }
   }
+
+  console.log(`Augments gesamt in ${totalBoards} Boards: ${augmentCount}`);
 
   const comps = [...map.values()]
     .filter((e) => e.games >= MIN_GAMES)
@@ -111,6 +128,12 @@ function extractComps(matches) {
     c.tier = c.avgPlacement <= 4.0 && r <= 0.2 ? "S" : r <= 0.45 ? "A" : r <= 0.75 ? "B" : "C";
   });
   return comps;
+}
+
+// Patch aus game_version ("Version 18.7.123 ...") auf "18.7" kuerzen
+function parsePatch(gameVersion) {
+  const m = /(\d+\.\d+)/.exec(gameVersion || "");
+  return m ? m[1] : null;
 }
 
 (async () => {
@@ -139,7 +162,7 @@ function extractComps(matches) {
 
   const data = {
     set: matches[0].info.tft_set_number ?? null,
-    patch: matches[0].info.game_version ?? null,
+    patch: parsePatch(matches[0].info.game_version),
     updatedAt: new Date().toISOString(),
     matches: matches.length,
     comps: extractComps(matches),
