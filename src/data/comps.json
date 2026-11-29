@@ -1,0 +1,4 @@
+[
+  { "name": "Beispiel Comp 1", "tier": "S", "units": ["Champion A", "Champion B", "Champion C"], "items": "Beispiel-Items" },
+  { "name": "Beispiel Comp 2", "tier": "A", "units": ["Champion D", "Champion E", "Champion F"], "items": "Beispiel-Items" }
+]

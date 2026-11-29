@@ -1,0 +1,96 @@
+import React, { useEffect, useState } from 'react';
+import augments from './data/augments.json';
+import comps from './data/comps.json';
+import { useCommunityDragon } from './useCommunityDragon.js';
+
+const TIER_COLOR = { S: '#f5c542', A: '#7c5cff', B: '#3fa7ff', C: '#8a8fb0' };
+
+function Tier({ t }) {
+  return (
+    <span className="inline-flex items-center justify-center w-6 h-6 rounded font-bold text-xs text-black"
+      style={{ background: TIER_COLOR[t] || '#888' }}>{t}</span>
+  );
+}
+
+function Augments() {
+  const [stage, setStage] = useState('2-1');
+  const list = augments.filter((a) => a.stages.includes(stage));
+  return (
+    <div>
+      <div className="flex gap-2 mb-3 no-drag">
+        {['2-1', '3-2', '4-2'].map((s) => (
+          <button key={s} onClick={() => setStage(s)}
+            className={`px-3 py-1 rounded text-sm ${stage === s ? 'bg-accent text-white' : 'bg-white/10'}`}>{s}</button>
+        ))}
+      </div>
+      {list.map((a) => (
+        <div key={a.name} className="flex items-center gap-3 p-2 mb-2 rounded-lg bg-white/5">
+          <Tier t={a.tier} />
+          <div className="flex-1">
+            <div className="font-semibold text-sm">{a.name}</div>
+            <div className="text-xs text-white/60">{a.desc}</div>
+          </div>
+          <div className="text-xs text-gold">{a.avgPlace.toFixed(2)}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Comps({ cdn }) {
+  return (
+    <div>
+      {comps.map((c) => (
+        <div key={c.name} className="p-3 mb-2 rounded-lg bg-white/5">
+          <div className="flex items-center justify-between mb-1">
+            <div className="font-semibold text-sm">{c.name}</div>
+            <Tier t={c.tier} />
+          </div>
+          <div className="text-xs text-white/60 mb-2">{c.units.join(' · ')}</div>
+          <div className="text-xs">Items: <span className="text-gold">{c.items}</span></div>
+        </div>
+      ))}
+      <div className="text-[10px] text-white/40 mt-2">Set: {cdn.setName || 'lädt…'}</div>
+    </div>
+  );
+}
+
+export default function App() {
+  const [tab, setTab] = useState('augments');
+  const [live, setLive] = useState(null);
+  const cdn = useCommunityDragon();
+
+  useEffect(() => {
+    let on = true;
+    const poll = async () => {
+      if (!window.tft) return;
+      const g = await window.tft.liveGame();
+      if (on) setLive(g);
+    };
+    poll();
+    const id = setInterval(poll, 3000);
+    return () => { on = false; clearInterval(id); };
+  }, []);
+
+  return (
+    <div className="h-full rounded-2xl bg-panel border border-white/10 p-3 flex flex-col">
+      <div className="drag flex items-center justify-between mb-3">
+        <div className="font-bold tracking-wide">TFT <span className="text-accent">Overlay</span></div>
+        <div className="flex items-center gap-2 no-drag">
+          <span className={`w-2 h-2 rounded-full ${live ? 'bg-green-400' : 'bg-red-400'}`} title={live ? 'Spiel erkannt' : 'Kein Spiel'} />
+          <button onClick={() => window.tft?.quit()} className="text-white/50 hover:text-white">✕</button>
+        </div>
+      </div>
+      <div className="flex gap-2 mb-3 no-drag">
+        {[['augments', 'Augments'], ['comps', 'Comps']].map(([k, l]) => (
+          <button key={k} onClick={() => setTab(k)}
+            className={`flex-1 py-1.5 rounded text-sm ${tab === k ? 'bg-accent' : 'bg-white/10'}`}>{l}</button>
+        ))}
+      </div>
+      <div className="flex-1 overflow-y-auto no-drag">
+        {tab === 'augments' ? <Augments /> : <Comps cdn={cdn} />}
+      </div>
+      <div className="text-[10px] text-white/40 mt-2">F2 = Ein-/Ausblenden</div>
+    </div>
+  );
+}

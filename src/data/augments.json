@@ -1,0 +1,6 @@
+[
+  { "name": "Beispiel Augment 1", "tier": "S", "avgPlace": 3.9, "desc": "Beispielwert – durch echte Daten ersetzen", "stages": ["2-1", "3-2"] },
+  { "name": "Beispiel Augment 2", "tier": "A", "avgPlace": 4.2, "desc": "Beispielwert – durch echte Daten ersetzen", "stages": ["2-1", "4-2"] },
+  { "name": "Beispiel Augment 3", "tier": "B", "avgPlace": 4.5, "desc": "Beispielwert – durch echte Daten ersetzen", "stages": ["3-2", "4-2"] },
+  { "name": "Beispiel Augment 4", "tier": "C", "avgPlace": 4.9, "desc": "Beispielwert – durch echte Daten ersetzen", "stages": ["2-1", "3-2", "4-2"] }
+]
