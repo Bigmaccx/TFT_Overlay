@@ -1,5 +1,5 @@
 // Holt Matches hochrangiger EUW-Spieler ueber die Riot-API, gruppiert Endboards nach Haupt-Traits
-// und schreibt data/comps.json (inkl. Items, Augments, Tier S/A/B/C).
+// und schreibt src/data/comps.json (inkl. Items, Augments, Tier S/A/B/C).
 // Benoetigt die Umgebungsvariable RIOT_API_KEY (GitHub Secret).
 
 const fs = require("fs");
@@ -18,7 +18,7 @@ const MATCHES_PER_PLAYER = Number(process.env.MATCHES_PER_PLAYER || 5);
 const MAX_MATCHES = Number(process.env.MAX_MATCHES || 60);
 const MIN_GAMES = Number(process.env.MIN_GAMES || 10);
 const MIN_GAMES_FOR_TIER = Number(process.env.MIN_GAMES_FOR_TIER || 20);
-const OUT_FILE = path.join(__dirname, "..", "data", "comps.json");
+const OUT_FILE = path.join(__dirname, "..", "src", "data", "comps.json");
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
