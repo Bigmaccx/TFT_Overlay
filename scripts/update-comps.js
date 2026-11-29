@@ -16,7 +16,7 @@ const TFT_ROUTING = "europe";
 const PLAYER_COUNT = Number(process.env.PLAYER_COUNT || 10);
 const MATCHES_PER_PLAYER = Number(process.env.MATCHES_PER_PLAYER || 5);
 const MAX_MATCHES = Number(process.env.MAX_MATCHES || 60);
-const MIN_GAMES = Number(process.env.MIN_GAMES || 5);
+const MIN_GAMES = Number(process.env.MIN_GAMES || 10);
 const MIN_GAMES_FOR_TIER = Number(process.env.MIN_GAMES_FOR_TIER || 20);
 const OUT_FILE = path.join(__dirname, "..", "data", "comps.json");
 
