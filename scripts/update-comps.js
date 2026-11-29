@@ -104,6 +104,9 @@ function extractComps(matches) {
   }
 
   console.log(`Augments gesamt in ${totalBoards} Boards: ${augmentCount}`);
+  if (augmentCount === 0) {
+    console.warn("WARNUNG: Keine Augmente in den Matches gefunden. Pruefe die API-Felder.");
+  }
 
   const comps = [...map.values()]
     .filter((e) => e.games >= MIN_GAMES)
@@ -142,6 +145,17 @@ function parsePatch(gameVersion) {
   return m ? m[1] : null;
 }
 
+// Patch über alle Matches ermitteln: häufigster Wert gewinnt
+function detectPatch(matches) {
+  const counter = new Map();
+  for (const m of matches) {
+    const p = parsePatch(m.info.game_version);
+    if (p) counter.set(p, (counter.get(p) || 0) + 1);
+  }
+  const top = topN(counter, 1);
+  return top.length ? top[0][0] : null;
+}
+
 (async () => {
   const puuids = await getTopPuuids();
   console.log(`${puuids.length} Spieler geladen`);
@@ -168,7 +182,7 @@ function parsePatch(gameVersion) {
 
   const data = {
     set: matches[0].info.tft_set_number ?? null,
-    patch: parsePatch(matches[0].info.game_version),
+    patch: detectPatch(matches),
     updatedAt: new Date().toISOString(),
     matches: matches.length,
     comps: extractComps(matches),
