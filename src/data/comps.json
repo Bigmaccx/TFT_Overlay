@@ -1,4 +1,20 @@
 [
-  { "name": "Beispiel Comp 1", "tier": "S", "units": ["Champion A", "Champion B", "Champion C"], "items": "Beispiel-Items" },
-  { "name": "Beispiel Comp 2", "tier": "A", "units": ["Champion D", "Champion E", "Champion F"], "items": "Beispiel-Items" }
+  {
+    "name": "Sternenwächter-Bund",
+    "tier": "S",
+    "units": [
+      { "name": "Aurelion", "cost": 4, "stars": 2, "image": "", "items": ["Sternenklinge", "Mondschild"], "itemInfo": "Sternenklinge: +AD, +Crit. Mondschild: reduziert Schaden um 20 % (fiktiv)." },
+      { "name": "Vexara", "cost": 3, "stars": 2, "image": "", "items": ["Bogen des Sturms"], "itemInfo": "Bogen des Sturms: +Angriffstempo (fiktiv)." },
+      { "name": "Korrin", "cost": 2, "stars": 1, "image": "", "items": ["Heilkristall"], "itemInfo": "Heilkristall: +Heilung (fiktiv)." }
+    ]
+  },
+  {
+    "name": "Schattenpakt",
+    "tier": "A",
+    "units": [
+      { "name": "Nyxa", "cost": 4, "stars": 2, "image": "", "items": ["Nachtdolch", "Seelenkette"], "itemInfo": "Nachtdolch: +Crit. Seelenkette: Lebensraub (fiktiv)." },
+      { "name": "Morrow", "cost": 2, "stars": 1, "image": "", "items": ["Schattenmantel"], "itemInfo": "Schattenmantel: +Ausweichen (fiktiv)." },
+      { "name": "Thalis", "cost": 1, "stars": 1, "image": "", "items": [], "itemInfo": "" }
+    ]
+  }
 ]

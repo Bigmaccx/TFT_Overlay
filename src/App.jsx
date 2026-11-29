@@ -5,6 +5,7 @@ import { useCommunityDragon } from './useCommunityDragon.js';
 import Splash from './Splash.jsx';
 
 const TIER_COLOR = { S: '#f5c542', A: '#7c5cff', B: '#3fa7ff', C: '#8a8fb0' };
+const COST_COLOR = { 1: '#8a8fb0', 2: '#3ddc84', 3: '#3fa7ff', 4: '#b16cff', 5: '#f5c542' };
 
 function Tier({ t }) {
   return (
@@ -38,17 +39,47 @@ function Augments() {
   );
 }
 
+function ChampTile({ u }) {
+  const [hover, setHover] = useState(false);
+  const color = COST_COLOR[u.cost] || '#888';
+  return (
+    <div className="relative flex flex-col items-center"
+      onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
+      <div className="w-12 h-12 rounded-md flex items-center justify-center text-sm font-bold bg-black/40 overflow-hidden"
+        style={{ border: `2px solid ${color}` }}>
+        {u.image ? <img src={u.image} alt={u.name} className="w-full h-full object-cover" /> : u.name.charAt(0)}
+      </div>
+      <div className="text-[10px] text-gold">{'★'.repeat(u.stars)}</div>
+      <div className="flex gap-0.5 mt-0.5">
+        {(u.items || []).map((it) => (
+          <span key={it} className="w-3 h-3 rounded-sm bg-white/20" title={it} />
+        ))}
+      </div>
+      {hover && (
+        <div className="absolute z-10 bottom-full mb-2 w-48 p-2 rounded-lg bg-black/90 border border-white/20 text-xs">
+          <div className="font-semibold">{u.name} <span style={{ color }}>({u.cost}¢)</span></div>
+          <div className="text-white/60 mb-1">{'★'.repeat(u.stars)}</div>
+          <div className="text-gold">Empfohlene Items:</div>
+          <div>{(u.items || []).join(', ') || '–'}</div>
+          {u.itemInfo && <div className="text-white/60 mt-1">{u.itemInfo}</div>}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function Comps({ cdn }) {
   return (
     <div>
       {comps.map((c) => (
         <div key={c.name} className="p-3 mb-2 rounded-lg bg-white/5">
-          <div className="flex items-center justify-between mb-1">
+          <div className="flex items-center justify-between mb-2">
             <div className="font-semibold text-sm">{c.name}</div>
             <Tier t={c.tier} />
           </div>
-          <div className="text-xs text-white/60 mb-2">{c.units.join(' · ')}</div>
-          <div className="text-xs">Items: <span className="text-gold">{c.items}</span></div>
+          <div className="flex flex-wrap gap-2">
+            {c.units.map((u) => <ChampTile key={u.name} u={u} />)}
+          </div>
         </div>
       ))}
       <div className="text-[10px] text-white/40 mt-2">Set: {cdn.setName || 'lädt…'}</div>
