@@ -29,7 +29,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/champions.json
+          git add src/data/champions.json
           git diff --cached --quiet || git commit -m "Update champions.json"
           git pull --rebase origin main
           git push origin HEAD:main
