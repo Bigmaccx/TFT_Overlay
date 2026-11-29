@@ -2,7 +2,7 @@ name: Update TFT comps
 
 on:
   schedule:
-    - cron: "0 */4 * * *"
+    - cron: "0 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -25,6 +25,9 @@ jobs:
       - name: Comps aktualisieren
         env:
           RIOT_API_KEY: ${{ secrets.RIOT_API_KEY }}
+          PLAYER_COUNT: "20"
+          MATCHES_PER_PLAYER: "8"
+          MAX_MATCHES: "120"
         run: node scripts/update-comps.js
 
       - name: Commit, falls geändert
