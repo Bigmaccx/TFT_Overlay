@@ -17,6 +17,7 @@ const PLAYER_COUNT = Number(process.env.PLAYER_COUNT || 10);
 const MATCHES_PER_PLAYER = Number(process.env.MATCHES_PER_PLAYER || 5);
 const MAX_MATCHES = Number(process.env.MAX_MATCHES || 60);
 const MIN_GAMES = Number(process.env.MIN_GAMES || 5);
+const MIN_GAMES_FOR_TIER = Number(process.env.MIN_GAMES_FOR_TIER || 20);
 const OUT_FILE = path.join(__dirname, "..", "data", "comps.json");
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -55,13 +56,13 @@ function mainTraits(p) {
     .slice(0, 2);
 }
 
-// Item-Namen vereinheitlichen: Radiant-Varianten auf Basis-Item mappen,
-// Emblems und Komponenten (Bausteine) herausfiltern
+// Item-Namen vereinheitlichen: abschliessende Unterstriche entfernen,
+// Radiant-Varianten auf Basis-Item mappen, Emblems und Komponenten herausfiltern
 function normalizeItem(name) {
   if (!name) return null;
   if (name.startsWith("DA_Component_")) return null;
   if (name.includes("_Emblem") || /^DA_18_Emblem/.test(name)) return null;
-  return name.replace(/Radiant$/, "");
+  return name.replace(/_+$/, "").replace(/Radiant$/, "");
 }
 
 function topN(counter, n) {
@@ -122,10 +123,15 @@ function extractComps(matches) {
     }))
     .sort((a, b) => a.avgPlacement - b.avgPlacement);
 
-  const n = comps.length;
-  comps.forEach((c, i) => {
+  // Tier nur bei ausreichender Stichprobe, sonst null
+  const rated = comps.filter((c) => c.games >= MIN_GAMES_FOR_TIER);
+  const n = rated.length;
+  rated.forEach((c, i) => {
     const r = n > 1 ? i / (n - 1) : 0;
     c.tier = c.avgPlacement <= 4.0 && r <= 0.2 ? "S" : r <= 0.45 ? "A" : r <= 0.75 ? "B" : "C";
+  });
+  comps.forEach((c) => {
+    if (c.games < MIN_GAMES_FOR_TIER) c.tier = null;
   });
   return comps;
 }
