@@ -30,7 +30,7 @@
     "productName": "TFT-Overlay",
     "directories": { "output": "release" },
     "files": ["dist/**/*", "electron/**/*", "package.json"],
-    "win": { "target": "portable" },
+    "win": { "target": "portable", "icon": "assets/icon.ico" },
     "portable": { "artifactName": "TFT-Overlay-portable.exe" }
   }
 }
