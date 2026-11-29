@@ -1,7 +1,7 @@
 {
   "set": 18,
   "patch": null,
-  "updatedAt": "2026-11-29T18:42:36.329Z",
+  "updatedAt": "2026-11-29T18:53:36.794Z",
   "matches": 49,
   "comps": [
     {
@@ -98,7 +98,7 @@
         }
       ],
       "augments": [],
-      "tier": "S"
+      "tier": null
     },
     {
       "traits": [
@@ -184,7 +184,7 @@
         }
       ],
       "augments": [],
-      "tier": "S"
+      "tier": null
     },
     {
       "traits": [
@@ -284,7 +284,7 @@
         }
       ],
       "augments": [],
-      "tier": "S"
+      "tier": null
     },
     {
       "traits": [
@@ -378,7 +378,7 @@
         }
       ],
       "augments": [],
-      "tier": "S"
+      "tier": null
     },
     {
       "traits": [
@@ -573,7 +573,7 @@
         }
       ],
       "augments": [],
-      "tier": "A"
+      "tier": null
     },
     {
       "traits": [
@@ -672,7 +672,7 @@
         }
       ],
       "augments": [],
-      "tier": "A"
+      "tier": null
     },
     {
       "traits": [
@@ -765,7 +765,7 @@
         }
       ],
       "augments": [],
-      "tier": "A"
+      "tier": null
     },
     {
       "traits": [
@@ -858,7 +858,7 @@
         }
       ],
       "augments": [],
-      "tier": "A"
+      "tier": null
     },
     {
       "traits": [
@@ -945,7 +945,7 @@
         }
       ],
       "augments": [],
-      "tier": "A"
+      "tier": null
     },
     {
       "traits": [
@@ -1031,7 +1031,7 @@
         }
       ],
       "augments": [],
-      "tier": "B"
+      "tier": null
     },
     {
       "traits": [
@@ -1128,7 +1128,7 @@
         }
       ],
       "augments": [],
-      "tier": "B"
+      "tier": "C"
     },
     {
       "traits": [
@@ -1217,7 +1217,7 @@
         }
       ],
       "augments": [],
-      "tier": "B"
+      "tier": null
     },
     {
       "traits": [
@@ -1314,7 +1314,7 @@
         }
       ],
       "augments": [],
-      "tier": "B"
+      "tier": null
     },
     {
       "traits": [
@@ -1400,7 +1400,7 @@
         }
       ],
       "augments": [],
-      "tier": "B"
+      "tier": null
     },
     {
       "traits": [
@@ -1486,7 +1486,7 @@
         }
       ],
       "augments": [],
-      "tier": "B"
+      "tier": null
     },
     {
       "traits": [
@@ -1580,7 +1580,7 @@
         }
       ],
       "augments": [],
-      "tier": "C"
+      "tier": null
     },
     {
       "traits": [
@@ -1668,7 +1668,7 @@
         }
       ],
       "augments": [],
-      "tier": "C"
+      "tier": null
     },
     {
       "traits": [
@@ -1761,7 +1761,7 @@
         }
       ],
       "augments": [],
-      "tier": "C"
+      "tier": null
     },
     {
       "traits": [
@@ -1855,7 +1855,7 @@
         }
       ],
       "augments": [],
-      "tier": "C"
+      "tier": null
     },
     {
       "traits": [
@@ -1943,7 +1943,7 @@
         }
       ],
       "augments": [],
-      "tier": "C"
+      "tier": null
     }
   ]
 }
