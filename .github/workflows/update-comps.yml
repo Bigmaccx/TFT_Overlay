@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: update-comps
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -29,4 +33,5 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/comps.json
           git diff --cached --quiet || git commit -m "Update comps.json"
-          git push
+          git pull --rebase origin main
+          git push origin HEAD:main
