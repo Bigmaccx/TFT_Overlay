@@ -1,8 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import augments from './data/augments.json';
 import comps from './data/comps.json';
+import champions from './data/champions.json';
 import { useCommunityDragon } from './useCommunityDragon.js';
 import Splash from './Splash.jsx';
+
+const CHAMP = Object.fromEntries(champions.champions.map((c) => [c.apiName, c]));
 
 const TIER_COLOR = { S: '#f5c542', A: '#7c5cff', B: '#3fa7ff', C: '#8a8fb0' };
 const COST_COLOR = { 1: '#8a8fb0', 2: '#3ddc84', 3: '#3fa7ff', 4: '#b16cff', 5: '#f5c542' };
@@ -41,15 +44,18 @@ function Augments() {
 
 function ChampTile({ u }) {
   const [hover, setHover] = useState(false);
-  const color = COST_COLOR[u.cost] || '#888';
+  const info = CHAMP[u.id] || {};
+  const name = info.de || info.en || u.id || '?';
+  const cost = info.cost;
+  const color = COST_COLOR[cost] || '#888';
   return (
     <div className="relative flex flex-col items-center"
       onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
       <div className="w-12 h-12 rounded-md flex items-center justify-center text-sm font-bold bg-black/40 overflow-hidden"
         style={{ border: `2px solid ${color}` }}>
-        {u.image ? <img src={u.image} alt={u.name} className="w-full h-full object-cover" /> : u.name.charAt(0)}
+        {info.icon ? <img src={info.icon} alt={name} className="w-full h-full object-cover" /> : name.charAt(0)}
       </div>
-      <div className="text-[10px] text-gold">{'★'.repeat(u.stars)}</div>
+      {u.count > 1 && <div className="text-[10px] text-gold">×{u.count}</div>}
       <div className="flex gap-0.5 mt-0.5">
         {(u.items || []).map((it) => (
           <span key={it} className="w-3 h-3 rounded-sm bg-white/20" title={it} />
@@ -57,11 +63,9 @@ function ChampTile({ u }) {
       </div>
       {hover && (
         <div className="absolute z-10 bottom-full mb-2 w-48 p-2 rounded-lg bg-black/90 border border-white/20 text-xs">
-          <div className="font-semibold">{u.name} <span style={{ color }}>({u.cost}¢)</span></div>
-          <div className="text-white/60 mb-1">{'★'.repeat(u.stars)}</div>
+          <div className="font-semibold">{name} {cost != null && <span style={{ color }}>({cost}¢)</span>}</div>
           <div className="text-gold">Empfohlene Items:</div>
           <div>{(u.items || []).join(', ') || '–'}</div>
-          {u.itemInfo && <div className="text-white/60 mt-1">{u.itemInfo}</div>}
         </div>
       )}
     </div>
@@ -71,14 +75,14 @@ function ChampTile({ u }) {
 function Comps({ cdn }) {
   return (
     <div>
-      {comps.map((c) => (
-        <div key={c.name} className="p-3 mb-2 rounded-lg bg-white/5">
+      {comps.map((c, i) => (
+        <div key={i} className="p-3 mb-2 rounded-lg bg-white/5">
           <div className="flex items-center justify-between mb-2">
-            <div className="font-semibold text-sm">{c.name}</div>
+            <div className="font-semibold text-sm">{c.name || `Comp ${i + 1}`}</div>
             <Tier t={c.tier} />
           </div>
           <div className="flex flex-wrap gap-2">
-            {c.units.map((u) => <ChampTile key={u.name} u={u} />)}
+            {(c.units || []).map((u, j) => <ChampTile key={`${u.id}-${j}`} u={u} />)}
           </div>
         </div>
       ))}
