@@ -106,6 +106,9 @@ function extractComps(matches) {
   console.log(`Augments gesamt in ${totalBoards} Boards: ${augmentCount}`);
   if (augmentCount === 0) {
     console.warn("WARNUNG: Keine Augmente in den Matches gefunden. Pruefe die API-Felder.");
+    if (matches[0] && matches[0].info.participants[0]) {
+      console.log("Felder Teilnehmer 1:", Object.keys(matches[0].info.participants[0]));
+    }
   }
 
   const comps = [...map.values()]
