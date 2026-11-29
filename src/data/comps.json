@@ -1,23 +1,2304 @@
-[
-  {
-    "name": "Sternenwächter-Bund",
-    "tier": "S",
-    "units": [
-      { "name": "Aurelion", "cost": 4, "stars": 2, "image": "", "items": ["Sternenklinge", "Mondschild"], "itemInfo": "Sternenklinge: +AD, +Crit. Mondschild: reduziert Schaden um 20 % (fiktiv)." },
-      { "name": "Vexara", "cost": 3, "stars": 2, "image": "", "items": ["Bogen des Sturms"], "itemInfo": "Bogen des Sturms: +Angriffstempo (fiktiv)." },
-      { "name": "Korrin", "cost": 2, "stars": 1, "image": "", "items": ["Heilkristall"], "itemInfo": "Heilkristall: +Heilung (fiktiv)." },
-      { "name": "TODO_Wächter", "cost": 1, "stars": 1, "image": "", "items": [], "itemInfo": "TODO: Champion-Name Wächter ergänzen" }
-    ]
-  },
-  {
-    "name": "Schattenpakt",
-    "tier": "A",
-    "units": [
-      { "name": "Nyxa", "cost": 4, "stars": 2, "image": "", "items": ["Nachtdolch", "Seelenkette"], "itemInfo": "Nachtdolch: +Crit. Seelenkette: Lebensraub (fiktiv)." },
-      { "name": "Morrow", "cost": 2, "stars": 1, "image": "", "items": ["Schattenmantel"], "itemInfo": "Schattenmantel: +Ausweichen (fiktiv)." },
-      { "name": "Thalis", "cost": 1, "stars": 1, "image": "", "items": [], "itemInfo": "" },
-      { "name": "TODO_Yunara", "cost": 1, "stars": 1, "image": "", "items": [], "itemInfo": "TODO: Champion-Name Yunara ergänzen" },
-      { "name": "TODO_Kobuko", "cost": 1, "stars": 1, "image": "", "items": [], "itemInfo": "TODO: Champion-Name Kobuko ergänzen" }
-    ]
-  }
-]
+{
+  "set": 18,
+  "patch": null,
+  "updatedAt": "2026-11-29T23:17:26.870Z",
+  "matches": 120,
+  "comps": [
+    {
+      "traits": [
+        {
+          "name": "DA_18_Rival",
+          "units": 1
+        },
+        {
+          "name": "DA_18_Caustic",
+          "units": 1
+        }
+      ],
+      "games": 15,
+      "pickRate": 0.016,
+      "avgPlacement": 2.73,
+      "top4Rate": 0.73,
+      "winRate": 0.33,
+      "units": [
+        {
+          "id": "DA_18_Yorick",
+          "count": 15,
+          "items": [
+            "DA_TacticiansCape"
+          ]
+        },
+        {
+          "id": "DA_18_Rengar",
+          "count": 15,
+          "items": [
+            "DA_GuinsoosRageblade",
+            "DA_EdgeOfNight",
+            "DA_SteraksGage"
+          ]
+        },
+        {
+          "id": "DA_Vi18",
+          "count": 15,
+          "items": [
+            "DA_WarmogsArmor",
+            "DA_GargoyleStoneplate",
+            "DA_DragonsClaw"
+          ]
+        },
+        {
+          "id": "DA_18_MasterYi_AD",
+          "count": 15,
+          "items": [
+            "DA_GuinsoosRageblade",
+            "DA_EdgeOfNight",
+            "DA_TitansResolve"
+          ]
+        },
+        {
+          "id": "DA_KogMaw18_AD",
+          "count": 15,
+          "items": [
+            "DA_SpearOfShojin",
+            "DA_RedBuff",
+            "DA_InfinityEdge"
+          ]
+        },
+        {
+          "id": "DA_18_Sett",
+          "count": 14,
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage",
+            "DA_ProtectorsVow"
+          ]
+        },
+        {
+          "id": "DA_Nidalee18_AP",
+          "count": 14,
+          "items": [
+            "DA_HandOfJustice",
+            "DA_InfinityEdge",
+            "DA_RedBuff"
+          ]
+        },
+        {
+          "id": "DA_Krug18",
+          "count": 11,
+          "items": [
+            "DA_SpiritVisage",
+            "DA_BrambleVest",
+            "DA_Artifact_Hullcrusher"
+          ]
+        },
+        {
+          "id": "DA_Taric18",
+          "count": 2,
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage"
+          ]
+        }
+      ],
+      "augments": [],
+      "tier": null
+    },
+    {
+      "traits": [
+        {
+          "name": "DA_Riftbeast18",
+          "units": 7
+        },
+        {
+          "name": "DA_Emerald18",
+          "units": 1
+        }
+      ],
+      "games": 48,
+      "pickRate": 0.05,
+      "avgPlacement": 3.31,
+      "top4Rate": 0.75,
+      "winRate": 0.23,
+      "units": [
+        {
+          "id": "DA_Krug18",
+          "count": 48,
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage",
+            "DA_WarmogsArmor"
+          ]
+        },
+        {
+          "id": "DA_Sentinel18",
+          "count": 48,
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_ProtectorsVow",
+            "DA_Crownguard"
+          ]
+        },
+        {
+          "id": "DA_Taric18",
+          "count": 48,
+          "items": [
+            "DA_SteraksGage",
+            "DA_ThiefsGloves",
+            "DA_ProtectorsVow"
+          ]
+        },
+        {
+          "id": "DA_Murkwolf18",
+          "count": 47,
+          "items": [
+            "DA_InfinityEdge",
+            "DA_HextechGunblade",
+            "DA_HandOfJustice"
+          ]
+        },
+        {
+          "id": "DA_Brambleback18",
+          "count": 47,
+          "items": [
+            "DA_GuinsoosRageblade",
+            "DA_EdgeOfNight",
+            "DA_Quicksilver"
+          ]
+        },
+        {
+          "id": "DA_18_Sentry",
+          "count": 45,
+          "items": [
+            "DA_JeweledGauntlet",
+            "DA_BlueBuff",
+            "DA_ArchangelsStaff"
+          ]
+        },
+        {
+          "id": "DA_18_ElderDragon",
+          "count": 39,
+          "items": [
+            "DA_LastWhisper",
+            "DA_InfinityEdge",
+            "DA_RedBuff"
+          ]
+        },
+        {
+          "id": "DA_Scuttlecrab18",
+          "count": 17,
+          "items": [
+            "DA_ProtectorsVow",
+            "DA_SteadfastHeart",
+            "DA_GargoyleStoneplate"
+          ]
+        },
+        {
+          "id": "DA_Cinderling18",
+          "count": 10,
+          "items": [
+            "DA_GuinsoosRageblade",
+            "DA_EdgeOfNight",
+            "DA_ThiefsGloves"
+          ]
+        }
+      ],
+      "augments": [],
+      "tier": "S"
+    },
+    {
+      "traits": [
+        {
+          "name": "DA_18_Elderwood",
+          "units": 11
+        },
+        {
+          "name": "DA_18_Greenfather",
+          "units": 1
+        }
+      ],
+      "games": 15,
+      "pickRate": 0.016,
+      "avgPlacement": 3.4,
+      "top4Rate": 0.73,
+      "winRate": 0.27,
+      "units": [
+        {
+          "id": "DA_18_Alistar",
+          "count": 15,
+          "items": [
+            "DA_BrambleVest",
+            "DA_SpiritVisage",
+            "DA_GargoyleStoneplate"
+          ]
+        },
+        {
+          "id": "DA_18_Hecarim",
+          "count": 15,
+          "items": [
+            "DA_DragonsClaw",
+            "DA_Evenshroud",
+            "DA_Crownguard"
+          ]
+        },
+        {
+          "id": "DA_18_Ivern",
+          "count": 15,
+          "items": [
+            "DA_SpearOfShojin",
+            "DA_AdaptiveHelm",
+            "DA_GuinsoosRageblade"
+          ]
+        },
+        {
+          "id": "DA_18_Ornn",
+          "count": 13,
+          "items": [
+            "DA_TacticiansCrown"
+          ]
+        },
+        {
+          "id": "DA_18_Ezreal",
+          "count": 13,
+          "items": [
+            "DA_LastWhisper",
+            "DA_SpearOfShojin",
+            "DA_Deathblade"
+          ]
+        },
+        {
+          "id": "DA_18_LeBlanc",
+          "count": 9,
+          "items": [
+            "DA_VoidStaff",
+            "DA_AdaptiveHelm",
+            "DA_BlueBuff"
+          ]
+        },
+        {
+          "id": "DA_18_Xayah",
+          "count": 8,
+          "items": []
+        },
+        {
+          "id": "DA_Lux18_Base",
+          "count": 7,
+          "items": [
+            "DA_SpearOfShojin",
+            "DA_BlueBuff",
+            "DA_HextechGunblade"
+          ]
+        },
+        {
+          "id": "DA_18_Kennen",
+          "count": 5,
+          "items": [
+            "DA_EdgeOfNight",
+            "DA_TitansResolve",
+            "DA_HandOfJustice"
+          ]
+        }
+      ],
+      "augments": [],
+      "tier": null
+    },
+    {
+      "traits": [
+        {
+          "name": "DA_18_Summoner",
+          "units": 3
+        },
+        {
+          "name": "DA_18_ZyraUniqueTrait",
+          "units": 1
+        }
+      ],
+      "games": 13,
+      "pickRate": 0.014,
+      "avgPlacement": 3.69,
+      "top4Rate": 0.62,
+      "winRate": 0.15,
+      "units": [
+        {
+          "id": "DA_Krug18",
+          "count": 13,
+          "items": [
+            "DA_Evenshroud",
+            "DA_WarmogsArmor",
+            "DA_GargoyleStoneplate"
+          ]
+        },
+        {
+          "id": "DA_18_Zyra",
+          "count": 13,
+          "items": [
+            "DA_SpearOfShojin",
+            "DA_Morellonomicon",
+            "DA_RabadonsDeathcap"
+          ]
+        },
+        {
+          "id": "DA_18_Xayah",
+          "count": 10,
+          "items": [
+            "DA_LastWhisper",
+            "DA_RedBuff"
+          ]
+        },
+        {
+          "id": "DA_CrimsonRaptor18",
+          "count": 10,
+          "items": [
+            "DA_GuinsoosRageblade",
+            "DA_HextechGunblade",
+            "DA_TitansResolve"
+          ]
+        },
+        {
+          "id": "DA_18_Hecarim",
+          "count": 10,
+          "items": [
+            "DA_ProtectorsVow",
+            "DA_WarmogsArmor",
+            "DA_SpiritVisage"
+          ]
+        },
+        {
+          "id": "DA_18_Alistar",
+          "count": 10,
+          "items": [
+            "DA_BrambleVest"
+          ]
+        },
+        {
+          "id": "DA_Sentinel18",
+          "count": 10,
+          "items": [
+            "DA_ThiefsGloves",
+            "DA_AdaptiveHelm",
+            "DA_StrikersFlail"
+          ]
+        },
+        {
+          "id": "DA_Fiddlesticks18",
+          "count": 3,
+          "items": []
+        },
+        {
+          "id": "DA_18_Rakan",
+          "count": 3,
+          "items": []
+        }
+      ],
+      "augments": [],
+      "tier": null
+    },
+    {
+      "traits": [
+        {
+          "name": "DA_Emerald18",
+          "units": 1
+        },
+        {
+          "name": "DA_18_ZyraUniqueTrait",
+          "units": 1
+        }
+      ],
+      "games": 15,
+      "pickRate": 0.016,
+      "avgPlacement": 3.8,
+      "top4Rate": 0.67,
+      "winRate": 0.07,
+      "units": [
+        {
+          "id": "DA_18_Zyra",
+          "count": 15,
+          "items": [
+            "DA_VoidStaff",
+            "DA_Morellonomicon",
+            "DA_SpearOfShojin"
+          ]
+        },
+        {
+          "id": "DA_Taric18",
+          "count": 15,
+          "items": [
+            "DA_Crownguard",
+            "DA_Quicksilver",
+            "DA_ProtectorsVow"
+          ]
+        },
+        {
+          "id": "DA_18_Rakan",
+          "count": 14,
+          "items": []
+        },
+        {
+          "id": "DA_18_Lillia",
+          "count": 13,
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_AdaptiveHelm",
+            "DA_SpiritVisage"
+          ]
+        },
+        {
+          "id": "DA_18_Ahri",
+          "count": 13,
+          "items": [
+            "DA_JeweledGauntlet",
+            "DA_StrikersFlail",
+            "DA_SpearOfShojin"
+          ]
+        },
+        {
+          "id": "DA_18_Yorick",
+          "count": 13,
+          "items": []
+        },
+        {
+          "id": "DA_Fiddlesticks18",
+          "count": 13,
+          "items": [
+            "DA_DragonsClaw",
+            "DA_StrikersFlail",
+            "DA_Deathblade"
+          ]
+        },
+        {
+          "id": "DA_18_Sett",
+          "count": 13,
+          "items": [
+            "DA_WarmogsArmor",
+            "DA_GargoyleStoneplate",
+            "DA_SteraksGage"
+          ]
+        },
+        {
+          "id": "DA_18_Diana",
+          "count": 2,
+          "items": [
+            "DA_IonicSpark"
+          ]
+        }
+      ],
+      "augments": [],
+      "tier": null
+    },
+    {
+      "traits": [
+        {
+          "name": "DA_18_Executioner",
+          "units": 4
+        },
+        {
+          "name": "DA_FloraFatalis18",
+          "units": 2
+        }
+      ],
+      "games": 12,
+      "pickRate": 0.013,
+      "avgPlacement": 3.92,
+      "top4Rate": 0.58,
+      "winRate": 0.08,
+      "units": [
+        {
+          "id": "DA_Fiddlesticks18",
+          "count": 12,
+          "items": [
+            "DA_SunfireCape",
+            "DA_SteadfastHeart",
+            "DA_WarmogsArmor"
+          ]
+        },
+        {
+          "id": "DA_18_Soraka",
+          "count": 12,
+          "items": [
+            "DA_RabadonsDeathcap",
+            "DA_BlueBuff",
+            "DA_ThiefsGloves"
+          ]
+        },
+        {
+          "id": "DA_18_Ezreal",
+          "count": 11,
+          "items": [
+            "DA_Deathblade",
+            "DA_SpearOfShojin",
+            "DA_LastWhisper"
+          ]
+        },
+        {
+          "id": "DA_18_Kennen",
+          "count": 7,
+          "items": [
+            "DA_HandOfJustice",
+            "DA_ThiefsGloves",
+            "DA_RabadonsDeathcap"
+          ]
+        },
+        {
+          "id": "DA_18_Azir",
+          "count": 6,
+          "items": [
+            "DA_GuinsoosRageblade",
+            "DA_RabadonsDeathcap",
+            "DA_HextechGunblade"
+          ]
+        },
+        {
+          "id": "DA_Amumu18",
+          "count": 5,
+          "items": [
+            "DA_GargoyleStoneplate"
+          ]
+        },
+        {
+          "id": "DA_18_Yunara",
+          "count": 5,
+          "items": [
+            "DA_SpearOfShojin",
+            "DA_HextechGunblade",
+            "DA_InfinityEdge"
+          ]
+        },
+        {
+          "id": "DA_18_Alistar",
+          "count": 4,
+          "items": []
+        },
+        {
+          "id": "DA_18_Ornn",
+          "count": 4,
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage"
+          ]
+        }
+      ],
+      "augments": [],
+      "tier": null
+    },
+    {
+      "traits": [
+        {
+          "name": "DA_18_Greenfather",
+          "units": 1
+        },
+        {
+          "name": "DA_18_LuxUniqueTrait",
+          "units": 1
+        }
+      ],
+      "games": 25,
+      "pickRate": 0.026,
+      "avgPlacement": 3.96,
+      "top4Rate": 0.56,
+      "winRate": 0.32,
+      "units": [
+        {
+          "id": "DA_Lux18_Base",
+          "count": 27,
+          "items": [
+            "DA_JeweledGauntlet",
+            "DA_GiantSlayer",
+            "DA_SpearOfShojin"
+          ]
+        },
+        {
+          "id": "DA_18_Ivern",
+          "count": 25,
+          "items": [
+            "DA_SpearOfShojin",
+            "DA_VoidStaff",
+            "DA_Morellonomicon"
+          ]
+        },
+        {
+          "id": "DA_Taric18",
+          "count": 21,
+          "items": [
+            "DA_AdaptiveHelm",
+            "DA_SpiritVisage",
+            "DA_ProtectorsVow"
+          ]
+        },
+        {
+          "id": "DA_Amumu18",
+          "count": 18,
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_ProtectorsVow",
+            "DA_Evenshroud"
+          ]
+        },
+        {
+          "id": "DA_18_Maokai",
+          "count": 17,
+          "items": [
+            "DA_WarmogsArmor",
+            "DA_GargoyleStoneplate",
+            "DA_ProtectorsVow"
+          ]
+        },
+        {
+          "id": "DA_Sentinel18",
+          "count": 15,
+          "items": [
+            "DA_ProtectorsVow",
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage"
+          ]
+        },
+        {
+          "id": "DA_18_Kennen",
+          "count": 12,
+          "items": [
+            "DA_HandOfJustice",
+            "DA_JeweledGauntlet",
+            "DA_ThiefsGloves"
+          ]
+        },
+        {
+          "id": "DA_Draven18",
+          "count": 11,
+          "items": [
+            "DA_GuinsoosRageblade",
+            "DA_KrakensFury",
+            "DA_RedBuff"
+          ]
+        },
+        {
+          "id": "DA_18_Alune",
+          "count": 11,
+          "items": [
+            "DA_SpearOfShojin",
+            "DA_JeweledGauntlet",
+            "DA_StrikersFlail"
+          ]
+        }
+      ],
+      "augments": [],
+      "tier": "S"
+    },
+    {
+      "traits": [
+        {
+          "name": "DA_18_Greenfather",
+          "units": 1
+        },
+        {
+          "name": "DA_Emerald18",
+          "units": 1
+        }
+      ],
+      "games": 16,
+      "pickRate": 0.017,
+      "avgPlacement": 4,
+      "top4Rate": 0.63,
+      "winRate": 0.31,
+      "units": [
+        {
+          "id": "DA_18_Ivern",
+          "count": 16,
+          "items": [
+            "DA_SpearOfShojin",
+            "DA_AdaptiveHelm",
+            "DA_Morellonomicon"
+          ]
+        },
+        {
+          "id": "DA_Taric18",
+          "count": 16,
+          "items": [
+            "DA_Artifact_Hullcrusher",
+            "DA_SpiritVisage",
+            "DA_GargoyleStoneplate"
+          ]
+        },
+        {
+          "id": "DA_Fiddlesticks18",
+          "count": 11,
+          "items": [
+            "DA_SpiritVisage",
+            "DA_Crownguard",
+            "DA_AdaptiveHelm"
+          ]
+        },
+        {
+          "id": "DA_Sentinel18",
+          "count": 10,
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage",
+            "DA_ProtectorsVow"
+          ]
+        },
+        {
+          "id": "DA_18_Diana",
+          "count": 9,
+          "items": []
+        },
+        {
+          "id": "DA_18_Lillia",
+          "count": 9,
+          "items": [
+            "DA_SpiritVisage",
+            "DA_Crownguard",
+            "DA_ProtectorsVow"
+          ]
+        },
+        {
+          "id": "DA_18_Alune",
+          "count": 9,
+          "items": [
+            "DA_JeweledGauntlet",
+            "DA_BlueBuff",
+            "DA_ArchangelsStaff"
+          ]
+        },
+        {
+          "id": "DA_18_Rakan",
+          "count": 8,
+          "items": []
+        },
+        {
+          "id": "DA_18_Morgana",
+          "count": 8,
+          "items": [
+            "DA_VoidStaff",
+            "DA_Morellonomicon",
+            "DA_JeweledGauntlet"
+          ]
+        }
+      ],
+      "augments": [],
+      "tier": null
+    },
+    {
+      "traits": [
+        {
+          "name": "DA_18_Solar",
+          "units": 3
+        }
+      ],
+      "games": 58,
+      "pickRate": 0.061,
+      "avgPlacement": 4.19,
+      "top4Rate": 0.57,
+      "winRate": 0.16,
+      "units": [
+        {
+          "id": "DA_18_Leona",
+          "count": 58,
+          "items": [
+            "DA_WarmogsArmor",
+            "DA_GargoyleStoneplate",
+            "DA_AdaptiveHelm"
+          ]
+        },
+        {
+          "id": "DA_18_Sejuani",
+          "count": 58,
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_WarmogsArmor",
+            "DA_SpiritVisage"
+          ]
+        },
+        {
+          "id": "DA_18_Kayle",
+          "count": 58,
+          "items": [
+            "DA_GuinsoosRageblade",
+            "DA_VoidStaff",
+            "DA_LastWhisper"
+          ]
+        },
+        {
+          "id": "DA_Karma18",
+          "count": 36,
+          "items": [
+            "DA_BlueBuff",
+            "DA_JeweledGauntlet",
+            "DA_RabadonsDeathcap"
+          ]
+        },
+        {
+          "id": "DA_18_Yorick",
+          "count": 36,
+          "items": [
+            "DA_WarmogsArmor",
+            "DA_Crownguard",
+            "DA_GargoyleStoneplate"
+          ]
+        },
+        {
+          "id": "DA_18_Yunara",
+          "count": 36,
+          "items": [
+            "DA_SpearOfShojin",
+            "DA_Deathblade",
+            "DA_LastWhisper"
+          ]
+        },
+        {
+          "id": "DA_18_LeBlanc",
+          "count": 32,
+          "items": [
+            "DA_VoidStaff",
+            "DA_Morellonomicon",
+            "DA_SpearOfShojin"
+          ]
+        },
+        {
+          "id": "DA_18_Azir",
+          "count": 22,
+          "items": [
+            "DA_VoidStaff",
+            "DA_RabadonsDeathcap",
+            "DA_StrikersFlail"
+          ]
+        },
+        {
+          "id": "DA_18_Ornn",
+          "count": 22,
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_Crownguard",
+            "DA_WarmogsArmor"
+          ]
+        }
+      ],
+      "augments": [],
+      "tier": "A"
+    },
+    {
+      "traits": [
+        {
+          "name": "DA_18_Invoker",
+          "units": 3
+        }
+      ],
+      "games": 23,
+      "pickRate": 0.024,
+      "avgPlacement": 4.35,
+      "top4Rate": 0.57,
+      "winRate": 0.09,
+      "units": [
+        {
+          "id": "DA_18_Morgana",
+          "count": 23,
+          "items": [
+            "DA_VoidStaff",
+            "DA_Morellonomicon",
+            "DA_HextechGunblade"
+          ]
+        },
+        {
+          "id": "DA_Sentinel18",
+          "count": 22,
+          "items": [
+            "DA_ProtectorsVow",
+            "DA_SpiritVisage",
+            "DA_AdaptiveHelm"
+          ]
+        },
+        {
+          "id": "DA_18_Hecarim",
+          "count": 20,
+          "items": [
+            "DA_SteadfastHeart",
+            "DA_ProtectorsVow",
+            "DA_GargoyleStoneplate"
+          ]
+        },
+        {
+          "id": "DA_18_Teemo",
+          "count": 17,
+          "items": [
+            "DA_JeweledGauntlet",
+            "DA_SpearOfShojin",
+            "DA_StrikersFlail"
+          ]
+        },
+        {
+          "id": "DA_18_Alistar",
+          "count": 17,
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_WarmogsArmor",
+            "DA_SunfireCape"
+          ]
+        },
+        {
+          "id": "DA_18_Kobuko",
+          "count": 17,
+          "items": [
+            "DA_WarmogsArmor",
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage"
+          ]
+        },
+        {
+          "id": "DA_18_LeBlanc",
+          "count": 17,
+          "items": [
+            "DA_SpearOfShojin",
+            "DA_VoidStaff",
+            "DA_RabadonsDeathcap"
+          ]
+        },
+        {
+          "id": "DA_18_Veigar",
+          "count": 16,
+          "items": [
+            "DA_VoidStaff",
+            "DA_Artifact_LichBane",
+            "DA_ArchangelsStaff"
+          ]
+        },
+        {
+          "id": "DA_18_Sentry",
+          "count": 7,
+          "items": []
+        }
+      ],
+      "augments": [],
+      "tier": "A"
+    },
+    {
+      "traits": [
+        {
+          "name": "DA_FloraFatalis18",
+          "units": 2
+        },
+        {
+          "name": "DA_18_ZyraUniqueTrait",
+          "units": 1
+        }
+      ],
+      "games": 13,
+      "pickRate": 0.014,
+      "avgPlacement": 4.54,
+      "top4Rate": 0.54,
+      "winRate": 0.08,
+      "units": [
+        {
+          "id": "DA_Fiddlesticks18",
+          "count": 13,
+          "items": [
+            "DA_SpiritVisage",
+            "DA_ThiefsGloves",
+            "DA_SteadfastHeart"
+          ]
+        },
+        {
+          "id": "DA_18_Zyra",
+          "count": 13,
+          "items": [
+            "DA_VoidStaff",
+            "DA_Morellonomicon",
+            "DA_GiantSlayer"
+          ]
+        },
+        {
+          "id": "DA_18_Veigar",
+          "count": 11,
+          "items": []
+        },
+        {
+          "id": "DA_18_Azir",
+          "count": 11,
+          "items": [
+            "DA_GuinsoosRageblade",
+            "DA_HextechGunblade",
+            "DA_RabadonsDeathcap"
+          ]
+        },
+        {
+          "id": "DA_18_Rammus",
+          "count": 11,
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_WarmogsArmor",
+            "DA_Crownguard"
+          ]
+        },
+        {
+          "id": "DA_18_Teemo",
+          "count": 11,
+          "items": []
+        },
+        {
+          "id": "DA_18_Soraka",
+          "count": 11,
+          "items": [
+            "DA_AdaptiveHelm",
+            "DA_GuinsoosRageblade",
+            "DA_ArchangelsStaff"
+          ]
+        },
+        {
+          "id": "DA_18_Kennen",
+          "count": 2,
+          "items": [
+            "DA_ThiefsGloves",
+            "DA_AdaptiveHelm",
+            "DA_KrakensFury"
+          ]
+        },
+        {
+          "id": "DA_18_Ezreal",
+          "count": 2,
+          "items": [
+            "DA_ThiefsGloves",
+            "DA_GiantSlayer",
+            "DA_KrakensFury"
+          ]
+        }
+      ],
+      "augments": [],
+      "tier": null
+    },
+    {
+      "traits": [
+        {
+          "name": "DA_18_Greenfather",
+          "units": 1
+        },
+        {
+          "name": "DA_18_Maokai_UniqueTrait",
+          "units": 1
+        }
+      ],
+      "games": 51,
+      "pickRate": 0.054,
+      "avgPlacement": 4.55,
+      "top4Rate": 0.43,
+      "winRate": 0.24,
+      "units": [
+        {
+          "id": "DA_18_Ivern",
+          "count": 55,
+          "items": [
+            "DA_SpearOfShojin",
+            "DA_AdaptiveHelm",
+            "DA_GuinsoosRageblade"
+          ]
+        },
+        {
+          "id": "DA_18_Maokai",
+          "count": 53,
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_WarmogsArmor",
+            "DA_SpiritVisage"
+          ]
+        },
+        {
+          "id": "DA_Amumu18",
+          "count": 45,
+          "items": [
+            "DA_Crownguard",
+            "DA_GargoyleStoneplate",
+            "DA_WarmogsArmor"
+          ]
+        },
+        {
+          "id": "DA_18_Kennen",
+          "count": 39,
+          "items": [
+            "DA_EdgeOfNight",
+            "DA_ThiefsGloves",
+            "DA_Bloodthirster"
+          ]
+        },
+        {
+          "id": "DA_Taric18",
+          "count": 38,
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_Evenshroud",
+            "DA_ProtectorsVow"
+          ]
+        },
+        {
+          "id": "DA_Draven18",
+          "count": 36,
+          "items": [
+            "DA_GuinsoosRageblade",
+            "DA_KrakensFury",
+            "DA_Deathblade"
+          ]
+        },
+        {
+          "id": "DA_Sentinel18",
+          "count": 21,
+          "items": [
+            "DA_WarmogsArmor",
+            "DA_SpiritVisage",
+            "DA_ProtectorsVow"
+          ]
+        },
+        {
+          "id": "DA_18_Ezreal",
+          "count": 21,
+          "items": [
+            "DA_LastWhisper",
+            "DA_SpearOfShojin",
+            "DA_Deathblade"
+          ]
+        },
+        {
+          "id": "DA_18_ElderDragon",
+          "count": 19,
+          "items": [
+            "DA_InfinityEdge",
+            "DA_SteraksGage",
+            "DA_LastWhisper"
+          ]
+        }
+      ],
+      "augments": [],
+      "tier": "B"
+    },
+    {
+      "traits": [
+        {
+          "name": "DA_FloraFatalis18",
+          "units": 2
+        },
+        {
+          "name": "DA_18_Elderwood",
+          "units": 5
+        }
+      ],
+      "games": 14,
+      "pickRate": 0.015,
+      "avgPlacement": 4.57,
+      "top4Rate": 0.5,
+      "winRate": 0.14,
+      "units": [
+        {
+          "id": "DA_18_Alistar",
+          "count": 14,
+          "items": [
+            "DA_ThiefsGloves",
+            "DA_Evenshroud",
+            "DA_SteadfastHeart"
+          ]
+        },
+        {
+          "id": "DA_Fiddlesticks18",
+          "count": 14,
+          "items": [
+            "DA_SpiritVisage",
+            "DA_Evenshroud",
+            "DA_SunfireCape"
+          ]
+        },
+        {
+          "id": "DA_18_Soraka",
+          "count": 14,
+          "items": [
+            "DA_RabadonsDeathcap",
+            "DA_BlueBuff",
+            "DA_NashorsTooth"
+          ]
+        },
+        {
+          "id": "DA_18_Ezreal",
+          "count": 14,
+          "items": [
+            "DA_LastWhisper",
+            "DA_SpearOfShojin",
+            "DA_Deathblade"
+          ]
+        },
+        {
+          "id": "DA_18_Hecarim",
+          "count": 13,
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_SunfireCape",
+            "DA_DragonsClaw"
+          ]
+        },
+        {
+          "id": "DA_18_Ornn",
+          "count": 13,
+          "items": []
+        },
+        {
+          "id": "DA_18_LeBlanc",
+          "count": 9,
+          "items": [
+            "DA_EdgeOfNight",
+            "DA_RabadonsDeathcap"
+          ]
+        },
+        {
+          "id": "DA_18_Ivern",
+          "count": 4,
+          "items": [
+            "DA_RedBuff"
+          ]
+        },
+        {
+          "id": "DA_18_Kennen",
+          "count": 3,
+          "items": [
+            "DA_Morellonomicon",
+            "DA_SunfireCape"
+          ]
+        }
+      ],
+      "augments": [],
+      "tier": null
+    },
+    {
+      "traits": [
+        {
+          "name": "DA_18_Elderwood",
+          "units": 9
+        },
+        {
+          "name": "DA_18_LuxUniqueTrait",
+          "units": 1
+        }
+      ],
+      "games": 11,
+      "pickRate": 0.012,
+      "avgPlacement": 4.64,
+      "top4Rate": 0.45,
+      "winRate": 0.18,
+      "units": [
+        {
+          "id": "DA_18_Alistar",
+          "count": 11,
+          "items": [
+            "DA_WarmogsArmor",
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage_"
+          ]
+        },
+        {
+          "id": "DA_Lux18_Base",
+          "count": 11,
+          "items": [
+            "DA_SpearOfShojin",
+            "DA_AdaptiveHelm",
+            "DA_ArchangelsStaff"
+          ]
+        },
+        {
+          "id": "DA_18_Hecarim",
+          "count": 9,
+          "items": [
+            "DA_Crownguard",
+            "DA_SunfireCape",
+            "DA_GargoyleStoneplate"
+          ]
+        },
+        {
+          "id": "DA_18_Ornn",
+          "count": 9,
+          "items": [
+            "DA_ThiefsGloves",
+            "DA_TitansResolve",
+            "DA_GiantSlayer"
+          ]
+        },
+        {
+          "id": "DA_18_Ezreal",
+          "count": 9,
+          "items": [
+            "DA_LastWhisper",
+            "DA_SpearOfShojin",
+            "DA_InfinityEdge"
+          ]
+        },
+        {
+          "id": "DA_18_LeBlanc",
+          "count": 6,
+          "items": []
+        },
+        {
+          "id": "DA_18_Xayah",
+          "count": 6,
+          "items": [
+            "DA_KrakensFury",
+            "DA_GuinsoosRageblade"
+          ]
+        },
+        {
+          "id": "DA_18_Lillia",
+          "count": 6,
+          "items": [
+            "DA_ProtectorsVow",
+            "DA_BrambleVest",
+            "DA_GargoyleStoneplate"
+          ]
+        },
+        {
+          "id": "DA_18_Aphelios",
+          "count": 4,
+          "items": [
+            "DA_GuinsoosRageblade",
+            "DA_KrakensFury"
+          ]
+        }
+      ],
+      "augments": [],
+      "tier": null
+    },
+    {
+      "traits": [
+        {
+          "name": "DA_18_Caustic",
+          "units": 1
+        }
+      ],
+      "games": 39,
+      "pickRate": 0.041,
+      "avgPlacement": 4.69,
+      "top4Rate": 0.38,
+      "winRate": 0.03,
+      "units": [
+        {
+          "id": "DA_KogMaw18_AD",
+          "count": 39,
+          "items": [
+            "DA_RedBuff",
+            "DA_GuinsoosRageblade",
+            "DA_StrikersFlail"
+          ]
+        },
+        {
+          "id": "DA_Nidalee18_AP",
+          "count": 39,
+          "items": [
+            "DA_SteraksGage",
+            "DA_InfinityEdge",
+            "DA_EdgeOfNight"
+          ]
+        },
+        {
+          "id": "DA_Sentinel18",
+          "count": 38,
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_ProtectorsVow",
+            "DA_WarmogsArmor"
+          ]
+        },
+        {
+          "id": "DA_Amumu18",
+          "count": 38,
+          "items": [
+            "DA_WarmogsArmor",
+            "DA_GargoyleStoneplate",
+            "DA_Crownguard"
+          ]
+        },
+        {
+          "id": "DA_18_Rakan",
+          "count": 26,
+          "items": []
+        },
+        {
+          "id": "DA_18_Shen",
+          "count": 24,
+          "items": [
+            "DA_ThiefsGloves",
+            "DA_InfinityEdge",
+            "DA_RedBuff"
+          ]
+        },
+        {
+          "id": "DA_18_Sivir",
+          "count": 24,
+          "items": [
+            "DA_InfinityEdge",
+            "DA_BlueBuff",
+            "DA_Deathblade"
+          ]
+        },
+        {
+          "id": "DA_18_Lillia",
+          "count": 24,
+          "items": [
+            "DA_ProtectorsVow",
+            "DA_ThiefsGloves",
+            "DA_WarmogsArmor"
+          ]
+        },
+        {
+          "id": "DA_18_Diana",
+          "count": 15,
+          "items": [
+            "DA_HextechGunblade"
+          ]
+        }
+      ],
+      "augments": [],
+      "tier": "B"
+    },
+    {
+      "traits": [
+        {
+          "name": "DA_Riftbeast18",
+          "units": 7
+        },
+        {
+          "name": "DA_18_ApexPredator",
+          "units": 1
+        }
+      ],
+      "games": 37,
+      "pickRate": 0.039,
+      "avgPlacement": 4.73,
+      "top4Rate": 0.49,
+      "winRate": 0.03,
+      "units": [
+        {
+          "id": "DA_Brambleback18",
+          "count": 39,
+          "items": [
+            "DA_GuinsoosRageblade",
+            "DA_EdgeOfNight",
+            "DA_Quicksilver"
+          ]
+        },
+        {
+          "id": "DA_Murkwolf18",
+          "count": 37,
+          "items": [
+            "DA_Deathblade",
+            "DA_InfinityEdge",
+            "DA_LastWhisper"
+          ]
+        },
+        {
+          "id": "DA_Sentinel18",
+          "count": 37,
+          "items": [
+            "DA_AdaptiveHelm",
+            "DA_WarmogsArmor",
+            "DA_Crownguard"
+          ]
+        },
+        {
+          "id": "DA_18_ElderDragon",
+          "count": 37,
+          "items": [
+            "DA_InfinityEdge",
+            "DA_LastWhisper",
+            "DA_SteraksGage"
+          ]
+        },
+        {
+          "id": "DA_Krug18",
+          "count": 36,
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage",
+            "DA_WarmogsArmor"
+          ]
+        },
+        {
+          "id": "DA_18_Sentry",
+          "count": 31,
+          "items": [
+            "DA_ArchangelsStaff",
+            "DA_BlueBuff",
+            "DA_JeweledGauntlet"
+          ]
+        },
+        {
+          "id": "DA_18_Sett",
+          "count": 14,
+          "items": [
+            "DA_SteraksGage",
+            "DA_WarmogsArmor",
+            "DA_SpiritVisage"
+          ]
+        },
+        {
+          "id": "DA_Scuttlecrab18",
+          "count": 10,
+          "items": [
+            "DA_IonicSpark",
+            "DA_WarmogsArmor"
+          ]
+        },
+        {
+          "id": "DA_18_Diana",
+          "count": 7,
+          "items": [
+            "DA_AdaptiveHelm",
+            "DA_IonicSpark",
+            "DA_WarmogsArmor"
+          ]
+        }
+      ],
+      "augments": [],
+      "tier": "B"
+    },
+    {
+      "traits": [
+        {
+          "name": "DA_18_Spellweaver",
+          "units": 4
+        }
+      ],
+      "games": 10,
+      "pickRate": 0.01,
+      "avgPlacement": 4.9,
+      "top4Rate": 0.4,
+      "winRate": 0,
+      "units": [
+        {
+          "id": "DA_18_Ornn",
+          "count": 10,
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_WarmogsArmor",
+            "DA_DragonsClaw"
+          ]
+        },
+        {
+          "id": "DA_18_Veigar",
+          "count": 10,
+          "items": [
+            "DA_JeweledGauntlet",
+            "DA_BlueBuff",
+            "DA_Artifact_Manazane"
+          ]
+        },
+        {
+          "id": "DA_18_Alistar",
+          "count": 10,
+          "items": [
+            "DA_ThiefsGloves",
+            "DA_GargoyleStoneplate",
+            "DA_WarmogsArmor"
+          ]
+        },
+        {
+          "id": "DA_18_LeBlanc",
+          "count": 10,
+          "items": [
+            "DA_VoidStaff",
+            "DA_Morellonomicon",
+            "DA_RabadonsDeathcap"
+          ]
+        },
+        {
+          "id": "DA_18_RekSai",
+          "count": 10,
+          "items": [
+            "DA_WarmogsArmor",
+            "DA_DragonsClaw",
+            "DA_SpiritVisage"
+          ]
+        },
+        {
+          "id": "DA_18_Cassiopeia",
+          "count": 10,
+          "items": [
+            "DA_VoidStaff",
+            "DA_RabadonsDeathcap",
+            "DA_SpearOfShojin"
+          ]
+        },
+        {
+          "id": "DA_Fiddlesticks18",
+          "count": 10,
+          "items": [
+            "DA_Crownguard",
+            "DA_ProtectorsVow",
+            "DA_SunfireCape"
+          ]
+        },
+        {
+          "id": "DA_18_Ahri",
+          "count": 3,
+          "items": [
+            "DA_SpearOfShojin",
+            "DA_VoidStaff",
+            "DA_GiantSlayer"
+          ]
+        },
+        {
+          "id": "DA_Gromp18_AP",
+          "count": 1,
+          "items": []
+        }
+      ],
+      "augments": [],
+      "tier": null
+    },
+    {
+      "traits": [
+        {
+          "name": "DA_Juggernaut18",
+          "units": 6
+        },
+        {
+          "name": "DA_18_Maokai_UniqueTrait",
+          "units": 1
+        }
+      ],
+      "games": 12,
+      "pickRate": 0.013,
+      "avgPlacement": 5.08,
+      "top4Rate": 0.42,
+      "winRate": 0,
+      "units": [
+        {
+          "id": "DA_Vi18",
+          "count": 12,
+          "items": [
+            "DA_BrambleVest",
+            "DA_NashorsTooth",
+            "DA_Evenshroud"
+          ]
+        },
+        {
+          "id": "DA_Amumu18",
+          "count": 12,
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_Crownguard",
+            "DA_SteadfastHeart"
+          ]
+        },
+        {
+          "id": "DA_18_Maokai",
+          "count": 12,
+          "items": [
+            "DA_AdaptiveHelm",
+            "DA_GargoyleStoneplate",
+            "DA_Evenshroud"
+          ]
+        },
+        {
+          "id": "DA_18_Rakan",
+          "count": 10,
+          "items": []
+        },
+        {
+          "id": "DA_Scuttlecrab18",
+          "count": 9,
+          "items": [
+            "DA_WarmogsArmor",
+            "DA_SpiritVisage",
+            "DA_DragonsClaw"
+          ]
+        },
+        {
+          "id": "DA_18_Sivir",
+          "count": 9,
+          "items": [
+            "DA_InfinityEdge",
+            "DA_BlueBuff",
+            "DA_RedBuff"
+          ]
+        },
+        {
+          "id": "DA_18_Sejuani",
+          "count": 7,
+          "items": [
+            "DA_Evenshroud",
+            "DA_SunfireCape",
+            "DA_AdaptiveHelm"
+          ]
+        },
+        {
+          "id": "DA_18_Yorick",
+          "count": 5,
+          "items": []
+        },
+        {
+          "id": "DA_18_Zyra",
+          "count": 5,
+          "items": [
+            "DA_ArchangelsStaff",
+            "DA_HextechGunblade",
+            "DA_VoidStaff"
+          ]
+        }
+      ],
+      "augments": [],
+      "tier": null
+    },
+    {
+      "traits": [
+        {
+          "name": "DA_18_Summoner",
+          "units": 3
+        },
+        {
+          "name": "DA_FloraFatalis18",
+          "units": 2
+        }
+      ],
+      "games": 16,
+      "pickRate": 0.017,
+      "avgPlacement": 5.13,
+      "top4Rate": 0.38,
+      "winRate": 0.06,
+      "units": [
+        {
+          "id": "DA_18_Yorick",
+          "count": 16,
+          "items": [
+            "DA_WarmogsArmor"
+          ]
+        },
+        {
+          "id": "DA_18_Azir",
+          "count": 16,
+          "items": [
+            "DA_GuinsoosRageblade",
+            "DA_HextechGunblade",
+            "DA_RedBuff"
+          ]
+        },
+        {
+          "id": "DA_18_Zyra",
+          "count": 16,
+          "items": [
+            "DA_VoidStaff",
+            "DA_SpearOfShojin",
+            "DA_Morellonomicon"
+          ]
+        },
+        {
+          "id": "DA_Fiddlesticks18",
+          "count": 16,
+          "items": [
+            "DA_AdaptiveHelm",
+            "DA_Artifact_TheIndomitable",
+            "DA_ProtectorsVow"
+          ]
+        },
+        {
+          "id": "DA_18_Soraka",
+          "count": 16,
+          "items": [
+            "DA_RabadonsDeathcap",
+            "DA_SpearOfShojin",
+            "DA_JeweledGauntlet"
+          ]
+        },
+        {
+          "id": "DA_18_Malphite",
+          "count": 13,
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_WarmogsArmor",
+            "DA_Crownguard"
+          ]
+        },
+        {
+          "id": "DA_Amumu18",
+          "count": 11,
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_IonicSpark",
+            "DA_ProtectorsVow"
+          ]
+        },
+        {
+          "id": "DA_18_Kennen",
+          "count": 5,
+          "items": [
+            "DA_ThiefsGloves",
+            "DA_EdgeOfNight",
+            "DA_Quicksilver"
+          ]
+        },
+        {
+          "id": "DA_18_Shen",
+          "count": 3,
+          "items": []
+        }
+      ],
+      "augments": [],
+      "tier": null
+    },
+    {
+      "traits": [
+        {
+          "name": "DA_18_Caustic",
+          "units": 1
+        },
+        {
+          "name": "DA_18_Adaptor",
+          "units": 3
+        }
+      ],
+      "games": 13,
+      "pickRate": 0.014,
+      "avgPlacement": 5.15,
+      "top4Rate": 0.38,
+      "winRate": 0.08,
+      "units": [
+        {
+          "id": "DA_Nidalee18_AP",
+          "count": 13,
+          "items": [
+            "DA_GuinsoosRageblade",
+            "DA_InfinityEdge",
+            "DA_RabadonsDeathcap"
+          ]
+        },
+        {
+          "id": "DA_KogMaw18_AD",
+          "count": 13,
+          "items": [
+            "DA_RedBuff",
+            "DA_SpearOfShojin",
+            "DA_GiantSlayer"
+          ]
+        },
+        {
+          "id": "DA_Vi18",
+          "count": 12,
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage",
+            "DA_AdaptiveHelm"
+          ]
+        },
+        {
+          "id": "DA_18_MasterYi_AD",
+          "count": 11,
+          "items": [
+            "DA_GuinsoosRageblade",
+            "DA_Quicksilver",
+            "DA_EdgeOfNight"
+          ]
+        },
+        {
+          "id": "DA_18_Yorick",
+          "count": 10,
+          "items": []
+        },
+        {
+          "id": "DA_18_Sett",
+          "count": 10,
+          "items": [
+            "DA_WarmogsArmor",
+            "DA_AdaptiveHelm",
+            "DA_Bloodthirster"
+          ]
+        },
+        {
+          "id": "DA_Krug18",
+          "count": 9,
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_SunfireCape",
+            "DA_TitansResolve"
+          ]
+        },
+        {
+          "id": "DA_Gromp18_AP",
+          "count": 4,
+          "items": []
+        },
+        {
+          "id": "DA_18_Akali_AD",
+          "count": 2,
+          "items": []
+        }
+      ],
+      "augments": [],
+      "tier": null
+    },
+    {
+      "traits": [
+        {
+          "name": "DA_18_Elderwood",
+          "units": 8
+        }
+      ],
+      "games": 15,
+      "pickRate": 0.016,
+      "avgPlacement": 5.27,
+      "top4Rate": 0.4,
+      "winRate": 0.07,
+      "units": [
+        {
+          "id": "DA_18_Alistar",
+          "count": 15,
+          "items": [
+            "DA_SpiritVisage",
+            "DA_DragonsClaw"
+          ]
+        },
+        {
+          "id": "DA_18_Ornn",
+          "count": 15,
+          "items": [
+            "DA_WarmogsArmor",
+            "DA_SunfireCape",
+            "DA_GargoyleStoneplate"
+          ]
+        },
+        {
+          "id": "DA_18_Hecarim",
+          "count": 15,
+          "items": [
+            "DA_Evenshroud",
+            "DA_Crownguard",
+            "DA_SpiritVisage"
+          ]
+        },
+        {
+          "id": "DA_18_Ezreal",
+          "count": 15,
+          "items": [
+            "DA_LastWhisper",
+            "DA_SpearOfShojin",
+            "DA_Deathblade"
+          ]
+        },
+        {
+          "id": "DA_18_Xayah",
+          "count": 14,
+          "items": [
+            "DA_InfinityEdge",
+            "DA_Morellonomicon",
+            "DA_KrakensFury"
+          ]
+        },
+        {
+          "id": "DA_18_Lillia",
+          "count": 13,
+          "items": [
+            "DA_AdaptiveHelm",
+            "DA_ProtectorsVow",
+            "DA_Crownguard"
+          ]
+        },
+        {
+          "id": "DA_18_Aphelios",
+          "count": 10,
+          "items": [
+            "DA_KrakensFury",
+            "DA_GuinsoosRageblade",
+            "DA_InfinityEdge"
+          ]
+        },
+        {
+          "id": "DA_18_LeBlanc",
+          "count": 5,
+          "items": [
+            "DA_Morellonomicon"
+          ]
+        },
+        {
+          "id": "DA_18_Kennen",
+          "count": 4,
+          "items": [
+            "DA_Bloodthirster",
+            "DA_HandOfJustice",
+            "DA_AdaptiveHelm"
+          ]
+        }
+      ],
+      "augments": [],
+      "tier": null
+    },
+    {
+      "traits": [
+        {
+          "name": "DA_18_Defender",
+          "units": 6
+        },
+        {
+          "name": "DA_18_Rival",
+          "units": 1
+        }
+      ],
+      "games": 10,
+      "pickRate": 0.01,
+      "avgPlacement": 5.6,
+      "top4Rate": 0.3,
+      "winRate": 0,
+      "units": [
+        {
+          "id": "DA_18_Shen",
+          "count": 11,
+          "items": [
+            "DA_ThiefsGloves",
+            "DA_IonicSpark",
+            "DA_VoidStaff"
+          ]
+        },
+        {
+          "id": "DA_18_Cassiopeia",
+          "count": 10,
+          "items": [
+            "DA_SpearOfShojin",
+            "DA_ArchangelsStaff",
+            "DA_HextechGunblade"
+          ]
+        },
+        {
+          "id": "DA_18_Rengar",
+          "count": 10,
+          "items": [
+            "DA_GuinsoosRageblade",
+            "DA_Quicksilver",
+            "DA_TitansResolve"
+          ]
+        },
+        {
+          "id": "DA_Fiddlesticks18",
+          "count": 10,
+          "items": [
+            "DA_Crownguard",
+            "DA_SunfireCape",
+            "DA_ThiefsGloves"
+          ]
+        },
+        {
+          "id": "DA_18_Rammus",
+          "count": 10,
+          "items": [
+            "DA_WarmogsArmor",
+            "DA_SteadfastHeart",
+            "DA_SunfireCape"
+          ]
+        },
+        {
+          "id": "DA_18_Lillia",
+          "count": 9,
+          "items": [
+            "DA_ProtectorsVow",
+            "DA_DragonsClaw",
+            "DA_ThiefsGloves"
+          ]
+        },
+        {
+          "id": "DA_18_Ornn",
+          "count": 7,
+          "items": [
+            "DA_SpiritVisage",
+            "DA_Evenshroud"
+          ]
+        },
+        {
+          "id": "DA_18_Leona",
+          "count": 5,
+          "items": [
+            "DA_SunfireCape",
+            "DA_WarmogsArmor",
+            "DA_GargoyleStoneplate"
+          ]
+        },
+        {
+          "id": "DA_18_Varus",
+          "count": 1,
+          "items": []
+        }
+      ],
+      "augments": [],
+      "tier": null
+    },
+    {
+      "traits": [
+        {
+          "name": "DA_18_ZyraUniqueTrait",
+          "units": 1
+        }
+      ],
+      "games": 29,
+      "pickRate": 0.03,
+      "avgPlacement": 5.79,
+      "top4Rate": 0.28,
+      "winRate": 0.03,
+      "units": [
+        {
+          "id": "DA_18_Zyra",
+          "count": 29,
+          "items": [
+            "DA_VoidStaff",
+            "DA_SpearOfShojin",
+            "DA_Morellonomicon"
+          ]
+        },
+        {
+          "id": "DA_18_Sett",
+          "count": 29,
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_WarmogsArmor",
+            "DA_DragonsClaw"
+          ]
+        },
+        {
+          "id": "DA_18_Ahri",
+          "count": 28,
+          "items": [
+            "DA_JeweledGauntlet",
+            "DA_SpearOfShojin",
+            "DA_StrikersFlail"
+          ]
+        },
+        {
+          "id": "DA_18_Yorick",
+          "count": 28,
+          "items": []
+        },
+        {
+          "id": "DA_Fiddlesticks18",
+          "count": 28,
+          "items": [
+            "DA_SteadfastHeart",
+            "DA_SunfireCape",
+            "DA_ThiefsGloves"
+          ]
+        },
+        {
+          "id": "DA_18_Lillia",
+          "count": 23,
+          "items": [
+            "DA_ProtectorsVow",
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage"
+          ]
+        },
+        {
+          "id": "DA_18_Rakan",
+          "count": 20,
+          "items": []
+        },
+        {
+          "id": "DA_Sentinel18",
+          "count": 7,
+          "items": [
+            "DA_SpiritVisage",
+            "DA_ProtectorsVow",
+            "DA_Bloodthirster"
+          ]
+        },
+        {
+          "id": "DA_Krug18",
+          "count": 6,
+          "items": [
+            "DA_BrambleVest",
+            "DA_ThiefsGloves",
+            "DA_DragonsClaw"
+          ]
+        }
+      ],
+      "augments": [],
+      "tier": "C"
+    },
+    {
+      "traits": [
+        {
+          "name": "DA_Riftbeast18",
+          "units": 7
+        }
+      ],
+      "games": 31,
+      "pickRate": 0.033,
+      "avgPlacement": 5.97,
+      "top4Rate": 0.16,
+      "winRate": 0,
+      "units": [
+        {
+          "id": "DA_Murkwolf18",
+          "count": 32,
+          "items": [
+            "DA_ThiefsGloves",
+            "DA_InfinityEdge",
+            "DA_StrikersFlail"
+          ]
+        },
+        {
+          "id": "DA_Brambleback18",
+          "count": 32,
+          "items": [
+            "DA_EdgeOfNight",
+            "DA_GuinsoosRageblade",
+            "DA_Quicksilver"
+          ]
+        },
+        {
+          "id": "DA_18_Sentry",
+          "count": 32,
+          "items": [
+            "DA_GiantSlayer",
+            "DA_RabadonsDeathcap",
+            "DA_ArchangelsStaff"
+          ]
+        },
+        {
+          "id": "DA_Krug18",
+          "count": 31,
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_WarmogsArmor",
+            "DA_SpiritVisage"
+          ]
+        },
+        {
+          "id": "DA_Sentinel18",
+          "count": 31,
+          "items": [
+            "DA_ProtectorsVow",
+            "DA_AdaptiveHelm",
+            "DA_WarmogsArmor"
+          ]
+        },
+        {
+          "id": "DA_Scuttlecrab18",
+          "count": 28,
+          "items": [
+            "DA_SunfireCape",
+            "DA_Evenshroud",
+            "DA_SpiritVisage"
+          ]
+        },
+        {
+          "id": "DA_CrimsonRaptor18",
+          "count": 13,
+          "items": [
+            "DA_LastWhisper",
+            "DA_GiantSlayer",
+            "DA_RedBuff"
+          ]
+        },
+        {
+          "id": "DA_18_Sett",
+          "count": 13,
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_WarmogsArmor",
+            "DA_SpiritVisage"
+          ]
+        },
+        {
+          "id": "DA_Cinderling18",
+          "count": 12,
+          "items": [
+            "DA_LastWhisper",
+            "DA_RedBuff",
+            "DA_StrikersFlail"
+          ]
+        }
+      ],
+      "augments": [],
+      "tier": "C"
+    }
+  ]
+}
