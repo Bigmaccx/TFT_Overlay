@@ -1,5 +1,6 @@
 // Holt Matches hochrangiger EUW-Spieler ueber die Riot-API, gruppiert Endboards nach Haupt-Traits
 // und schreibt src/data/comps.json (inkl. Items, Augments, Tier S/A/B/C).
+// Einheiten bekommen zusaetzlich name_en / name_de aus src/data/champions.json.
 // Benoetigt die Umgebungsvariable RIOT_API_KEY (GitHub Secret).
 
 const fs = require("fs");
@@ -19,8 +20,26 @@ const MAX_MATCHES = Number(process.env.MAX_MATCHES || 60);
 const MIN_GAMES = Number(process.env.MIN_GAMES || 10);
 const MIN_GAMES_FOR_TIER = Number(process.env.MIN_GAMES_FOR_TIER || 20);
 const OUT_FILE = path.join(__dirname, "..", "src", "data", "comps.json");
+const CHAMPIONS_FILE = path.join(__dirname, "..", "src", "data", "champions.json");
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// champions.json laden und nach apiName indizieren (fehlt die Datei, bleibt die Map leer)
+function loadChampionNames() {
+  const map = new Map();
+  try {
+    const data = JSON.parse(fs.readFileSync(CHAMPIONS_FILE, "utf8"));
+    for (const c of data.champions || []) {
+      if (c.apiName) map.set(c.apiName, { en: c.en, de: c.de });
+    }
+    console.log(`${map.size} Einheiten-Namen aus champions.json geladen`);
+  } catch (e) {
+    console.warn("champions.json nicht lesbar:", e.message);
+  }
+  return map;
+}
+
+const CHAMPION_NAMES = loadChampionNames();
 
 async function riot(url, attempt = 0) {
   const res = await fetch(url, { headers: { "X-Riot-Token": KEY } });
@@ -117,11 +136,17 @@ function extractComps(matches) {
       avgPlacement: Number((e.placementSum / e.games).toFixed(2)),
       top4Rate: Number((e.top4 / e.games).toFixed(2)),
       winRate: Number((e.wins / e.games).toFixed(2)),
-      units: topN(new Map([...e.units].map(([k, v]) => [k, v.count])), 9).map(([id, count]) => ({
-        id,
-        count,
-        items: topN(e.units.get(id).items, 3).map(([item]) => item),
-      })),
+      units: topN(new Map([...e.units].map(([k, v]) => [k, v.count])), 9).map(([id, count]) => {
+        // Anzeigenamen nachschlagen; ohne Treffer bleibt der interne Code als Fallback
+        const names = CHAMPION_NAMES.get(id);
+        return {
+          id,
+          name_en: names?.en ?? id,
+          name_de: names?.de ?? id,
+          count,
+          items: topN(e.units.get(id).items, 3).map(([item]) => item),
+        };
+      }),
       augments: e.augments.size ? topN(e.augments, 6).map(([id, count]) => ({ id, count })) : [],
     }))
     .sort((a, b) => a.avgPlacement - b.avgPlacement);
