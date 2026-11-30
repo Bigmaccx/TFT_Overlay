@@ -6,16 +6,18 @@ let win;
 let detailWin;
 let detailComp = null;
 
+// Standardgröße: breit genug, damit bis zu 9 Champions in einer Reihe passen
 function defaultBounds() {
-  const { width } = screen.getPrimaryDisplay().workAreaSize;
-  return { width: 380, height: 640, x: width - 400, y: 80 };
+  const { width, height } = screen.getPrimaryDisplay().workAreaSize;
+  const w = Math.min(640, width - 40);
+  return { width: w, height: Math.min(720, height - 100), x: width - w - 20, y: 60 };
 }
 
 function createWindow() {
   const b = defaultBounds();
   win = new BrowserWindow({
     ...b,
-    minWidth: 300,
+    minWidth: 420,
     minHeight: 300,
     transparent: true,
     frame: false,

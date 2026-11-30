@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import augments from './data/augments.json';
 import compData from './data/comps.json';
 import champions from './data/champions.json';
 import { useCommunityDragon } from './useCommunityDragon.js';
@@ -11,6 +10,7 @@ const CHAMP = Object.fromEntries(champions.champions.map((c) => [c.apiName, c]))
 const rawComps = Array.isArray(compData) ? compData : (compData?.comps || []);
 const comps = rawComps.filter((c) => c && Array.isArray(c.units));
 
+const TIER_ORDER = ['S', 'A', 'B', 'C'];
 const TIER_COLOR = { S: '#f5c542', A: '#7c5cff', B: '#3fa7ff', C: '#8a8fb0' };
 const COST_COLOR = { 1: '#8a8fb0', 2: '#3ddc84', 3: '#3fa7ff', 4: '#b16cff', 5: '#f5c542' };
 
@@ -61,31 +61,6 @@ function Tier({ t }) {
   );
 }
 
-function Augments() {
-  const [stage, setStage] = useState('2-1');
-  const list = augments.filter((a) => a.stages.includes(stage));
-  return (
-    <div>
-      <div className="flex gap-2 mb-3 no-drag">
-        {['2-1', '3-2', '4-2'].map((s) => (
-          <button key={s} onClick={() => setStage(s)}
-            className={`px-3 py-1 rounded text-sm ${stage === s ? 'bg-accent text-white' : 'bg-white/10'}`}>{s}</button>
-        ))}
-      </div>
-      {list.map((a) => (
-        <div key={a.name} className="flex items-center gap-3 p-2 mb-2 rounded-lg bg-white/5">
-          <Tier t={a.tier} />
-          <div className="flex-1">
-            <div className="font-semibold text-sm">{a.name}</div>
-            <div className="text-xs text-white/60">{a.desc}</div>
-          </div>
-          <div className="text-xs text-gold">{(a.avgPlace ?? 0).toFixed(2)}</div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 function ItemDot({ id, lookup }) {
   const it = lookup[id];
   const label = it?.name || id;
@@ -105,34 +80,34 @@ function isCore(u, comp) {
 }
 
 // Stern-Badges sind nur eine Heuristik: Die Quelldaten enthalten Häufigkeiten, keine Sterne-Level.
-function starEstimate(u, cost, core) {
-  const total = Math.max(1, comps.find((c) => c.units?.some((unit) => unit === u))?.units?.reduce((n, unit) => n + (Number(unit?.count) || 0), 0) || 1);
+function starEstimate(u, cost, core, comp) {
+  const total = Math.max(1, (comp?.units || []).reduce((n, unit) => n + (Number(unit?.count) || 0), 0) || 1);
   const share = (Number(u.count) || 0) / total;
   if (cost <= 2) return share >= 0.35 ? 3 : 0;
   if (cost === 3) return share >= 0.4 ? 3 : share >= 0.18 ? 2 : 0;
   return cost >= 4 && core ? 2 : 0;
 }
 
-function ChampTile({ u, items, core }) {
+function ChampTile({ u, items, core, comp }) {
   const [hover, setHover] = useState(false);
   const info = CHAMP[u.id] || {};
   const name = info.name || info.de || info.en || u.name_de || u.name_en || u.id || '?';
   const cost = info.cost;
   const color = COST_COLOR[cost] || '#888';
   const itemList = u.items || [];
-  const stars = starEstimate(u, cost, core);
+  const stars = starEstimate(u, cost, core, comp);
   const itemNames = itemList.map((it) => items[it]?.name || it);
   return (
-    <div className="relative flex flex-col items-center"
+    <div className="relative flex flex-col items-center shrink-0"
       onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
-      <div className="relative w-12 h-12 rounded-md flex items-center justify-center text-sm font-bold bg-black/40 overflow-hidden"
+      <div className="relative w-10 h-10 rounded-md flex items-center justify-center text-sm font-bold bg-black/40 overflow-hidden"
         style={{ border: `2px solid ${color}` }}>
         {info.icon ? <img src={info.icon} alt={name} className="w-full h-full object-cover" /> : name.charAt(0)}
         {stars > 0 && <span className="star-badge" aria-label={`${stars} Sterne`}>{'★'.repeat(stars)}</span>}
       </div>
-      <div className="flex gap-0.5 mt-0.5">
-        {/* Kern-Champions: volle Itemliste; übrige: nur das erste Item als Hinweis */}
-        {(core ? itemList : itemList.slice(0, 1)).map((it) => <ItemDot key={it} id={it} lookup={items} />)}
+      <div className="flex gap-0.5 mt-0.5 min-h-[14px]">
+        {/* Kern-Champions: volle Itemliste; übrige: keine Items in der Übersicht */}
+        {core ? itemList.map((it) => <ItemDot key={it} id={it} lookup={items} />) : null}
       </div>
       {hover && (
         <div className="absolute z-10 bottom-full mb-2 w-48 p-2 rounded-lg bg-black/90 border border-white/20 text-xs">
@@ -146,6 +121,74 @@ function ChampTile({ u, items, core }) {
   );
 }
 
+function sortUnits(units) {
+  return [...units.filter(Boolean)].sort((a, b) => {
+    const ca = CHAMP[a.id]?.cost; const cb = CHAMP[b.id]?.cost;
+    if (ca == null && cb == null) return (Number(b.count) || 0) - (Number(a.count) || 0);
+    if (ca == null) return 1; if (cb == null) return -1;
+    return ca - cb || (Number(b.count) || 0) - (Number(a.count) || 0);
+  });
+}
+
+const TRAIT_STYLE = (n, max) => {
+  // Farbe nach Stufe: Anteil an der höchsten Anzahl in der Comp
+  const r = max ? n / max : 0;
+  if (r >= 1) return { bg: '#b8a3ff', fg: '#10101a' };
+  if (r >= 0.67) return { bg: '#f5c542', fg: '#10101a' };
+  if (r >= 0.34) return { bg: '#c0c6d6', fg: '#10101a' };
+  return { bg: '#a0643a', fg: '#fff' };
+};
+
+function TraitBar({ comp, traitName, traits }) {
+  const list = (Array.isArray(comp.traits) ? comp.traits : [])
+    .filter((t) => t && Number(t.units ?? t.count) > 0)
+    .map((t) => ({
+      key: t.apiName || t.id || t.name,
+      n: Number(t.units ?? t.count),
+      label: traitName(t),
+      icon: traits[String(t.apiName || t.id || t.name || '').toLowerCase()]?.icon,
+    }))
+    .sort((a, b) => b.n - a.n);
+  if (!list.length) return null;
+  const max = list[0].n;
+  return (
+    <div className="flex flex-wrap gap-1.5 mt-2">
+      {list.map((t, i) => {
+        const s = TRAIT_STYLE(t.n, max);
+        return (
+          <span key={`${t.key}-${i}`} title={t.label}
+            className="inline-flex items-center gap-1 rounded-full pl-1 pr-2 py-0.5 text-[10px]"
+            style={{ background: 'rgba(0,0,0,.28)', border: '1px solid rgba(255,255,255,.1)' }}>
+            <span className="inline-flex items-center justify-center w-4 h-4 rounded-sm font-bold"
+              style={{ background: s.bg, color: s.fg, clipPath: 'polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)' }}>{t.n}</span>
+            <span className="text-white/80">{t.label}</span>
+          </span>
+        );
+      })}
+    </div>
+  );
+}
+
+function CompCard({ c, i, items, traits, traitName }) {
+  return (
+    <div onClick={() => window.tft?.openDetail?.(c)} role="button" tabIndex={0}
+      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') window.tft?.openDetail?.(c); }}
+      className="p-3 mb-2 rounded-lg bg-white/5 cursor-pointer hover:bg-white/10 transition-colors">
+      <div className="flex items-center justify-between mb-2">
+        <div className="font-semibold text-sm">{c.name || (c.traits || []).map(traitName).filter(Boolean).join(' / ') || `Comp ${i + 1}`}</div>
+        <Tier t={c.tier} />
+      </div>
+      {/* Alle Champions in einer Reihe, nach Kosten sortiert */}
+      <div className="flex flex-nowrap gap-1.5 overflow-x-auto pb-1">
+        {sortUnits(c.units).map((u, j) => (
+          <ChampTile key={`${u.id}-${j}`} u={u} items={items} core={isCore(u, c)} comp={c} />
+        ))}
+      </div>
+      <TraitBar comp={c} traitName={traitName} traits={traits} />
+    </div>
+  );
+}
+
 function Comps({ cdn }) {
   const { items, traits } = useMemo(() => buildLookups(cdn.data), [cdn.data]);
   // comps.json liefert den Trait-Schlüssel im Feld "name" (z. B. DA_Juggernaut18)
@@ -153,25 +196,31 @@ function Comps({ cdn }) {
     const key = String(t?.apiName || t?.id || t?.name || '').toLowerCase();
     return traits[key]?.name || prettyTrait(t?.apiName || t?.id || t?.name);
   };
+  const groups = TIER_ORDER
+    .map((tier) => ({ tier, list: comps.filter((c) => c.tier === tier) }))
+    .filter((g) => g.list.length);
+  const untiered = comps.filter((c) => !TIER_ORDER.includes(c.tier));
+  if (untiered.length) groups.push({ tier: null, list: untiered });
+
+  if (!comps.length) {
+    return <div className="text-sm text-white/50 p-4 text-center">Noch keine Comps verfügbar.</div>;
+  }
   return (
     <div>
-      {comps.map((c, i) => (
-        <div key={i} onClick={() => window.tft?.openDetail?.(c)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') window.tft?.openDetail?.(c); }} className="p-3 mb-2 rounded-lg bg-white/5 cursor-pointer hover:bg-white/10 transition-colors">
-          <div className="flex items-center justify-between mb-2">
-            <div className="font-semibold text-sm">{c.name || (c.traits || []).map(traitName).filter(Boolean).join(' / ') || `Comp ${i + 1}`}</div>
-            <Tier t={c.tier} />
+      {groups.map((g) => (
+        <section key={g.tier || 'none'} className="mb-3">
+          <div className="flex items-center gap-2 mb-1.5">
+            {g.tier ? <Tier t={g.tier} /> : null}
+            <span className="text-[11px] font-bold tracking-widest text-white/60">
+              {g.tier ? `${g.tier}-TIER` : 'WEITERE'}
+            </span>
+            <span className="text-[10px] text-white/30">{g.list.length}</span>
+            <span className="flex-1 h-px bg-white/10" />
           </div>
-          <div className="flex flex-wrap gap-2">
-            {[...c.units.filter(Boolean)].sort((a, b) => {
-              const ca = CHAMP[a.id]?.cost; const cb = CHAMP[b.id]?.cost;
-              if (ca == null && cb == null) return (Number(b.count) || 0) - (Number(a.count) || 0);
-              if (ca == null) return 1; if (cb == null) return -1;
-              return ca - cb || (Number(b.count) || 0) - (Number(a.count) || 0);
-            }).map((u, j) => (
-              <ChampTile key={`${u.id}-${j}`} u={u} items={items} core={isCore(u, c)} />
-            ))}
-          </div>
-        </div>
+          {g.list.map((c, i) => (
+            <CompCard key={`${g.tier}-${i}`} c={c} i={i} items={items} traits={traits} traitName={traitName} />
+          ))}
+        </section>
       ))}
       <div className="text-[10px] text-white/40 mt-2">Set: {cdn.setName || 'lädt…'}</div>
     </div>
@@ -179,7 +228,6 @@ function Comps({ cdn }) {
 }
 
 function MainOverlay() {
-  const [tab, setTab] = useState('augments');
   const [live, setLive] = useState(null);
   const [showSplash, setShowSplash] = useState(true);
   const [hidden, setHidden] = useState(false);
@@ -201,12 +249,6 @@ function MainOverlay() {
   // App-Version aus Electron lesen
   useEffect(() => {
     window.tft?.version?.().then(setVersion).catch(() => {});
-  }, []);
-
-  // Layout-Reset (F4 aus Electron): Tab zurück auf Standard
-  useEffect(() => {
-    const off = window.tft?.onLayoutReset?.(() => setTab('augments'));
-    return () => { if (off) off(); };
   }, []);
 
   // F2 blendet das Overlay ein/aus
@@ -235,14 +277,8 @@ function MainOverlay() {
           <button onClick={() => window.tft?.quit()} className="text-white/50 hover:text-white">✕</button>
         </div>
       </div>
-      <div className="flex gap-2 mb-3 no-drag">
-        {[['augments', 'Augments'], ['comps', 'Comps']].map(([k, l]) => (
-          <button key={k} onClick={() => setTab(k)}
-            className={`flex-1 py-1.5 rounded text-sm ${tab === k ? 'bg-accent' : 'bg-white/10'}`}>{l}</button>
-        ))}
-      </div>
       <div className="flex-1 overflow-y-auto no-drag">
-        {tab === 'augments' ? <Augments /> : <Comps cdn={cdn} />}
+        <Comps cdn={cdn} />
       </div>
       <div className="flex items-center justify-between text-[10px] text-white/40 mt-2">
         <span>F2 = Ein-/Ausblenden · F4 = Reset</span>
