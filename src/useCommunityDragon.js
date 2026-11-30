@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 // Lädt die aktuellen TFT-Daten (immer aktuelles Set) von Community Dragon
-const URL = 'https://raw.communitydragon.org/latest/cdragon/tft/en_us.json';
+const URL = 'https://raw.communitydragon.org/latest/cdragon/tft/de_de.json';
 
 export function useCommunityDragon() {
   const [state, setState] = useState({ setName: null, data: null });
