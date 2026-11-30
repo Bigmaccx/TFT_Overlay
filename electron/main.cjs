@@ -4,18 +4,22 @@ const https = require('https');
 
 let win;
 
-function createWindow() {
+function defaultBounds() {
   const { width } = screen.getPrimaryDisplay().workAreaSize;
+  return { width: 380, height: 640, x: width - 400, y: 80 };
+}
+
+function createWindow() {
+  const b = defaultBounds();
   win = new BrowserWindow({
-    width: 380,
-    height: 640,
-    x: width - 400,
-    y: 80,
+    ...b,
+    minWidth: 300,
+    minHeight: 300,
     transparent: true,
     frame: false,
     alwaysOnTop: true,
-    skipTaskbar: true,
-    resizable: false,
+    skipTaskbar: false,
+    resizable: true,
     hasShadow: false,
     icon: path.join(__dirname, '..', 'assets', 'icon.ico'),
     webPreferences: {
@@ -31,6 +35,12 @@ function createWindow() {
   } else {
     win.loadFile(path.join(__dirname, '..', 'dist', 'index.html'));
   }
+}
+
+function resetLayout() {
+  if (!win) return;
+  win.setBounds(defaultBounds());
+  win.webContents.send('layout-reset');
 }
 
 // Riot Live Client Data API (lokal, selbstsigniertes Zertifikat)
@@ -53,7 +63,9 @@ function fetchLiveGame() {
 }
 
 ipcMain.handle('live-game', fetchLiveGame);
+ipcMain.handle('app-version', () => app.getVersion());
 ipcMain.on('quit', () => app.quit());
+ipcMain.on('reset-layout', resetLayout);
 ipcMain.on('click-through', (_e, enabled) => {
   if (win) win.setIgnoreMouseEvents(!!enabled, { forward: true });
 });
@@ -64,6 +76,7 @@ app.whenReady().then(() => {
     if (!win) return;
     win.isVisible() ? win.hide() : win.show();
   });
+  globalShortcut.register('F4', resetLayout);
 });
 
 app.on('will-quit', () => globalShortcut.unregisterAll());

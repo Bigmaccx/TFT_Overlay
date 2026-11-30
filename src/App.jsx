@@ -103,7 +103,6 @@ function ChampTile({ u, items, core }) {
         style={{ border: `2px solid ${color}` }}>
         {info.icon ? <img src={info.icon} alt={name} className="w-full h-full object-cover" /> : name.charAt(0)}
       </div>
-      {u.count > 1 && <div className="text-[10px] text-gold">×{u.count}</div>}
       <div className="flex gap-0.5 mt-0.5">
         {/* Kern-Champions: volle Itemliste; übrige: nur das erste Item als Hinweis */}
         {(core ? itemList : itemList.slice(0, 1)).map((it) => <ItemDot key={it} id={it} lookup={items} />)}
@@ -111,6 +110,7 @@ function ChampTile({ u, items, core }) {
       {hover && (
         <div className="absolute z-10 bottom-full mb-2 w-48 p-2 rounded-lg bg-black/90 border border-white/20 text-xs">
           <div className="font-semibold">{name} {cost != null && <span style={{ color }}>({cost}¢)</span>}</div>
+          {u.count > 1 && <div className="text-white/60">Häufigkeit in Boards: {u.count}×</div>}
           <div className="text-gold">{core ? 'Kern-Items:' : 'Empfohlene Items:'}</div>
           <div>{itemNames.join(', ') || '–'}</div>
         </div>
@@ -147,6 +147,7 @@ export default function App() {
   const [live, setLive] = useState(null);
   const [showSplash, setShowSplash] = useState(true);
   const [hidden, setHidden] = useState(false);
+  const [version, setVersion] = useState('');
   const cdn = useCommunityDragon();
 
   useEffect(() => {
@@ -159,6 +160,17 @@ export default function App() {
     poll();
     const id = setInterval(poll, 3000);
     return () => { on = false; clearInterval(id); };
+  }, []);
+
+  // App-Version aus Electron lesen
+  useEffect(() => {
+    window.tft?.version?.().then(setVersion).catch(() => {});
+  }, []);
+
+  // Layout-Reset (F4 aus Electron): Tab zurück auf Standard
+  useEffect(() => {
+    const off = window.tft?.onLayoutReset?.(() => setTab('augments'));
+    return () => { if (off) off(); };
   }, []);
 
   // F2 blendet das Overlay ein/aus
@@ -183,6 +195,7 @@ export default function App() {
         </div>
         <div className="flex items-center gap-2 no-drag">
           <span className={`w-2 h-2 rounded-full ${live ? 'bg-green-400' : 'bg-red-400'}`} title={live ? 'Spiel erkannt' : 'Kein Spiel'} />
+          <button onClick={() => window.tft?.resetLayout?.()} title="Layout zurücksetzen (F4)" className="text-white/50 hover:text-white">⟲</button>
           <button onClick={() => window.tft?.quit()} className="text-white/50 hover:text-white">✕</button>
         </div>
       </div>
@@ -195,7 +208,10 @@ export default function App() {
       <div className="flex-1 overflow-y-auto no-drag">
         {tab === 'augments' ? <Augments /> : <Comps cdn={cdn} />}
       </div>
-      <div className="text-[10px] text-white/40 mt-2">F2 = Ein-/Ausblenden</div>
+      <div className="flex items-center justify-between text-[10px] text-white/40 mt-2">
+        <span>F2 = Ein-/Ausblenden · F4 = Reset</span>
+        {version && <span className="no-drag cursor-default" title={`TFT Overlay Version ${version}`}>v{version}</span>}
+      </div>
     </div>
   );
 }
