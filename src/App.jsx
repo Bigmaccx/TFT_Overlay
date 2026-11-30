@@ -21,7 +21,8 @@ function iconUrl(path) {
   return CDRAGON_ASSETS + String(path).toLowerCase().replace(/\.(tex|dds)$/, '.png');
 }
 
-// Nachschlagetabellen (apiName -> {name, icon}) aus den CDragon-Daten bauen
+// Nachschlagetabellen (apiName -> {name, icon}) aus den CDragon-Daten bauen.
+// Schlüssel werden klein geschrieben, damit Groß-/Kleinschreibung nicht stört.
 function buildLookups(data) {
   const items = {};
   const traits = {};
@@ -32,9 +33,23 @@ function buildLookups(data) {
   const latestKey = Object.keys(data.sets || {}).map(Number).sort((a, b) => b - a)[0];
   const latest = data.sets?.[String(latestKey)];
   (latest?.traits || []).forEach((t) => {
-    if (t?.apiName) traits[t.apiName] = { name: t.name, icon: iconUrl(t.icon) };
+    if (t?.apiName) traits[String(t.apiName).toLowerCase()] = { name: t.name, icon: iconUrl(t.icon) };
   });
   return { items, traits };
+}
+
+// Rohen Trait-Schlüssel lesbar machen, falls CDragon nichts liefert:
+// "DA_18_Greenfather" -> "Greenfather", "DA_Juggernaut18" -> "Juggernaut"
+function prettyTrait(raw) {
+  if (!raw) return '';
+  return String(raw)
+    .replace(/^DA_/, '')
+    .replace(/^\d+_/, '')
+    .replace(/_?UniqueTrait$/i, '')
+    .replace(/\d+$/, '')
+    .replace(/_/g, ' ')
+    .replace(/([a-z])([A-Z])/g, '$1 $2')
+    .trim();
 }
 
 function Tier({ t }) {
@@ -121,13 +136,17 @@ function ChampTile({ u, items, core }) {
 
 function Comps({ cdn }) {
   const { items, traits } = useMemo(() => buildLookups(cdn.data), [cdn.data]);
-  const traitName = (t) => traits[t.apiName || t.id]?.name || t.name || t.apiName || t.id;
+  // comps.json liefert den Trait-Schlüssel im Feld "name" (z. B. DA_Juggernaut18)
+  const traitName = (t) => {
+    const key = String(t?.apiName || t?.id || t?.name || '').toLowerCase();
+    return traits[key]?.name || prettyTrait(t?.apiName || t?.id || t?.name);
+  };
   return (
     <div>
       {comps.map((c, i) => (
         <div key={i} className="p-3 mb-2 rounded-lg bg-white/5">
           <div className="flex items-center justify-between mb-2">
-            <div className="font-semibold text-sm">{c.name || (c.traits || []).map(traitName).join(' / ') || `Comp ${i + 1}`}</div>
+            <div className="font-semibold text-sm">{c.name || (c.traits || []).map(traitName).filter(Boolean).join(' / ') || `Comp ${i + 1}`}</div>
             <Tier t={c.tier} />
           </div>
           <div className="flex flex-wrap gap-2">
