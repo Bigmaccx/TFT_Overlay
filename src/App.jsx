@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import augments from './data/augments.json';
 import compData from './data/comps.json';
 import champions from './data/champions.json';
@@ -10,6 +10,30 @@ const comps = Array.isArray(compData) ? compData : (compData?.comps || []);
 
 const TIER_COLOR = { S: '#f5c542', A: '#7c5cff', B: '#3fa7ff', C: '#8a8fb0' };
 const COST_COLOR = { 1: '#8a8fb0', 2: '#3ddc84', 3: '#3fa7ff', 4: '#b16cff', 5: '#f5c542' };
+
+const CDRAGON_ASSETS = 'https://raw.communitydragon.org/latest/game/';
+
+// Icon-Pfad aus den CDragon-Daten in eine URL umwandeln
+function iconUrl(path) {
+  if (!path) return null;
+  return CDRAGON_ASSETS + String(path).toLowerCase().replace(/\.(tex|dds)$/, '.png');
+}
+
+// Nachschlagetabellen (apiName -> {name, icon}) aus den CDragon-Daten bauen
+function buildLookups(data) {
+  const items = {};
+  const traits = {};
+  if (!data) return { items, traits };
+  (data.items || []).forEach((it) => {
+    if (it?.apiName) items[it.apiName] = { name: it.name, icon: iconUrl(it.icon) };
+  });
+  const latestKey = Object.keys(data.sets || {}).map(Number).sort((a, b) => b - a)[0];
+  const latest = data.sets?.[String(latestKey)];
+  (latest?.traits || []).forEach((t) => {
+    if (t?.apiName) traits[t.apiName] = { name: t.name, icon: iconUrl(t.icon) };
+  });
+  return { items, traits };
+}
 
 function Tier({ t }) {
   if (!t) return null;
@@ -44,12 +68,23 @@ function Augments() {
   );
 }
 
-function ChampTile({ u }) {
+function ItemDot({ id, lookup }) {
+  const it = lookup[id];
+  const label = it?.name || id;
+  return it?.icon ? (
+    <img src={it.icon} alt={label} title={label} className="w-3.5 h-3.5 rounded-sm" />
+  ) : (
+    <span className="w-3 h-3 rounded-sm bg-white/20" title={label} />
+  );
+}
+
+function ChampTile({ u, items }) {
   const [hover, setHover] = useState(false);
   const info = CHAMP[u.id] || {};
   const name = info.name || info.de || info.en || u.name_de || u.name_en || u.id || '?';
   const cost = info.cost;
   const color = COST_COLOR[cost] || '#888';
+  const itemNames = (u.items || []).map((it) => items[it]?.name || it);
   return (
     <div className="relative flex flex-col items-center"
       onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
@@ -59,15 +94,13 @@ function ChampTile({ u }) {
       </div>
       {u.count > 1 && <div className="text-[10px] text-gold">×{u.count}</div>}
       <div className="flex gap-0.5 mt-0.5">
-        {(u.items || []).map((it) => (
-          <span key={it} className="w-3 h-3 rounded-sm bg-white/20" title={it} />
-        ))}
+        {(u.items || []).map((it) => <ItemDot key={it} id={it} lookup={items} />)}
       </div>
       {hover && (
         <div className="absolute z-10 bottom-full mb-2 w-48 p-2 rounded-lg bg-black/90 border border-white/20 text-xs">
           <div className="font-semibold">{name} {cost != null && <span style={{ color }}>({cost}¢)</span>}</div>
           <div className="text-gold">Empfohlene Items:</div>
-          <div>{(u.items || []).join(', ') || '–'}</div>
+          <div>{itemNames.join(', ') || '–'}</div>
         </div>
       )}
     </div>
@@ -75,16 +108,18 @@ function ChampTile({ u }) {
 }
 
 function Comps({ cdn }) {
+  const { items, traits } = useMemo(() => buildLookups(cdn.data), [cdn.data]);
+  const traitName = (t) => traits[t.apiName || t.id]?.name || t.name || t.apiName || t.id;
   return (
     <div>
       {comps.map((c, i) => (
         <div key={i} className="p-3 mb-2 rounded-lg bg-white/5">
           <div className="flex items-center justify-between mb-2">
-            <div className="font-semibold text-sm">{c.name || (c.traits || []).map((t) => t.name).join(' / ') || `Comp ${i + 1}`}</div>
+            <div className="font-semibold text-sm">{c.name || (c.traits || []).map(traitName).join(' / ') || `Comp ${i + 1}`}</div>
             <Tier t={c.tier} />
           </div>
           <div className="flex flex-wrap gap-2">
-            {(c.units || []).filter(Boolean).map((u, j) => <ChampTile key={`${u.id}-${j}`} u={u} />)}
+            {(c.units || []).filter(Boolean).map((u, j) => <ChampTile key={`${u.id}-${j}`} u={u} items={items} />)}
           </div>
         </div>
       ))}
