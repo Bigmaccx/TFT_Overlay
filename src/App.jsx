@@ -5,14 +5,14 @@ import champions from './data/champions.json';
 import { useCommunityDragon } from './useCommunityDragon.js';
 import Splash from './Splash.jsx';
 
-const comps = Array.isArray(compData) ? compData : (compData.comps || []);
-
 const CHAMP = Object.fromEntries(champions.champions.map((c) => [c.apiName, c]));
+const comps = Array.isArray(compData) ? compData : (compData?.comps || []);
 
 const TIER_COLOR = { S: '#f5c542', A: '#7c5cff', B: '#3fa7ff', C: '#8a8fb0' };
 const COST_COLOR = { 1: '#8a8fb0', 2: '#3ddc84', 3: '#3fa7ff', 4: '#b16cff', 5: '#f5c542' };
 
 function Tier({ t }) {
+  if (!t) return null;
   return (
     <span className="inline-flex items-center justify-center w-6 h-6 rounded font-bold text-xs text-black"
       style={{ background: TIER_COLOR[t] || '#888' }}>{t}</span>
@@ -80,7 +80,7 @@ function Comps({ cdn }) {
       {comps.map((c, i) => (
         <div key={i} className="p-3 mb-2 rounded-lg bg-white/5">
           <div className="flex items-center justify-between mb-2">
-            <div className="font-semibold text-sm">{c.name || `Comp ${i + 1}`}</div>
+            <div className="font-semibold text-sm">{c.name || (c.traits || []).map((t) => t.name).join(' / ') || `Comp ${i + 1}`}</div>
             <Tier t={c.tier} />
           </div>
           <div className="flex flex-wrap gap-2">
