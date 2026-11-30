@@ -4,6 +4,7 @@ import compData from './data/comps.json';
 import champions from './data/champions.json';
 import { useCommunityDragon } from './useCommunityDragon.js';
 import Splash from './Splash.jsx';
+import DetailView from './DetailView.jsx';
 
 const CHAMP = Object.fromEntries(champions.champions.map((c) => [c.apiName, c]));
 // Nur gültige Comps übernehmen (Objekte mit units-Array)
@@ -103,6 +104,15 @@ function isCore(u, comp) {
   return (u.items || []).length === max;
 }
 
+// Stern-Badges sind nur eine Heuristik: Die Quelldaten enthalten Häufigkeiten, keine Sterne-Level.
+function starEstimate(u, cost, core) {
+  const total = Math.max(1, comps.find((c) => c.units?.some((unit) => unit === u))?.units?.reduce((n, unit) => n + (Number(unit?.count) || 0), 0) || 1);
+  const share = (Number(u.count) || 0) / total;
+  if (cost <= 2) return share >= 0.35 ? 3 : 0;
+  if (cost === 3) return share >= 0.4 ? 3 : share >= 0.18 ? 2 : 0;
+  return cost >= 4 && core ? 2 : 0;
+}
+
 function ChampTile({ u, items, core }) {
   const [hover, setHover] = useState(false);
   const info = CHAMP[u.id] || {};
@@ -110,13 +120,15 @@ function ChampTile({ u, items, core }) {
   const cost = info.cost;
   const color = COST_COLOR[cost] || '#888';
   const itemList = u.items || [];
+  const stars = starEstimate(u, cost, core);
   const itemNames = itemList.map((it) => items[it]?.name || it);
   return (
     <div className="relative flex flex-col items-center"
       onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
-      <div className="w-12 h-12 rounded-md flex items-center justify-center text-sm font-bold bg-black/40 overflow-hidden"
+      <div className="relative w-12 h-12 rounded-md flex items-center justify-center text-sm font-bold bg-black/40 overflow-hidden"
         style={{ border: `2px solid ${color}` }}>
         {info.icon ? <img src={info.icon} alt={name} className="w-full h-full object-cover" /> : name.charAt(0)}
+        {stars > 0 && <span className="star-badge" aria-label={`${stars} Sterne`}>{'★'.repeat(stars)}</span>}
       </div>
       <div className="flex gap-0.5 mt-0.5">
         {/* Kern-Champions: volle Itemliste; übrige: nur das erste Item als Hinweis */}
@@ -144,13 +156,18 @@ function Comps({ cdn }) {
   return (
     <div>
       {comps.map((c, i) => (
-        <div key={i} className="p-3 mb-2 rounded-lg bg-white/5">
+        <div key={i} onClick={() => window.tft?.openDetail?.(c)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') window.tft?.openDetail?.(c); }} className="p-3 mb-2 rounded-lg bg-white/5 cursor-pointer hover:bg-white/10 transition-colors">
           <div className="flex items-center justify-between mb-2">
             <div className="font-semibold text-sm">{c.name || (c.traits || []).map(traitName).filter(Boolean).join(' / ') || `Comp ${i + 1}`}</div>
             <Tier t={c.tier} />
           </div>
           <div className="flex flex-wrap gap-2">
-            {c.units.filter(Boolean).map((u, j) => (
+            {[...c.units.filter(Boolean)].sort((a, b) => {
+              const ca = CHAMP[a.id]?.cost; const cb = CHAMP[b.id]?.cost;
+              if (ca == null && cb == null) return (Number(b.count) || 0) - (Number(a.count) || 0);
+              if (ca == null) return 1; if (cb == null) return -1;
+              return ca - cb || (Number(b.count) || 0) - (Number(a.count) || 0);
+            }).map((u, j) => (
               <ChampTile key={`${u.id}-${j}`} u={u} items={items} core={isCore(u, c)} />
             ))}
           </div>
@@ -161,7 +178,7 @@ function Comps({ cdn }) {
   );
 }
 
-export default function App() {
+function MainOverlay() {
   const [tab, setTab] = useState('augments');
   const [live, setLive] = useState(null);
   const [showSplash, setShowSplash] = useState(true);
@@ -233,4 +250,8 @@ export default function App() {
       </div>
     </div>
   );
+}
+
+export default function App() {
+  return window.location.hash === '#/detail' ? <DetailView /> : <MainOverlay />;
 }
