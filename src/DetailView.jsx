@@ -2,40 +2,163 @@ import React, { useEffect, useMemo, useState } from 'react';
 import champions from './data/champions.json';
 import { useCommunityDragon } from './useCommunityDragon.js';
 
-const CHAMP = Object.fromEntries(champions.champions.map((c) => [c.apiName, c]));
+const CHAMP = Object.fromEntries((champions?.champions || []).filter(Boolean).map((c) => [c.apiName, c]));
 const CDRAGON = 'https://raw.communitydragon.org/latest/game/';
-const assetUrl = (p) => p ? CDRAGON + String(p).toLowerCase().replace(/\.(tex|dds)$/, '.png') : null;
-function lookups(data) {
-  const items = {};
-  (data?.items || []).forEach((it) => { if (it?.apiName) items[it.apiName] = { name: it.name || it.apiName, icon: assetUrl(it.icon) }; });
-  return items;
-}
-function Tier({ value }) { return value ? <span className="detail-tier">{value}</span> : null; }
+const assetUrl = (p) => p ? (String(p).startsWith('http') ? String(p) : CDRAGON + String(p).replace(/^\/+/, '').toLowerCase().replace(/\.(tex|dds)$/, '.png')) : null;
+const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const itemNames = (u) => (Array.isArray(u?.items) ? u.items : []).map((it) => typeof it === 'string' ? it : it?.apiName || it?.id || it?.name).filter(Boolean);
 
-export default function DetailView() {
+function makeLookups(data) {
+  const items = Object.create(null);
+  const traits = Object.create(null);
+  (Array.isArray(data?.items) ? data.items : []).forEach((it) => {
+    if (!it || !(it.apiName || it.id)) return;
+    const apiName = String(it.apiName || it.id);
+    const entry = { apiName, name: it.name || apiName, icon: assetUrl(it.icon), tags: Array.isArray(it.tags) ? it.tags : [] };
+    [apiName, it.id, ...(Array.isArray(it.tags) ? it.tags : [])].filter(Boolean).forEach((key) => { items[norm(key)] ||= entry; });
+  });
+  const setEntries = Object.values(data?.sets || {});
+  const latest = setEntries.sort((a, b) => Number(b?.number || b?.setNumber || 0) - Number(a?.number || a?.setNumber || 0))[0];
+  (Array.isArray(latest?.traits) ? latest.traits : []).forEach((trait) => {
+    if (trait?.apiName) traits[norm(trait.apiName)] = trait;
+  });
+  return { items, traits };
+}
+function itemInfo(raw, items) {
+  const rawName = typeof raw === 'string' ? raw : raw?.apiName || raw?.id || raw?.name || '';
+  return items[norm(rawName)] || { apiName: rawName, name: typeof raw === 'object' ? raw?.name || rawName : rawName, icon: assetUrl(raw?.icon), tags: raw?.tags || [] };
+}
+function isEmblem(raw, info) {
+  const key = `${info?.apiName || ''} ${(info?.tags || []).join(' ')} ${typeof raw === 'object' ? (raw?.apiName || '') : raw || ''}`.toLowerCase();
+  return key.includes('emblemitem') || /emblem/.test(key);
+}
+function isThievesGloves(info) { return /thief'?s?gloves|tft[_-]?item[_-]?thief/.test(norm(info?.apiName)); }
+function isSpecial(raw, info, kind) {
+  const key = `${info?.apiName || ''} ${(info?.tags || []).join(' ')} ${typeof raw === 'object' ? (raw?.apiName || '') : raw || ''}`.toLowerCase();
+  return kind === 'radiant' ? /radiant|lightforged|shinebright/.test(key) : /artifact|ornn/.test(key);
+}
+function itemBuild(unit, items) {
+  const raw = itemNames(unit).map((id) => ({ raw: id, info: itemInfo(id, items) }));
+  const emblems = raw.filter(({ raw: value, info }) => isEmblem(value, info));
+  const normal = raw.filter(({ raw: value, info }) => !isEmblem(value, info));
+  const gloves = normal.find(({ info }) => isThievesGloves(info));
+  // Thief's Gloves occupies all three item slots: it is rendered alone as a complete combo.
+  const build = gloves ? [gloves] : normal.slice(0, 3);
+  return { build, emblems, all: normal.slice(0, 3) };
+}
+function Tier({ value }) { return value ? <span className={`detail-tier tier-${String(value).toLowerCase()}`}>{value}</span> : null; }
+function SafeImage({ src, alt = '', className = '', fallback = '✦', title }) {
+  const [failed, setFailed] = useState(false);
+  useEffect(() => setFailed(false), [src]);
+  return src && !failed ? <img src={src} alt={alt} title={title} className={className} onError={() => setFailed(true)} /> : <span className={`${className} detail-icon-fallback`} aria-hidden="true">{fallback}</span>;
+}
+function traitDisplay(trait, traits) {
+  const id = trait?.apiName || trait?.id || trait?.name || '';
+  const found = traits[norm(id)];
+  const label = found?.name || String(id).replace(/^DA_/, '').replace(/^\d+_/, '').replace(/\d+$/, '').replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').trim();
+  return { label: label || 'Merkmal', icon: assetUrl(found?.icon), count: trait?.units ?? trait?.count };
+}
+function resolvePosition(unit) {
+  const value = unit?.position || unit?.boardPosition || unit?.hex || unit?.coordinates;
+  if (Array.isArray(value) && value.length >= 2) return { row: Number(value[1]), col: Number(value[0]) };
+  if (value && typeof value === 'object') {
+    const row = Number(value.row ?? value.y ?? value.r);
+    const col = Number(value.col ?? value.x ?? value.c);
+    if (Number.isFinite(row) && Number.isFinite(col)) return { row, col };
+  }
+  const row = Number(unit?.row ?? unit?.y);
+  const col = Number(unit?.col ?? unit?.x);
+  return Number.isFinite(row) && Number.isFinite(col) ? { row, col } : null;
+}
+function roleScore(unit, items, compTraits) {
+  const build = itemBuild(unit, items).all;
+  const keys = build.map(({ info }) => `${info.apiName} ${(info.tags || []).join(' ')}`.toLowerCase()).join(' ');
+  const defensive = (keys.match(/armor|warmog|bramble|gargoyle|dragon.?claw|steadfast|vow|sunfire|redemption|health|tank|titan|ionic|stoneplate|guardbreaker/g) || []).length;
+  const offensive = (keys.match(/spear|archangel|rabadon|gunblade|giant.?slayer|rageblade|infinity|deathblade|last.?whisper|jeweled|voidstaff|redbuff|damage|attack|crit|magic/g) || []).length;
+  const id = String(unit?.id || '').toLowerCase();
+  const defensiveTraits = (compTraits || []).filter((t) => /juggernaut|warden|bruiser|bastion|guardian|defender|sentinel|vanguard/.test(String(t?.name || t?.apiName || '').toLowerCase())).length;
+  const frontline = defensive * 1.4 + defensiveTraits * 0.5 + (/yorick|amumu|maokai|rakan|vi|golem|scuttlecrab|tahm|shen|ornn|braum|leona/.test(id) ? 1.2 : 0);
+  const backline = offensive * 1.3 + (/zyra|ivern|nidalee|lux|jinx|ezreal|caitlyn|ashe|ahri|syndra|karthus|missfortune|smolder/.test(id) ? 1.2 : 0);
+  return { frontline, backline };
+}
+function buildBoard(units, items, traits) {
+  const board = Array.from({ length: 4 }, () => Array(7).fill(null));
+  const ordered = [...units].sort((a, b) => {
+    const aa = roleScore(a, items, traits), bb = roleScore(b, items, traits);
+    return (bb.frontline - bb.backline) - (aa.frontline - aa.backline);
+  });
+  ordered.forEach((unit, index) => {
+    const pos = resolvePosition(unit);
+    if (pos && pos.row >= 0 && pos.row < 4 && pos.col >= 0 && pos.col < 7 && !board[pos.row][pos.col]) board[pos.row][pos.col] = unit;
+    else {
+      const tank = roleScore(unit, items, traits).frontline >= roleScore(unit, items, traits).backline;
+      const rows = tank ? [3, 2, 1, 0] : [0, 1, 2, 3];
+      let placed = false;
+      for (const row of rows) {
+        const cols = [3, 2, 4, 1, 5, 0, 6];
+        for (const col of cols) if (!board[row][col]) { board[row][col] = unit; placed = true; break; }
+        if (placed) break;
+      }
+    }
+  });
+  return board;
+}
+function ChampionIcon({ unit, size = 'board' }) {
+  const info = CHAMP[unit?.id] || {};
+  const name = info.de || info.en || unit?.name_de || unit?.name_en || unit?.id || '?';
+  return <SafeImage src={info.icon} alt={name} title={name} fallback={name?.charAt(0) || '?'} className={`detail-champion-icon ${size}`} />;
+}
+function ItemIcons({ unit, items, className = '' }) {
+  const { build } = itemBuild(unit, items);
+  return <span className={`detail-item-icons ${className}`}>{build.map(({ info }, index) => {
+    const special = isSpecial(info.apiName, info, 'radiant') ? 'radiant' : isSpecial(info.apiName, info, 'artifact') ? 'artifact' : '';
+    const gloves = isThievesGloves(info);
+    return <span className={`detail-item-icon ${special} ${gloves ? 'thieves-gloves' : ''}`} key={`${info.apiName}-${index}`} title={gloves ? `${info.name || info.apiName} · belegt alle 3 Slots` : info.name || info.apiName} aria-label={gloves ? `${info.name || info.apiName}, alle drei Slots` : info.name || info.apiName}><SafeImage src={info.icon} title={info.name || info.apiName} fallback="◇" />{gloves && <b className="detail-slot-badge">3</b>}</span>;
+  })}</span>;
+}
+function DetailView() {
   const [comp, setComp] = useState(null);
+  const [phase, setPhase] = useState('Late');
   const cdn = useCommunityDragon();
-  const items = useMemo(() => lookups(cdn.data), [cdn.data]);
+  const { items, traits } = useMemo(() => makeLookups(cdn?.data), [cdn?.data]);
   useEffect(() => {
     let active = true;
-    window.tft?.getDetailComp?.().then((v) => { if (active) setComp(v); }).catch(() => {});
-    const off = window.tft?.onDetailComp?.((v) => setComp(v));
-    return () => { active = false; off?.(); };
+    try { Promise.resolve(window.tft?.getDetailComp?.()).then((value) => { if (active) setComp(value || null); }).catch(() => {}); } catch {}
+    let off;
+    try { off = window.tft?.onDetailComp?.((value) => setComp(value || null)); } catch {}
+    return () => { active = false; try { off?.(); } catch {} };
   }, []);
-  const units = (comp?.units || []).filter(Boolean);
-  const core = units.filter((u) => (u.items || []).length >= Math.max(2, ...units.map((x) => (x.items || []).length)));
-  const phaseUnits = [
-    { title: 'Early', hint: 'Günstige Einheiten und Frontline stabilisieren', units: units.filter((u) => Number(CHAMP[u.id]?.cost) <= 2) },
-    { title: 'Mid', hint: 'Übergang über 3–4-Kosten-Einheiten', units: units.filter((u) => [3, 4].includes(Number(CHAMP[u.id]?.cost))) },
-    { title: 'Late', hint: '5-Kosten-Einheiten und Kern-Items', units: units.filter((u) => Number(CHAMP[u.id]?.cost) >= 5 || core.includes(u)) }
-  ];
+  const units = (Array.isArray(comp?.units) ? comp.units : []).filter((u) => u && typeof u === 'object');
+  const compTraits = Array.isArray(comp?.traits) ? comp.traits : [];
+  const scored = units.map((unit) => ({ unit, ...roleScore(unit, items, compTraits) }));
+  const priority = (a, b) => (b.frontline + b.backline) - (a.frontline + a.backline) || itemNames(b.unit).length - itemNames(a.unit).length;
+  const tanks = [...scored].filter((x) => x.frontline >= x.backline).sort(priority).slice(0, 2);
+  const damage = [...scored].filter((x) => x.backline > x.frontline).sort(priority).slice(0, 2);
+  if (!damage.length && units.length) damage.push(...scored.filter((x) => !tanks.some((t) => t.unit === x.unit)).sort(priority).slice(0, 1));
+  const focusUnits = [...new Set([...tanks, ...damage].map((x) => x.unit))];
+  const board = useMemo(() => buildBoard(units, items, compTraits), [units, items, compTraits]);
+  const boardUnits = phase === 'Early' ? units.filter((u) => Number(CHAMP[u.id]?.cost) <= 2) : phase === 'Mid' ? units.filter((u) => [3, 4].includes(Number(CHAMP[u.id]?.cost))) : units;
+  const visible = new Set(boardUnits);
+  const emblems = units.flatMap((unit) => itemBuild(unit, items).emblems.map(({ info }) => ({ unit, info })));
+  const optional = units.filter((u) => !focusUnits.includes(u));
+  const compName = comp?.name || compTraits.map((trait) => traitDisplay(trait, traits).label).filter(Boolean).join(' / ') || units.slice(0, 3).map((u) => u.name_de || u.name_en || CHAMP[u.id]?.de || CHAMP[u.id]?.en || u.id).join(' / ') || 'Team-Komposition';
+  const statRows = [['Ø Platz', comp?.avgPlacement, false], ['Top 4', comp?.top4Rate, true], ['Sieg', comp?.winRate, true], ['Pick', comp?.pickRate, true], ['Spiele', comp?.games, false]];
   return <main className="detail-shell">
-    <header className="detail-header drag"><div><strong>Comp-Details</strong><div className="detail-subtitle">Strategie und Statistiken</div></div><button className="detail-close no-drag" onClick={() => window.tft?.closeDetail?.()} aria-label="Schließen">✕</button></header>
+    <header className="detail-header drag"><div><strong>Comp-Details</strong><div className="detail-subtitle">Strategie und Statistiken</div></div><button className="detail-close no-drag" onClick={() => { try { window.tft?.closeDetail?.(); } catch {} }} aria-label="Schließen">✕</button></header>
     {!comp ? <p className="detail-empty">Noch keine Comp-Daten verfügbar.</p> : <div className="detail-content no-drag">
-      <section className="detail-title"><h1>{comp.name || units.slice(0, 3).map((u) => u.name_de || u.name_en || CHAMP[u.id]?.de || CHAMP[u.id]?.en || u.id).join(' / ') || 'Team-Komposition'}</h1><Tier value={comp.tier} /></section>
-      <div className="detail-stats">{[['Ø Platz', comp.avgPlacement], ['Top 4', comp.top4Rate], ['Sieg', comp.winRate], ['Pick', comp.pickRate], ['Spiele', comp.games]].map(([label, val]) => <div key={label}><span>{label}</span><b>{val == null ? '–' : label === 'Spiele' ? val : `${Number(val).toFixed(1)}${label === 'Ø Platz' ? '' : '%'}`}</b></div>)}</div>
-      <h2>Gameplan</h2>
-      {phaseUnits.map(({ title, hint, units: phase }) => <section className="detail-phase" key={title}><h3>{title}</h3><p>{hint}</p><div className="detail-champs">{phase.length ? phase.map((u, index) => { const c = CHAMP[u.id] || {}; const name = c.de || c.en || u.name_de || u.name_en || u.id; return <div className="detail-champ" key={`${u.id}-${index}`}><span>{name}{c.cost != null ? ` · ${c.cost}¢` : ''}</span>{(core.includes(u) ? (u.items || []) : []).map((id) => { const it = items[id]; return <span className="detail-item" title={it?.name || id} key={id}>{it?.icon && <img src={it.icon} alt=""/>}{it?.name || id}</span>; })}</div>; }) : <span className="detail-muted">Keine Einheiten aus diesen Phasen in den Daten.</span>}</div></section>)}
+      <section className="detail-card detail-overview"><div className="detail-title"><div><span className="detail-eyebrow">TEAM-KOMPOSITION</span><h1>{compName}</h1></div><Tier value={comp?.tier} /></div>
+        {compTraits.length > 0 && <div className="detail-traits">{compTraits.map((trait, index) => { const t = traitDisplay(trait, traits); return <span className="detail-trait" key={`${trait?.name || trait?.apiName || index}-${index}`} title={t.label}><SafeImage src={t.icon} alt={t.label} fallback="◈" /><span>{t.label}</span>{t.count != null && <b>{t.count}</b>}</span>; })}</div>}
+        <div className="detail-stats">{statRows.map(([label, value, percent]) => <div key={label}><span>{label}</span><b>{value == null ? '–' : label === 'Spiele' ? value : `${Number(value).toFixed(1)}${percent ? '%' : ''}`}</b></div>)}</div>
+      </section>
+      <section className="detail-card"><div className="detail-section-heading"><div><span className="detail-eyebrow">ITEM-PRIORITÄT</span><h2>Fokus</h2></div><span className="detail-section-note">Haupt-Tank · Haupt-Damage</span></div>
+        {focusUnits.length ? <div className="detail-focus-grid">{focusUnits.map((unit, index) => { const info = CHAMP[unit.id] || {}; const isTank = tanks.some((x) => x.unit === unit); const title = info.de || info.en || unit.name_de || unit.name_en || unit.id || '?'; return <article className={`detail-focus-unit ${isTank ? 'tank' : 'damage'}`} key={`${unit.id}-${index}`}><ChampionIcon unit={unit} size="focus" /><div className="detail-focus-info"><div className="detail-focus-role">{isTank ? 'HAUPT-TANK' : 'HAUPT-DAMAGE'}</div><h3>{title}</h3><ItemIcons unit={unit} items={items} /></div></article>; })}</div> : <p className="detail-muted">Keine Einheiten in den Daten.</p>}
+      </section>
+      <section className="detail-card"><div className="detail-section-heading"><div><span className="detail-eyebrow">FORMATION</span><h2>Spielphasen</h2></div><div className="detail-phase-switch" role="tablist" aria-label="Spielphase">{['Early', 'Mid', 'Late'].map((name) => <button type="button" role="tab" aria-selected={phase === name} className={phase === name ? 'active' : ''} onClick={() => setPhase(name)} key={name}>{name}</button>)}</div></div>
+        <div className="detail-board-frame"><div className="detail-board-labels"><span>BACKLINE</span><span>FRONTLINE</span></div><div className="detail-board" role="grid" aria-label={`${phase}-Formation, geschätzt`}>{board.map((row, r) => row.map((unit, c) => <div key={`${r}-${c}`} role="gridcell" className={`detail-hex ${unit && visible.has(unit) ? 'occupied' : ''} ${unit && !visible.has(unit) ? 'phase-dim' : ''}`} title={unit ? (CHAMP[unit.id]?.de || CHAMP[unit.id]?.en || unit.name_de || unit.id) : undefined}>{unit && <ChampionIcon unit={unit} />}</div>))}</div></div><p className="detail-board-note">Aufstellung geschätzt · Tanks vorne, Damage hinten. Vorhandene Feldpositionen werden bevorzugt.</p>
+      </section>
+      {emblems.length > 0 && <section className="detail-card"><div className="detail-section-heading"><div><span className="detail-eyebrow">TRAIT-OPTIONEN</span><h2>Embleme</h2></div><span className="detail-section-note">Separat vom Item-Build</span></div><div className="detail-emblem-list">{emblems.map(({ unit, info }, index) => { const traitName = info.name || info.apiName.replace(/^.*?Emblem(?:Item)?[_-]?/i, '').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/_/g, ' ') || 'Emblem'; const name = CHAMP[unit.id]?.de || CHAMP[unit.id]?.en || unit.name_de || unit.id; return <div className="detail-emblem-row" key={`${unit.id}-${info.apiName}-${index}`}><span className="detail-emblem-icon" title={info.name || info.apiName}><SafeImage src={info.icon} alt={info.name || info.apiName} fallback="◈" /></span><span className="detail-emblem-trait"><b>{traitName}</b><small>{name}</small></span></div>; })}</div></section>}
+      {optional.length > 0 && <section className="detail-card"><div className="detail-section-heading"><div><span className="detail-eyebrow">WEITERE OPTIONEN</span><h2>Optionale Items</h2></div></div><div className="detail-optional-list">{optional.map((unit, index) => { const name = CHAMP[unit.id]?.de || CHAMP[unit.id]?.en || unit.name_de || unit.name_en || unit.id; return <div className="detail-optional-unit" key={`${unit.id}-${index}`}><ChampionIcon unit={unit} size="optional" /><span>{name}</span><ItemIcons unit={unit} items={items} /></div>; })}</div></section>}
     </div>}
   </main>;
 }
+export default DetailView;
