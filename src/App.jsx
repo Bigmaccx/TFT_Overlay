@@ -15,9 +15,6 @@ const COST_COLOR = { 1: '#8a8fb0', 2: '#3ddc84', 3: '#3fa7ff', 4: '#b16cff', 5: 
 
 const CDRAGON_ASSETS = 'https://raw.communitydragon.org/latest/game/';
 
-// Anteil, ab dem ein Champion als Kern-Champion mit voller Itemliste gilt
-const CORE_THRESHOLD = 0.6;
-
 // Icon-Pfad aus den CDragon-Daten in eine URL umwandeln
 function iconUrl(path) {
   if (!path) return null;
@@ -83,11 +80,12 @@ function ItemDot({ id, lookup }) {
   );
 }
 
-// Anteil einer Comp, in der ein Champion ein bestimmtes Item trägt
+// Kern-Champion = Unit mit der maximalen Itemanzahl in der Comp (mindestens 2 Items).
+// Bei mehreren Units mit dem Maximum gelten alle als Kern.
 function isCore(u, comp) {
-  const total = comp.units.reduce((n, x) => n + (x?.count || 1), 0) || 1;
-  const own = u.count || 1;
-  return own / total >= CORE_THRESHOLD;
+  const max = Math.max(0, ...comp.units.filter(Boolean).map((x) => (x.items || []).length));
+  if (max < 2) return false;
+  return (u.items || []).length === max;
 }
 
 function ChampTile({ u, items, core }) {
