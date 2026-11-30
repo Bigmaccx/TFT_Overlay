@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import augments from './data/augments.json';
-import comps from './data/comps.json';
+import compData from './data/comps.json';
 import champions from './data/champions.json';
 import { useCommunityDragon } from './useCommunityDragon.js';
 import Splash from './Splash.jsx';
+
+const comps = Array.isArray(compData) ? compData : (compData.comps || []);
 
 const CHAMP = Object.fromEntries(champions.champions.map((c) => [c.apiName, c]));
 
@@ -35,7 +37,7 @@ function Augments() {
             <div className="font-semibold text-sm">{a.name}</div>
             <div className="text-xs text-white/60">{a.desc}</div>
           </div>
-          <div className="text-xs text-gold">{a.avgPlace.toFixed(2)}</div>
+          <div className="text-xs text-gold">{(a.avgPlace ?? 0).toFixed(2)}</div>
         </div>
       ))}
     </div>
@@ -45,7 +47,7 @@ function Augments() {
 function ChampTile({ u }) {
   const [hover, setHover] = useState(false);
   const info = CHAMP[u.id] || {};
-  const name = info.de || info.en || u.id || '?';
+  const name = info.de || info.en || u.name_de || u.name_en || u.id || '?';
   const cost = info.cost;
   const color = COST_COLOR[cost] || '#888';
   return (
@@ -82,7 +84,7 @@ function Comps({ cdn }) {
             <Tier t={c.tier} />
           </div>
           <div className="flex flex-wrap gap-2">
-            {(c.units || []).map((u, j) => <ChampTile key={`${u.id}-${j}`} u={u} />)}
+            {(c.units || []).filter(Boolean).map((u, j) => <ChampTile key={`${u.id}-${j}`} u={u} />)}
           </div>
         </div>
       ))}
