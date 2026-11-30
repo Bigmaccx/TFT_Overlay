@@ -6,7 +6,9 @@ import { useCommunityDragon } from './useCommunityDragon.js';
 import Splash from './Splash.jsx';
 
 const CHAMP = Object.fromEntries(champions.champions.map((c) => [c.apiName, c]));
-const comps = Array.isArray(compData) ? compData : (compData?.comps || []);
+// Nur gültige Comps übernehmen (Objekte mit units-Array)
+const rawComps = Array.isArray(compData) ? compData : (compData?.comps || []);
+const comps = rawComps.filter((c) => c && Array.isArray(c.units));
 
 const TIER_COLOR = { S: '#f5c542', A: '#7c5cff', B: '#3fa7ff', C: '#8a8fb0' };
 const COST_COLOR = { 1: '#8a8fb0', 2: '#3ddc84', 3: '#3fa7ff', 4: '#b16cff', 5: '#f5c542' };
@@ -78,13 +80,22 @@ function ItemDot({ id, lookup }) {
   );
 }
 
-function ChampTile({ u, items }) {
+// Kern-Champion = Unit mit der maximalen Itemanzahl in der Comp (mindestens 2 Items).
+// Bei mehreren Units mit dem Maximum gelten alle als Kern.
+function isCore(u, comp) {
+  const max = Math.max(0, ...comp.units.filter(Boolean).map((x) => (x.items || []).length));
+  if (max < 2) return false;
+  return (u.items || []).length === max;
+}
+
+function ChampTile({ u, items, core }) {
   const [hover, setHover] = useState(false);
   const info = CHAMP[u.id] || {};
   const name = info.name || info.de || info.en || u.name_de || u.name_en || u.id || '?';
   const cost = info.cost;
   const color = COST_COLOR[cost] || '#888';
-  const itemNames = (u.items || []).map((it) => items[it]?.name || it);
+  const itemList = u.items || [];
+  const itemNames = itemList.map((it) => items[it]?.name || it);
   return (
     <div className="relative flex flex-col items-center"
       onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
@@ -94,12 +105,13 @@ function ChampTile({ u, items }) {
       </div>
       {u.count > 1 && <div className="text-[10px] text-gold">×{u.count}</div>}
       <div className="flex gap-0.5 mt-0.5">
-        {(u.items || []).map((it) => <ItemDot key={it} id={it} lookup={items} />)}
+        {/* Kern-Champions: volle Itemliste; übrige: nur das erste Item als Hinweis */}
+        {(core ? itemList : itemList.slice(0, 1)).map((it) => <ItemDot key={it} id={it} lookup={items} />)}
       </div>
       {hover && (
         <div className="absolute z-10 bottom-full mb-2 w-48 p-2 rounded-lg bg-black/90 border border-white/20 text-xs">
           <div className="font-semibold">{name} {cost != null && <span style={{ color }}>({cost}¢)</span>}</div>
-          <div className="text-gold">Empfohlene Items:</div>
+          <div className="text-gold">{core ? 'Kern-Items:' : 'Empfohlene Items:'}</div>
           <div>{itemNames.join(', ') || '–'}</div>
         </div>
       )}
@@ -119,7 +131,9 @@ function Comps({ cdn }) {
             <Tier t={c.tier} />
           </div>
           <div className="flex flex-wrap gap-2">
-            {(c.units || []).filter(Boolean).map((u, j) => <ChampTile key={`${u.id}-${j}`} u={u} items={items} />)}
+            {c.units.filter(Boolean).map((u, j) => (
+              <ChampTile key={`${u.id}-${j}`} u={u} items={items} core={isCore(u, c)} />
+            ))}
           </div>
         </div>
       ))}
@@ -132,6 +146,7 @@ export default function App() {
   const [tab, setTab] = useState('augments');
   const [live, setLive] = useState(null);
   const [showSplash, setShowSplash] = useState(true);
+  const [hidden, setHidden] = useState(false);
   const cdn = useCommunityDragon();
 
   useEffect(() => {
@@ -146,8 +161,20 @@ export default function App() {
     return () => { on = false; clearInterval(id); };
   }, []);
 
+  // F2 blendet das Overlay ein/aus
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'F2') {
+        e.preventDefault();
+        setHidden((h) => !h);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
   return (
-    <div className="relative h-full rounded-2xl bg-panel border border-white/10 p-3 flex flex-col">
+    <div className={`relative h-full rounded-2xl bg-panel border border-white/10 p-3 flex flex-col ${hidden ? 'opacity-0 pointer-events-none' : ''}`}>
       {showSplash && <Splash onDone={() => setShowSplash(false)} />}
       <div className="drag flex items-center justify-between mb-3">
         <div className="flex items-center gap-2 font-bold tracking-wide">
