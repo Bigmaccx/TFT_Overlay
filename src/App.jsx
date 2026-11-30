@@ -47,7 +47,7 @@ function Augments() {
 function ChampTile({ u }) {
   const [hover, setHover] = useState(false);
   const info = CHAMP[u.id] || {};
-  const name = info.de || info.en || u.name_de || u.name_en || u.id || '?';
+  const name = info.name || info.de || info.en || u.name_de || u.name_en || u.id || '?';
   const cost = info.cost;
   const color = COST_COLOR[cost] || '#888';
   return (
