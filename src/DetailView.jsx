@@ -1,41 +1,36 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import champions from './data/champions.json';
-import { useCommunityDragon } from './useCommunityDragon.js';
+import { useGameData } from './useGameData.js';
+import { useLanguage } from './i18n.js';
 
 const CHAMP = Object.fromEntries((Array.isArray(champions?.champions) ? champions.champions : []).filter((c) => c && typeof c === 'object').map((c) => [c.apiName, c]));
-const CDRAGON = 'https://raw.communitydragon.org/latest/game/';
 const ROWS = 4;
 const COLS = 7;
-const assetUrl = (p) => p ? (String(p).startsWith('http') ? String(p) : CDRAGON + String(p).replace(/^\/+/, '').toLowerCase().replace(/\.(tex|dds)$/, '.png')) : null;
+const assetUrl = (p) => (p && String(p).startsWith('http') ? String(p) : null);
 const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const itemNames = (u) => (Array.isArray(u?.items) ? u.items : []).map((it) => typeof it === 'string' ? it : it?.apiName || it?.id || it?.name).filter(Boolean);
 
-function makeLookups(data) {
+// Lookups aus den lokalen JSONs bauen; Schlüssel normalisiert für robustes Matching.
+function makeLookups(game, lang) {
   const items = Object.create(null);
-  const traits = Object.create(null);
-  (Array.isArray(data?.items) ? data.items : []).forEach((it) => {
-    if (!it || !(it.apiName || it.id)) return;
-    const apiName = String(it.apiName || it.id);
-    const entry = { apiName, name: it.name || apiName, icon: assetUrl(it.icon), tags: Array.isArray(it.tags) ? it.tags : [] };
-    [apiName, it.id, ...(Array.isArray(it.tags) ? it.tags : [])].filter(Boolean).forEach((key) => { items[norm(key)] ||= entry; });
+  Object.entries(game.items || {}).forEach(([apiName, entry]) => {
+    const normed = { apiName, name: entry.name, icon: entry.icon || null, tags: [] };
+    items[norm(apiName)] = normed;
   });
-  const latest = Object.values(data?.sets || {}).sort((a, b) => Number(b?.number || b?.setNumber || 0) - Number(a?.number || a?.setNumber || 0))[0];
-  (Array.isArray(latest?.traits) ? latest.traits : []).forEach((trait) => {
-    if (trait?.apiName) traits[norm(trait.apiName)] = trait;
-  });
+  const traits = game.traits || {};
   return { items, traits };
 }
 function itemInfo(raw, items) {
   const rawName = typeof raw === 'string' ? raw : raw?.apiName || raw?.id || raw?.name || '';
-  return items[norm(rawName)] || { apiName: rawName, name: typeof raw === 'object' ? raw?.name || rawName : rawName, icon: assetUrl(raw?.icon), tags: raw?.tags || [] };
+  return items[norm(rawName)] || { apiName: rawName, name: typeof raw === 'object' ? raw?.name || rawName : rawName, icon: null, tags: [] };
 }
 function isEmblem(raw, info) {
-  const key = `${info?.apiName || ''} ${(info?.tags || []).join(' ')} ${typeof raw === 'object' ? (raw?.apiName || '') : raw || ''}`.toLowerCase();
+  const key = `${info?.apiName || ''} ${typeof raw === 'object' ? (raw?.apiName || '') : raw || ''}`.toLowerCase();
   return /emblem/.test(key);
 }
 function isThievesGloves(info) { return /thief'?s?gloves|tft[_-]?item[_-]?thief/.test(norm(info?.apiName)); }
 function isSpecial(raw, info, kind) {
-  const key = `${info?.apiName || ''} ${(info?.tags || []).join(' ')} ${typeof raw === 'object' ? (raw?.apiName || '') : raw || ''}`.toLowerCase();
+  const key = `${info?.apiName || ''} ${typeof raw === 'object' ? (raw?.apiName || '') : raw || ''}`.toLowerCase();
   return kind === 'radiant' ? /radiant|lightforged|shinebright/.test(key) : /artifact|ornn/.test(key);
 }
 function itemBuild(unit, items) {
@@ -53,11 +48,11 @@ function SafeImage({ src, alt = '', className = '', fallback = '✦', title }) {
   useEffect(() => setFailed(false), [src]);
   return src && !failed ? <img src={src} alt={alt} title={title} className={className} onError={() => setFailed(true)} /> : <span className={`${className} detail-icon-fallback`} aria-hidden="true">{fallback}</span>;
 }
-function traitDisplay(trait, traits) {
+function traitDisplay(trait, traits, lang) {
   const id = trait?.apiName || trait?.id || trait?.name || '';
   const found = traits[norm(id)];
   const label = found?.name || String(id).replace(/^DA_/, '').replace(/^\d+_/, '').replace(/\d+$/, '').replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').trim();
-  return { label: label || 'Merkmal', icon: assetUrl(found?.icon), count: trait?.units ?? trait?.count };
+  return { label: label || (lang === 'de' ? 'Merkmal' : 'Trait'), icon: found?.icon || null, count: trait?.units ?? trait?.count };
 }
 
 // Feldposition aus den Daten lesen, falls vorhanden (row/col bzw. position/hex)
@@ -77,7 +72,7 @@ function resolvePosition(unit) {
 // Tank/Damage-Score aus Items und Champion-Id, nur als Heuristik für die Platzierung
 function roleScore(unit, items, compTraits) {
   const build = itemBuild(unit, items).all;
-  const keys = build.map(({ info }) => `${info.apiName} ${(info.tags || []).join(' ')}`.toLowerCase()).join(' ');
+  const keys = build.map(({ info }) => `${info.apiName}`.toLowerCase()).join(' ');
   const defensive = (keys.match(/armor|warmog|bramble|gargoyle|dragon.?claw|steadfast|vow|sunfire|redemption|health|tank|titan|ionic|stoneplate|guardbreaker/g) || []).length;
   const offensive = (keys.match(/spear|archangel|rabadon|gunblade|giant.?slayer|rageblade|infinity|deathblade|last.?whisper|jeweled|voidstaff|damage|attack|crit|magic/g) || []).length;
   const id = String(unit?.id || '').toLowerCase();
@@ -113,9 +108,14 @@ function buildBoard(units, items, traits) {
   return board;
 }
 
-function ChampionIcon({ unit, size = 'board' }) {
+function champName(unit, lang) {
   const info = CHAMP[unit?.id] || {};
-  const name = info.de || info.en || unit?.name_de || unit?.name_en || unit?.id || '?';
+  return info[lang] || info.de || info.en || unit?.[`name_${lang}`] || unit?.name_de || unit?.name_en || unit?.id || '?';
+}
+
+function ChampionIcon({ unit, size = 'board', lang }) {
+  const info = CHAMP[unit?.id] || {};
+  const name = champName(unit, lang);
   return <SafeImage src={info.icon} alt={name} title={name} fallback={name?.charAt(0) || '?'} className={`detail-champion-icon ${size}`} />;
 }
 function ItemIcons({ unit, items, className = '' }) {
@@ -127,11 +127,18 @@ function ItemIcons({ unit, items, className = '' }) {
   })}</span>;
 }
 
+const DETAIL_STRINGS = {
+  de: { title: 'Comp-Details', subtitle: 'Strategie und Statistiken', empty: 'Noch keine Comp-Daten verfügbar.', overview: 'TEAM-KOMPOSITION', items: 'ITEM-PRIORITÄT', focus: 'Fokus', focusNote: 'Haupt-Tank · Haupt-Damage', tank: 'HAUPT-TANK', damage: 'HAUPT-DAMAGE', noUnits: 'Keine Einheiten in den Daten.', formation: 'FORMATION', phases: 'Spielphasen', backline: 'BACKLINE', frontline: 'FRONTLINE', boardNote: 'Aufstellung geschätzt · Tanks vorne, Damage hinten. Vorhandene Feldpositionen werden bevorzugt.', boardLabel: (p) => `${p}-Formation, geschätzt`, emblems: 'TRAIT-OPTIONEN', emblemsTitle: 'Embleme', emblemsNote: 'Separat vom Item-Build', optional: 'WEITERE OPTIONEN', optionalTitle: 'Optionale Items', close: 'Schließen', fallbackComp: 'Team-Komposition', stats: { avg: 'Ø Platz', top4: 'Top 4', win: 'Sieg', pick: 'Pick', games: 'Spiele' } },
+  en: { title: 'Comp details', subtitle: 'Strategy and stats', empty: 'No comp data available yet.', overview: 'TEAM COMPOSITION', items: 'ITEM PRIORITY', focus: 'Focus', focusNote: 'Main tank · Main damage', tank: 'MAIN TANK', damage: 'MAIN DAMAGE', noUnits: 'No units in data.', formation: 'FORMATION', phases: 'Game phases', backline: 'BACKLINE', frontline: 'FRONTLINE', boardNote: 'Placement estimated · tanks front, damage back. Existing positions preferred.', boardLabel: (p) => `${p} formation, estimated`, emblems: 'TRAIT OPTIONS', emblemsTitle: 'Emblems', emblemsNote: 'Separate from item build', optional: 'FURTHER OPTIONS', optionalTitle: 'Optional items', close: 'Close', fallbackComp: 'Team composition', stats: { avg: 'Avg place', top4: 'Top 4', win: 'Win', pick: 'Pick', games: 'Games' } },
+};
+
 function DetailView() {
   const [comp, setComp] = useState(null);
   const [phase, setPhase] = useState('Late');
-  const cdn = useCommunityDragon();
-  const { items, traits } = useMemo(() => makeLookups(cdn?.data), [cdn?.data]);
+  const { lang, t: _t } = useLanguage();
+  const game = useGameData(lang);
+  const d = DETAIL_STRINGS[lang] || DETAIL_STRINGS.de;
+  const { items, traits } = useMemo(() => makeLookups(game, lang), [game, lang]);
   useEffect(() => {
     let active = true;
     try { Promise.resolve(window.tft?.getDetailComp?.()).then((value) => { if (active) setComp(value || null); }).catch(() => {}); } catch {}
@@ -157,23 +164,23 @@ function DetailView() {
   };
   const emblems = units.flatMap((unit) => itemBuild(unit, items).emblems.map(({ info }) => ({ unit, info })));
   const optional = units.filter((u) => !focusUnits.includes(u));
-  const compName = comp?.name || compTraits.map((trait) => traitDisplay(trait, traits).label).filter(Boolean).join(' / ') || units.slice(0, 3).map((u) => u.name_de || u.name_en || CHAMP[u.id]?.de || CHAMP[u.id]?.en || u.id).join(' / ') || 'Team-Komposition';
-  const statRows = [['Ø Platz', comp?.avgPlacement, false], ['Top 4', comp?.top4Rate, true], ['Sieg', comp?.winRate, true], ['Pick', comp?.pickRate, true], ['Spiele', comp?.games, false]];
+  const compName = comp?.name || compTraits.map((trait) => traitDisplay(trait, traits, lang).label).filter(Boolean).join(' / ') || units.slice(0, 3).map((u) => champName(u, lang)).join(' / ') || d.fallbackComp;
+  const statRows = [[d.stats.avg, comp?.avgPlacement, false], [d.stats.top4, comp?.top4Rate, true], [d.stats.win, comp?.winRate, true], [d.stats.pick, comp?.pickRate, true], [d.stats.games, comp?.games, false]];
   return <main className="detail-shell">
-    <header className="detail-header drag"><div><strong>Comp-Details</strong><div className="detail-subtitle">Strategie und Statistiken</div></div><button className="detail-close no-drag" onClick={() => { try { window.tft?.closeDetail?.(); } catch {} }} aria-label="Schließen">✕</button></header>
-    {!comp ? <p className="detail-empty">Noch keine Comp-Daten verfügbar.</p> : <div className="detail-content no-drag">
-      <section className="detail-card detail-overview"><div className="detail-title"><div><span className="detail-eyebrow">TEAM-KOMPOSITION</span><h1>{compName}</h1></div><Tier value={comp?.tier} /></div>
-        {compTraits.length > 0 && <div className="detail-traits">{compTraits.map((trait, index) => { const t = traitDisplay(trait, traits); return <span className="detail-trait" key={`${trait?.name || trait?.apiName || index}-${index}`} title={t.label}><SafeImage src={t.icon} alt={t.label} fallback="◈" /><span>{t.label}</span>{t.count != null && <b>{t.count}</b>}</span>; })}</div>}
-        <div className="detail-stats">{statRows.map(([label, value, percent]) => <div key={label}><span>{label}</span><b>{value == null ? '–' : label === 'Spiele' ? value : `${Number(value).toFixed(1)}${percent ? '%' : ''}`}</b></div>)}</div>
+    <header className="detail-header drag"><div><strong>{d.title}</strong><div className="detail-subtitle">{d.subtitle}</div></div><button className="detail-close no-drag" onClick={() => { try { window.tft?.closeDetail?.(); } catch {} }} aria-label={d.close}>✕</button></header>
+    {!comp ? <p className="detail-empty">{d.empty}</p> : <div className="detail-content no-drag">
+      <section className="detail-card detail-overview"><div className="detail-title"><div><span className="detail-eyebrow">{d.overview}</span><h1>{compName}</h1></div><Tier value={comp?.tier} /></div>
+        {compTraits.length > 0 && <div className="detail-traits">{compTraits.map((trait, index) => { const td = traitDisplay(trait, traits, lang); return <span className="detail-trait" key={`${trait?.name || trait?.apiName || index}-${index}`} title={td.label}><SafeImage src={td.icon} alt={td.label} fallback="◈" /><span>{td.label}</span>{td.count != null && <b>{td.count}</b>}</span>; })}</div>}
+        <div className="detail-stats">{statRows.map(([label, value, percent]) => <div key={label}><span>{label}</span><b>{value == null ? '–' : label === d.stats.games ? value : `${Number(value).toFixed(1)}${percent ? '%' : ''}`}</b></div>)}</div>
       </section>
-      <section className="detail-card"><div className="detail-section-heading"><div><span className="detail-eyebrow">ITEM-PRIORITÄT</span><h2>Fokus</h2></div><span className="detail-section-note">Haupt-Tank · Haupt-Damage</span></div>
-        {focusUnits.length ? <div className="detail-focus-grid">{focusUnits.map((unit, index) => { const info = CHAMP[unit.id] || {}; const isTank = tanks.some((x) => x.unit === unit); const title = info.de || info.en || unit.name_de || unit.name_en || unit.id || '?'; return <article className={`detail-focus-unit ${isTank ? 'tank' : 'damage'}`} key={`${unit.id}-${index}`}><ChampionIcon unit={unit} size="focus" /><div className="detail-focus-info"><div className="detail-focus-role">{isTank ? 'HAUPT-TANK' : 'HAUPT-DAMAGE'}</div><h3>{title}</h3><ItemIcons unit={unit} items={items} /></div></article>; })}</div> : <p className="detail-muted">Keine Einheiten in den Daten.</p>}
+      <section className="detail-card"><div className="detail-section-heading"><div><span className="detail-eyebrow">{d.items}</span><h2>{d.focus}</h2></div><span className="detail-section-note">{d.focusNote}</span></div>
+        {focusUnits.length ? <div className="detail-focus-grid">{focusUnits.map((unit, index) => { const isTank = tanks.some((x) => x.unit === unit); const title = champName(unit, lang); return <article className={`detail-focus-unit ${isTank ? 'tank' : 'damage'}`} key={`${unit.id}-${index}`}><ChampionIcon unit={unit} size="focus" lang={lang} /><div className="detail-focus-info"><div className="detail-focus-role">{isTank ? d.tank : d.damage}</div><h3>{title}</h3><ItemIcons unit={unit} items={items} /></div></article>; })}</div> : <p className="detail-muted">{d.noUnits}</p>}
       </section>
-      <section className="detail-card"><div className="detail-section-heading"><div><span className="detail-eyebrow">FORMATION</span><h2>Spielphasen</h2></div><div className="detail-phase-switch" role="tablist" aria-label="Spielphase">{['Early', 'Mid', 'Late'].map((name) => <button type="button" role="tab" aria-selected={phase === name} className={phase === name ? 'active' : ''} onClick={() => setPhase(name)} key={name}>{name}</button>)}</div></div>
-        <div className="detail-board-frame"><div className="detail-board-labels"><span>BACKLINE</span><span>FRONTLINE</span></div><div className="detail-board" role="grid" aria-label={`${phase}-Formation, geschätzt`}>{board.map((row, r) => row.map((unit, c) => { const shown = unit && phaseVisible(unit); return <div key={`${r}-${c}`} role="gridcell" className={`detail-hex ${c % 2 === 1 ? 'offset' : ''} ${shown ? 'occupied' : ''} ${unit && !shown ? 'phase-dim' : ''}`} title={unit ? (CHAMP[unit.id]?.de || CHAMP[unit.id]?.en || unit.name_de || unit.id) : undefined}>{shown && <ChampionIcon unit={unit} />}</div>; }))}</div></div><p className="detail-board-note">Aufstellung geschätzt · Tanks vorne, Damage hinten. Vorhandene Feldpositionen werden bevorzugt.</p>
+      <section className="detail-card"><div className="detail-section-heading"><div><span className="detail-eyebrow">{d.formation}</span><h2>{d.phases}</h2></div><div className="detail-phase-switch" role="tablist" aria-label={d.phases}>{['Early', 'Mid', 'Late'].map((name) => <button type="button" role="tab" aria-selected={phase === name} className={phase === name ? 'active' : ''} onClick={() => setPhase(name)} key={name}>{name}</button>)}</div></div>
+        <div className="detail-board-frame"><div className="detail-board-labels"><span>{d.backline}</span><span>{d.frontline}</span></div><div className="detail-board" role="grid" aria-label={d.boardLabel(phase)}>{board.map((row, r) => row.map((unit, c) => { const shown = unit && phaseVisible(unit); return <div key={`${r}-${c}`} role="gridcell" className={`detail-hex ${c % 2 === 1 ? 'offset' : ''} ${shown ? 'occupied' : ''} ${unit && !shown ? 'phase-dim' : ''}`} title={unit ? champName(unit, lang) : undefined}>{shown && <ChampionIcon unit={unit} lang={lang} />}</div>; }))}</div></div><p className="detail-board-note">{d.boardNote}</p>
       </section>
-      {emblems.length > 0 && <section className="detail-card"><div className="detail-section-heading"><div><span className="detail-eyebrow">TRAIT-OPTIONEN</span><h2>Embleme</h2></div><span className="detail-section-note">Separat vom Item-Build</span></div><div className="detail-emblem-list">{emblems.map(({ unit, info }, index) => { const traitName = info.name || info.apiName.replace(/^.*?Emblem(?:Item)?[_-]?/i, '').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/_/g, ' ') || 'Emblem'; const name = CHAMP[unit.id]?.de || CHAMP[unit.id]?.en || unit.name_de || unit.id; return <div className="detail-emblem-row" key={`${unit.id}-${info.apiName}-${index}`}><span className="detail-emblem-icon" title={info.name || info.apiName}><SafeImage src={info.icon} alt={info.name || info.apiName} fallback="◈" /></span><span className="detail-emblem-trait"><b>{traitName}</b><small>{name}</small></span></div>; })}</div></section>}
-      {optional.length > 0 && <section className="detail-card"><div className="detail-section-heading"><div><span className="detail-eyebrow">WEITERE OPTIONEN</span><h2>Optionale Items</h2></div></div><div className="detail-optional-list">{optional.map((unit, index) => { const name = CHAMP[unit.id]?.de || CHAMP[unit.id]?.en || unit.name_de || unit.name_en || unit.id; return <div className="detail-optional-unit" key={`${unit.id}-${index}`}><ChampionIcon unit={unit} size="optional" /><span>{name}</span><ItemIcons unit={unit} items={items} /></div>; })}</div></section>}
+      {emblems.length > 0 && <section className="detail-card"><div className="detail-section-heading"><div><span className="detail-eyebrow">{d.emblems}</span><h2>{d.emblemsTitle}</h2></div><span className="detail-section-note">{d.emblemsNote}</span></div><div className="detail-emblem-list">{emblems.map(({ unit, info }, index) => { const traitName = info.name || info.apiName.replace(/^.*?Emblem(?:Item)?[_-]?/i, '').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/_/g, ' ') || (lang === 'de' ? 'Emblem' : 'Emblem'); const name = champName(unit, lang); return <div className="detail-emblem-row" key={`${unit.id}-${info.apiName}-${index}`}><span className="detail-emblem-icon" title={info.name || info.apiName}><SafeImage src={info.icon} alt={info.name || info.apiName} fallback="◈" /></span><span className="detail-emblem-trait"><b>{traitName}</b><small>{name}</small></span></div>; })}</div></section>}
+      {optional.length > 0 && <section className="detail-card"><div className="detail-section-heading"><div><span className="detail-eyebrow">{d.optional}</span><h2>{d.optionalTitle}</h2></div></div><div className="detail-optional-list">{optional.map((unit, index) => { const name = champName(unit, lang); return <div className="detail-optional-unit" key={`${unit.id}-${index}`}><ChampionIcon unit={unit} size="optional" lang={lang} /><span>{name}</span><ItemIcons unit={unit} items={items} /></div>; })}</div></section>}
     </div>}
   </main>;
 }

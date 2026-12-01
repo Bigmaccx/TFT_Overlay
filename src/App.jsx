@@ -1,9 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import compData from './data/comps.json';
 import champions from './data/champions.json';
-import { useCommunityDragon } from './useCommunityDragon.js';
 import Splash from './Splash.jsx';
 import DetailView from './DetailView.jsx';
+import { useGameData } from './useGameData.js';
+import { useLanguage } from './i18n.js';
 
 const CHAMP = Object.fromEntries((Array.isArray(champions?.champions) ? champions.champions : []).filter((c) => c && typeof c === 'object').map((c) => [c.apiName, c]));
 // Nur gültige Comps übernehmen (Objekte mit units-Array)
@@ -14,32 +15,7 @@ const TIER_ORDER = ['S', 'A', 'B', 'C'];
 const TIER_COLOR = { S: '#f5c542', A: '#7c5cff', B: '#3fa7ff', C: '#8a8fb0' };
 const COST_COLOR = { 1: '#8a8fb0', 2: '#3ddc84', 3: '#3fa7ff', 4: '#b16cff', 5: '#f5c542' };
 
-const CDRAGON_ASSETS = 'https://raw.communitydragon.org/latest/game/';
-
-// Icon-Pfad aus den CDragon-Daten in eine URL umwandeln
-function iconUrl(path) {
-  if (!path) return null;
-  return CDRAGON_ASSETS + String(path).toLowerCase().replace(/\.(tex|dds)$/, '.png');
-}
-
-// Nachschlagetabellen (apiName -> {name, icon}) aus den CDragon-Daten bauen.
-// Schlüssel werden klein geschrieben, damit Groß-/Kleinschreibung nicht stört.
-function buildLookups(data) {
-  const items = {};
-  const traits = {};
-  if (!data) return { items, traits };
-  (data.items || []).forEach((it) => {
-    if (it?.apiName) items[it.apiName] = { name: it.name, icon: iconUrl(it.icon) };
-  });
-  const latestKey = Object.keys(data.sets || {}).map(Number).sort((a, b) => b - a)[0];
-  const latest = data.sets?.[String(latestKey)];
-  (latest?.traits || []).forEach((t) => {
-    if (t?.apiName) traits[String(t.apiName).toLowerCase()] = { name: t.name, icon: iconUrl(t.icon) };
-  });
-  return { items, traits };
-}
-
-// Rohen Trait-Schlüssel lesbar machen, falls CDragon nichts liefert:
+// Rohen Trait-Schlüssel lesbar machen, falls die lokalen Daten nichts liefern:
 // "DA_18_Greenfather" -> "Greenfather", "DA_Juggernaut18" -> "Juggernaut"
 function prettyTrait(raw) {
   if (!raw) return '';
@@ -88,10 +64,10 @@ function starEstimate(u, cost, core, comp) {
   return cost >= 4 && core ? 2 : 0;
 }
 
-function ChampTile({ u, items, core, comp }) {
+function ChampTile({ u, items, core, comp, lang, t }) {
   const [hover, setHover] = useState(false);
   const info = CHAMP[u.id] || {};
-  const name = info.name || info.de || info.en || u.name_de || u.name_en || u.id || '?';
+  const name = info[lang] || info.de || info.en || u[`name_${lang}`] || u.name_de || u.name_en || u.id || '?';
   const cost = info.cost;
   const color = COST_COLOR[cost] || '#888';
   const itemList = u.items || [];
@@ -103,7 +79,7 @@ function ChampTile({ u, items, core, comp }) {
       <div className="relative w-10 h-10 rounded-md flex items-center justify-center text-sm font-bold bg-black/40 overflow-hidden"
         style={{ border: `2px solid ${color}` }}>
         {info.icon ? <img src={info.icon} alt={name} className="w-full h-full object-cover" /> : name.charAt(0)}
-        {stars > 0 && <span className="star-badge" aria-label={`${stars} Sterne`}>{'★'.repeat(stars)}</span>}
+        {stars > 0 && <span className="star-badge" aria-label={`${stars} ★`}>{'★'.repeat(stars)}</span>}
       </div>
       <div className="flex gap-0.5 mt-0.5 min-h-[14px]">
         {/* Kern-Champions: volle Itemliste; übrige: keine Items in der Übersicht */}
@@ -112,8 +88,8 @@ function ChampTile({ u, items, core, comp }) {
       {hover && (
         <div className="absolute z-10 bottom-full mb-2 w-48 p-2 rounded-lg bg-black/90 border border-white/20 text-xs">
           <div className="font-semibold">{name} {cost != null && <span style={{ color }}>({cost}¢)</span>}</div>
-          {u.count > 1 && <div className="text-white/60">Häufigkeit in Boards: {u.count}×</div>}
-          <div className="text-gold">{core ? 'Kern-Items:' : 'Empfohlene Items:'}</div>
+          {u.count > 1 && <div className="text-white/60">{t.times === '×' ? `Häufigkeit in Boards: ${u.count}${t.times}` : `Played ${u.count}${t.times}`}</div>}
+          <div className="text-gold">{core ? t.coreItems : t.recommendedItems}</div>
           <div>{itemNames.join(', ') || '–'}</div>
         </div>
       )}
@@ -169,7 +145,7 @@ function TraitBar({ comp, traitName, traits }) {
   );
 }
 
-function CompCard({ c, i, items, traits, traitName }) {
+function CompCard({ c, i, items, traits, traitName, lang, t }) {
   return (
     <div onClick={() => window.tft?.openDetail?.(c)} role="button" tabIndex={0}
       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') window.tft?.openDetail?.(c); }}
@@ -181,7 +157,7 @@ function CompCard({ c, i, items, traits, traitName }) {
       {/* Alle Champions in einer Reihe, nach Kosten sortiert */}
       <div className="flex flex-nowrap gap-1.5 overflow-x-auto pb-1">
         {sortUnits(c.units).map((u, j) => (
-          <ChampTile key={`${u.id}-${j}`} u={u} items={items} core={isCore(u, c)} comp={c} />
+          <ChampTile key={`${u.id}-${j}`} u={u} items={items} core={isCore(u, c)} comp={c} lang={lang} t={t} />
         ))}
       </div>
       <TraitBar comp={c} traitName={traitName} traits={traits} />
@@ -189,12 +165,12 @@ function CompCard({ c, i, items, traits, traitName }) {
   );
 }
 
-function Comps({ cdn }) {
-  const { items, traits } = useMemo(() => buildLookups(cdn.data), [cdn.data]);
+function Comps({ game, lang, t }) {
+  const { items, traits } = game;
   // comps.json liefert den Trait-Schlüssel im Feld "name" (z. B. DA_Juggernaut18)
-  const traitName = (t) => {
-    const key = String(t?.apiName || t?.id || t?.name || '').toLowerCase();
-    return traits[key]?.name || prettyTrait(t?.apiName || t?.id || t?.name);
+  const traitName = (tr) => {
+    const key = String(tr?.apiName || tr?.id || tr?.name || '').toLowerCase();
+    return traits[key]?.name || prettyTrait(tr?.apiName || tr?.id || tr?.name);
   };
   const groups = TIER_ORDER
     .map((tier) => ({ tier, list: comps.filter((c) => c.tier === tier) }))
@@ -203,7 +179,7 @@ function Comps({ cdn }) {
   if (untiered.length) groups.push({ tier: null, list: untiered });
 
   if (!comps.length) {
-    return <div className="text-sm text-white/50 p-4 text-center">Noch keine Comps verfügbar.</div>;
+    return <div className="text-sm text-white/50 p-4 text-center">{t.noComps}</div>;
   }
   return (
     <div>
@@ -212,17 +188,40 @@ function Comps({ cdn }) {
           <div className="flex items-center gap-2 mb-1.5">
             {g.tier ? <Tier t={g.tier} /> : null}
             <span className="text-[11px] font-bold tracking-widest text-white/60">
-              {g.tier ? `${g.tier}-TIER` : 'WEITERE'}
+              {g.tier ? t.tier(g.tier) : t.other}
             </span>
             <span className="text-[10px] text-white/30">{g.list.length}</span>
             <span className="flex-1 h-px bg-white/10" />
           </div>
           {g.list.map((c, i) => (
-            <CompCard key={`${g.tier}-${i}`} c={c} i={i} items={items} traits={traits} traitName={traitName} />
+            <CompCard key={`${g.tier}-${i}`} c={c} i={i} items={items} traits={traits} traitName={traitName} lang={lang} t={t} />
           ))}
         </section>
       ))}
-      <div className="text-[10px] text-white/40 mt-2">Set: {cdn.setName || 'lädt…'}</div>
+      <div className="text-[10px] text-white/40 mt-2">
+        Set: {game.setName || t.setLoading}{game.updatedAt ? ` · ${t.updated}: ${new Date(game.updatedAt).toLocaleString(lang === 'de' ? 'de-DE' : 'en-US')}` : ''}
+      </div>
+    </div>
+  );
+}
+
+function SettingsMenu({ lang, setLang, t }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="relative">
+      <button onClick={() => setOpen((o) => !o)} title={t.settings} aria-label={t.settings}
+        className="text-white/50 hover:text-white">⚙️</button>
+      {open && (
+        <div className="absolute right-0 top-full mt-1 z-20 w-36 rounded-lg bg-black/90 border border-white/20 p-2 text-xs">
+          <div className="text-white/50 mb-1 px-1">{t.language}</div>
+          {[['de', 'Deutsch'], ['en', 'English']].map(([code, label]) => (
+            <button key={code} onClick={() => { setLang(code); setOpen(false); }}
+              className={`block w-full text-left px-2 py-1 rounded hover:bg-white/10 ${lang === code ? 'text-accent font-semibold' : 'text-white/80'}`}>
+              {label}{lang === code ? ' ✓' : ''}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -232,7 +231,8 @@ function MainOverlay() {
   const [showSplash, setShowSplash] = useState(true);
   const [hidden, setHidden] = useState(false);
   const [version, setVersion] = useState('');
-  const cdn = useCommunityDragon();
+  const { lang, setLang, t } = useLanguage();
+  const game = useGameData(lang);
 
   useEffect(() => {
     let on = true;
@@ -272,16 +272,17 @@ function MainOverlay() {
           <span>TFT <span className="text-accent">Overlay</span></span>
         </div>
         <div className="flex items-center gap-2 no-drag">
-          <span className={`w-2 h-2 rounded-full ${live ? 'bg-green-400' : 'bg-red-400'}`} title={live ? 'Spiel erkannt' : 'Kein Spiel'} />
-          <button onClick={() => window.tft?.resetLayout?.()} title="Layout zurücksetzen (F4)" className="text-white/50 hover:text-white">⟲</button>
+          <span className={`w-2 h-2 rounded-full ${live ? 'bg-green-400' : 'bg-red-400'}`} title={live ? t.live : t.noGame} />
+          <SettingsMenu lang={lang} setLang={setLang} t={t} />
+          <button onClick={() => window.tft?.resetLayout?.()} title={t.resetLayout} className="text-white/50 hover:text-white">⟲</button>
           <button onClick={() => window.tft?.quit()} className="text-white/50 hover:text-white">✕</button>
         </div>
       </div>
       <div className="flex-1 overflow-y-auto no-drag">
-        <Comps cdn={cdn} />
+        <Comps game={game} lang={lang} t={t} />
       </div>
       <div className="flex items-center justify-between text-[10px] text-white/40 mt-2">
-        <span>F2 = Ein-/Ausblenden · F4 = Reset</span>
+        <span>{t.hideHint}</span>
         {version && <span className="no-drag cursor-default" title={`TFT Overlay Version ${version}`}>v{version}</span>}
       </div>
     </div>
