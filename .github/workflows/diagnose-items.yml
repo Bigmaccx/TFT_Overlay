@@ -2,6 +2,11 @@ name: Diagnose TFT items (temporaer)
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - fix/item-icons-data
+    paths:
+      - '.github/workflows/diagnose-items.yml'
 
 permissions:
   contents: read
@@ -19,12 +24,12 @@ jobs:
       - name: CDragon-Items analysieren (schreibt nichts)
         run: |
           cat > /tmp/diagnose.mjs <<'EOF'
-          import { latestSetKey } from '/home/runner/work/${{ github.event.repository.name }}/${{ github.event.repository.name }}/src/lib/champions.mjs';
           const BASE = 'https://raw.communitydragon.org/latest/cdragon/tft/';
           const res = await fetch(BASE + 'en_us.json');
           if (!res.ok) { console.error('HTTP ' + res.status); process.exit(1); }
           const data = await res.json();
-          const key = latestSetKey(data?.sets);
+          const keys = Object.keys(data?.sets || {}).map(Number).filter((n) => !Number.isNaN(n));
+          const key = keys.length ? String(Math.max(...keys)) : null;
           console.log('Neuestes Set:', key);
           const records = Array.isArray(data?.setData) ? data.setData : [];
           const record = records.find((e) => e?.mutator === 'TFTSet' + key)
