@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import champions from './data/champions.json';
 import { useCommunityDragon } from './useCommunityDragon.js';
 
-const CHAMP = Object.fromEntries((champions?.champions || []).filter(Boolean).map((c) => [c.apiName, c]));
+const CHAMP = Object.fromEntries((Array.isArray(champions?.champions) ? champions.champions : []).filter((c) => c && typeof c === 'object').map((c) => [c.apiName, c]));
 const CDRAGON = 'https://raw.communitydragon.org/latest/game/';
 const ROWS = 4;
 const COLS = 7;

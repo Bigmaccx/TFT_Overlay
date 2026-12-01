@@ -5,10 +5,10 @@ import { useCommunityDragon } from './useCommunityDragon.js';
 import Splash from './Splash.jsx';
 import DetailView from './DetailView.jsx';
 
-const CHAMP = Object.fromEntries(champions.champions.map((c) => [c.apiName, c]));
+const CHAMP = Object.fromEntries((Array.isArray(champions?.champions) ? champions.champions : []).filter((c) => c && typeof c === 'object').map((c) => [c.apiName, c]));
 // Nur gültige Comps übernehmen (Objekte mit units-Array)
-const rawComps = Array.isArray(compData) ? compData : (compData?.comps || []);
-const comps = rawComps.filter((c) => c && Array.isArray(c.units));
+const rawComps = Array.isArray(compData) ? compData : (Array.isArray(compData?.comps) ? compData.comps : []);
+const comps = rawComps.filter((c) => c && typeof c === 'object' && Array.isArray(c.units));
 
 const TIER_ORDER = ['S', 'A', 'B', 'C'];
 const TIER_COLOR = { S: '#f5c542', A: '#7c5cff', B: '#3fa7ff', C: '#8a8fb0' };
