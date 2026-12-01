@@ -37,8 +37,8 @@ function Tier({ t }) {
   );
 }
 
-function ItemDot({ id, lookup }) {
-  const it = lookup[id];
+function ItemDot({ id, lookup, norm }) {
+  const it = lookup[norm(id)];
   const label = it?.name || id;
   return it?.icon ? (
     <img src={it.icon} alt={label} title={label} className="w-3.5 h-3.5 rounded-sm" />
@@ -64,7 +64,7 @@ function starEstimate(u, cost, core, comp) {
   return cost >= 4 && core ? 2 : 0;
 }
 
-function ChampTile({ u, items, core, comp, lang, t }) {
+function ChampTile({ u, items, norm, core, comp, lang, t }) {
   const [hover, setHover] = useState(false);
   const info = CHAMP[u.id] || {};
   const name = info[lang] || info.de || info.en || u[`name_${lang}`] || u.name_de || u.name_en || u.id || '?';
@@ -72,7 +72,7 @@ function ChampTile({ u, items, core, comp, lang, t }) {
   const color = COST_COLOR[cost] || '#888';
   const itemList = u.items || [];
   const stars = starEstimate(u, cost, core, comp);
-  const itemNames = itemList.map((it) => items[it]?.name || it);
+  const itemNames = itemList.map((it) => items[norm(it)]?.name || it);
   return (
     <div className="relative flex flex-col items-center shrink-0"
       onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
@@ -83,7 +83,7 @@ function ChampTile({ u, items, core, comp, lang, t }) {
       </div>
       <div className="flex gap-0.5 mt-0.5 min-h-[14px]">
         {/* Kern-Champions: volle Itemliste; übrige: keine Items in der Übersicht */}
-        {core ? itemList.map((it) => <ItemDot key={it} id={it} lookup={items} />) : null}
+        {core ? itemList.map((it) => <ItemDot key={it} id={it} lookup={items} norm={norm} />) : null}
       </div>
       {hover && (
         <div className="absolute z-10 bottom-full mb-2 w-48 p-2 rounded-lg bg-black/90 border border-white/20 text-xs">
@@ -145,7 +145,7 @@ function TraitBar({ comp, traitName, traits }) {
   );
 }
 
-function CompCard({ c, i, items, traits, traitName, lang, t }) {
+function CompCard({ c, i, items, norm, traits, traitName, lang, t }) {
   return (
     <div onClick={() => window.tft?.openDetail?.(c)} role="button" tabIndex={0}
       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') window.tft?.openDetail?.(c); }}
@@ -157,7 +157,7 @@ function CompCard({ c, i, items, traits, traitName, lang, t }) {
       {/* Alle Champions in einer Reihe, nach Kosten sortiert */}
       <div className="flex flex-nowrap gap-1.5 overflow-x-auto pb-1">
         {sortUnits(c.units).map((u, j) => (
-          <ChampTile key={`${u.id}-${j}`} u={u} items={items} core={isCore(u, c)} comp={c} lang={lang} t={t} />
+          <ChampTile key={`${u.id}-${j}`} u={u} items={items} norm={norm} core={isCore(u, c)} comp={c} lang={lang} t={t} />
         ))}
       </div>
       <TraitBar comp={c} traitName={traitName} traits={traits} />
@@ -166,7 +166,7 @@ function CompCard({ c, i, items, traits, traitName, lang, t }) {
 }
 
 function Comps({ game, lang, t }) {
-  const { items, traits } = game;
+  const { items, traits, normItemKey } = game;
   // comps.json liefert den Trait-Schlüssel im Feld "name" (z. B. DA_Juggernaut18)
   const traitName = (tr) => {
     const key = String(tr?.apiName || tr?.id || tr?.name || '').toLowerCase();
@@ -194,7 +194,7 @@ function Comps({ game, lang, t }) {
             <span className="flex-1 h-px bg-white/10" />
           </div>
           {g.list.map((c, i) => (
-            <CompCard key={`${g.tier}-${i}`} c={c} i={i} items={items} traits={traits} traitName={traitName} lang={lang} t={t} />
+            <CompCard key={`${g.tier}-${i}`} c={c} i={i} items={items} norm={normItemKey} traits={traits} traitName={traitName} lang={lang} t={t} />
           ))}
         </section>
       ))}
