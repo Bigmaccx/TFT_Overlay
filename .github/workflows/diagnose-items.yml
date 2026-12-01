@@ -1,0 +1,73 @@
+name: Diagnose TFT items (temporaer)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: CDragon-Items analysieren (schreibt nichts)
+        run: |
+          cat > /tmp/diagnose.mjs <<'EOF'
+          import { latestSetKey } from '/home/runner/work/${{ github.event.repository.name }}/${{ github.event.repository.name }}/src/lib/champions.mjs';
+          const BASE = 'https://raw.communitydragon.org/latest/cdragon/tft/';
+          const res = await fetch(BASE + 'en_us.json');
+          if (!res.ok) { console.error('HTTP ' + res.status); process.exit(1); }
+          const data = await res.json();
+          const key = latestSetKey(data?.sets);
+          console.log('Neuestes Set:', key);
+          const records = Array.isArray(data?.setData) ? data.setData : [];
+          const record = records.find((e) => e?.mutator === 'TFTSet' + key)
+            || records.find((e) => Number(e?.number) === Number(key));
+          console.log('setData-Record gefunden:', !!record, '| mutator:', record?.mutator);
+          const ids = record?.items || [];
+          const prefix = (id) => id.startsWith('TFT_Item_') ? 'TFT_Item_' : id.startsWith('DA_') ? 'DA_' : 'sonstige';
+          const groups = {};
+          for (const id of ids) (groups[prefix(id)] ||= []).push(id);
+          console.log('\n== setData.items nach Praefix ==');
+          for (const [p, list] of Object.entries(groups)) {
+            console.log(p + ':', list.length);
+            console.log('  Beispiele:', list.slice(0, 5).join(', '));
+          }
+          const byId = new Map((data.items || []).map((i) => [i.apiName, i]));
+          console.log('\n== items[] gesamt:', (data.items || []).length);
+          console.log('\n== Beispiele je Praefix (apiName | name | icon | composition | tags) ==');
+          for (const [p, list] of Object.entries(groups)) {
+            console.log('-- ' + p);
+            for (const id of list.slice(0, 5)) {
+              const i = byId.get(id);
+              console.log(JSON.stringify({ apiName: id, name: i?.name, icon: i?.icon, composition: i?.composition, tags: i?.tags, inItems: !!i }));
+            }
+          }
+          const wanted = /(Protector.?s Vow|Sunfire Cape|Spirit Visage|Adaptive Helm)/i;
+          console.log('\n== Zeilen in items[] mit Namen Protector\'s Vow / Sunfire Cape / Spirit Visage / Adaptive Helm ==');
+          for (const i of data.items || []) {
+            if (wanted.test(i?.name || '')) {
+              console.log(JSON.stringify({ apiName: i.apiName, name: i.name, icon: i.icon, inSetData: ids.includes(i.apiName), composition: i.composition, tags: i.tags }));
+            }
+          }
+          console.log('\n== apiNames in items[] mit Artifact (alle Sets) ==');
+          for (const i of data.items || []) {
+            if (/Artifact/i.test(i?.apiName || '')) {
+              console.log(JSON.stringify({ apiName: i.apiName, name: i.name, icon: i.icon, inSetData: ids.includes(i.apiName) }));
+            }
+          }
+          console.log('\n== DA_* in items[] (erste 40) ==');
+          let n = 0;
+          for (const i of data.items || []) {
+            if (/^DA_/i.test(i?.apiName || '') && n++ < 40) {
+              console.log(JSON.stringify({ apiName: i.apiName, name: i.name, icon: i.icon, inSetData: ids.includes(i.apiName) }));
+            }
+          }
+          EOF
+          node /tmp/diagnose.mjs
