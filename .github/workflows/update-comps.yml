@@ -30,11 +30,17 @@ jobs:
           MAX_MATCHES: "120"
         run: node scripts/update-comps.js
 
-      - name: Commit, falls geändert
+      - name: Patch-Version erhoehen, falls Comps geaendert
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add src/data/comps.json
-          git diff --cached --quiet || git commit -m "Update comps.json"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          if git diff --cached --quiet; then
+            echo "Keine Comp-aenderung, kein Commit."
+          else
+            npm version patch --no-git-tag-version -m "chore(release): v%s [skip ci]"
+            git add package.json
+            git commit -m "Update comps.json"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
