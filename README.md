@@ -1,16 +1,21 @@
 # TFT Overlay
 
-Mobalytics-ähnliches Overlay nur für Teamfight Tactics (Windows, portable EXE).
+Schlankes Overlay nur für Teamfight Tactics (Windows, portable EXE).
 
 ## Features
 - Transparentes, immer-oben Overlay (Ein-/Ausblenden mit **F2**)
-- Empfehlungen für Augments, Items und Comps
+- Anzeige von Comps, Champions, Items und Traits
 - Live-Erkennung des Spiels über die lokale Riot Live Client Data API (`https://127.0.0.1:2999`)
-- Daten von Community Dragon (immer aktuelles Set), automatisch geladen
+- Daten von Community Dragon (immer aktuelles Set), automatisch per Workflow aktualisiert
 
-## EXE bauen (empfohlen)
-1. Reiter **Actions** öffnen -> **Build portable EXE** -> **Run workflow**
-2. Nach ca. 5 Min. unten unter **Artifacts** die `TFT-Overlay-portable` herunterladen
+## Download (empfohlen)
+1. Das neueste Release unter [Releases](https://github.com/Bigmaccx/TFT_Overlay/releases) öffnen.
+2. Die portable EXE herunterladen und starten. Es ist keine Installation nötig.
+
+Für Entwickler gibt es als Fallback unter **Actions** -> **Build portable EXE** -> **Run workflow** ein Build-Artifact (`TFT-Overlay-portable`).
+
+## Version
+Die aktuelle Version steht im Release-Tag (z. B. `v0.1.0`). Sie wird aus der `package.json` übernommen.
 
 ## Lokal bauen
 ```bash
@@ -27,4 +32,11 @@ npm run dev
 
 ## Hinweis
 TFT im **Fenstermodus ohne Rand (Borderless)** starten, damit das Overlay sichtbar ist.
-Die Augment-Bewertungen in `src/data/augments.json` sind Beispielwerte und können durch eine echte Datenquelle (z.B. MetaTFT/Tactics.tools) ersetzt werden.
+
+## Datenschutz
+- Es werden nur öffentliche Spieldaten und die lokale Riot Live Client Data API verwendet.
+- Es werden keine Gegnerdaten erhoben.
+- Es werden keine Spielaktionen automatisiert.
+
+## Lizenz
+MIT, siehe [LICENSE](LICENSE).
