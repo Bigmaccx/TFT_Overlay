@@ -5,25 +5,36 @@ import traitsData from './data/traits.json';
 // Lokale, vom Workflow gepflegte JSONs sind die primäre Datenquelle.
 // CommunityDragon wird nur noch für Icons/Fallbacks genutzt (CDragon-URLs in den JSONs).
 
-// Normalisiert Item-Schlüssel, damit "DA_WarmogsArmor" (comps.json) und
-// "TFT_Item_WarmogsArmor" (items.json) zusammenfinden.
-function normItemKey(id) {
+// Gemeinsame Normalisierung: Präfixe DA_/TFT_Item_ entfernen, dann nur [a-z0-9] behalten.
+// Entfernt Apostrophe, Leerzeichen und Unterstriche am Ende ("DA_AdaptiveHelm_" -> "adaptivehelm").
+export function norm(id) {
   return String(id || '')
     .replace(/^DA_/i, '')
     .replace(/^TFT_Item_/i, '')
-    .toLowerCase();
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '');
 }
+
+// Rückwärtskompatibler Name für bestehende Aufrufer.
+const normItemKey = norm;
 
 export function useGameData(lang) {
   return useMemo(() => {
     const items = {};
-    (Array.isArray(itemsData?.items) ? itemsData.items : []).forEach((it) => {
-      if (it?.apiName) {
-        items[normItemKey(it.apiName)] = {
-          name: it[lang] || it.de || it.en || it.apiName,
-          icon: it.icon || null,
-        };
-      }
+    const list = (Array.isArray(itemsData?.items) ? itemsData.items : []).filter((it) => it && it.apiName);
+    const build = (it) => ({
+      name: it[lang] || it.de || it.en || it.apiName,
+      icon: it.icon || null,
+    });
+    // 1. Durchgang: apiName hat Vorrang.
+    list.forEach((it) => {
+      items[norm(it.apiName)] = build(it);
+    });
+    // 2. Durchgang: neuer englischer Name als Alias (comps.json nutzt die neuen Namen).
+    // Überschreibt nie einen vorhandenen Schlüssel.
+    list.forEach((it) => {
+      const alias = norm(it.en);
+      if (alias && !(alias in items)) items[alias] = build(it);
     });
     const traits = {};
     (Array.isArray(traitsData?.traits) ? traitsData.traits : []).forEach((tr) => {
@@ -36,6 +47,6 @@ export function useGameData(lang) {
     });
     const setName = itemsData?.set != null ? `Set ${itemsData.set}` : null;
     const updatedAt = itemsData?.updatedAt || null;
-    return { items, traits, setName, updatedAt, normItemKey };
+    return { items, traits, setName, updatedAt, normItemKey, norm };
   }, [lang]);
 }
