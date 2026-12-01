@@ -37,14 +37,17 @@ function Tier({ t }) {
   );
 }
 
+// Artefakte (DA_Artifact_*) fehlen noch in items.json: sichtbarer Fallback statt grauem Kästchen.
+const isArtifactId = (id) => /artifact/i.test(String(id || ''));
+
 function ItemDot({ id, lookup, norm }) {
   const it = lookup[norm(id)];
   const label = it?.name || id;
-  return it?.icon ? (
-    <img src={it.icon} alt={label} title={label} className="w-3.5 h-3.5 rounded-sm" />
-  ) : (
-    <span className="w-3 h-3 rounded-sm bg-white/20" title={label} />
-  );
+  if (it?.icon) return <img src={it.icon} alt={label} title={label} className="w-3.5 h-3.5 rounded-sm" />;
+  if (!it && isArtifactId(id)) {
+    return <span className="w-3.5 h-3.5 rounded-sm bg-white/20 text-[9px] leading-[14px] text-center text-gold" title={`${label} (Artefakt)`}>⚡</span>;
+  }
+  return <span className="w-3 h-3 rounded-sm bg-white/20" title={label} />;
 }
 
 // Kern-Champion = Unit mit der maximalen Itemanzahl in der Comp (mindestens 2 Items).
