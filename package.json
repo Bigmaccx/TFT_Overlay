@@ -1,6 +1,6 @@
 {
   "name": "tft-overlay",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "TFT Overlay mit Augment- und Comp-Empfehlungen",
   "main": "electron/main.cjs",
   "author": "Bigmaccx",
@@ -28,9 +28,20 @@
   "build": {
     "appId": "com.bigmaccx.tftoverlay",
     "productName": "TFT-Overlay",
-    "directories": { "output": "release" },
-    "files": ["dist/**/*", "electron/**/*", "package.json"],
-    "win": { "target": "portable", "icon": "assets/icon.ico" },
-    "portable": { "artifactName": "TFT-Overlay-portable.exe" }
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "assets/icon.ico"
+    },
+    "portable": {
+      "artifactName": "TFT-Overlay-portable.exe"
+    }
   }
 }
