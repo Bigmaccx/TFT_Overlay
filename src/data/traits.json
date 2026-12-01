@@ -1,0 +1,222 @@
+{
+  "set": 18,
+  "updatedAt": "2026-12-01T00:10:46.749Z",
+  "traits": [
+    {
+      "apiName": "DA_18_Elderwood",
+      "en": "Elderwood",
+      "de": "Ahnenholz",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_elderwood.png"
+    },
+    {
+      "apiName": "DA_18_LuxUniqueTrait",
+      "en": "Avatar",
+      "de": "Avatar",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_avatar.png"
+    },
+    {
+      "apiName": "DA_18_Slayer",
+      "en": "Ravager",
+      "de": "Verwüster",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_ravager.png"
+    },
+    {
+      "apiName": "DA_DravenUniqueTrait18",
+      "en": "Bounty Seeker",
+      "de": "Kopfgeldsucher",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_bountyseeker.png"
+    },
+    {
+      "apiName": "DA_18_Solar",
+      "en": "Solar",
+      "de": "Solar",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_solar.png"
+    },
+    {
+      "apiName": "DA_18_Sprykin",
+      "en": "Sprykin",
+      "de": "Flinkling",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_sprykin.png"
+    },
+    {
+      "apiName": "DA_18_Adaptor",
+      "en": "Adaptor",
+      "de": "Anpasser",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_adaptor.png"
+    },
+    {
+      "apiName": "DA_18_Coven",
+      "en": "Coven",
+      "de": "Hexenzirkel",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_coven.png"
+    },
+    {
+      "apiName": "DA_18_Eclipse",
+      "en": "Eclipse",
+      "de": "Eklipse",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_eclipse.png"
+    },
+    {
+      "apiName": "DA_18_Hunter",
+      "en": "Hunter",
+      "de": "Jäger",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_hunter.png"
+    },
+    {
+      "apiName": "DA_18_Maokai_UniqueTrait",
+      "en": "Old Growth",
+      "de": "Wachstum der Urahnen",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_oldgrowth.png"
+    },
+    {
+      "apiName": "DA_18_Battlemage",
+      "en": "Monolith",
+      "de": "Monolith",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_monolith.png"
+    },
+    {
+      "apiName": "DA_Primal18",
+      "en": "Primal",
+      "de": "Urjäger",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_primal.png"
+    },
+    {
+      "apiName": "DA_18_Greenfather",
+      "en": "Greenfather",
+      "de": "Hüter der Haine",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_greenfather.png"
+    },
+    {
+      "apiName": "DA_18_Invoker",
+      "en": "Invoker",
+      "de": "Anrufer",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_invoker.png"
+    },
+    {
+      "apiName": "DA_18_Rapidfire",
+      "en": "Rapidfire",
+      "de": "Schnellfeuer",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_rapidfire.png"
+    },
+    {
+      "apiName": "DA_Juggernaut18",
+      "en": "Juggernaut",
+      "de": "Moloch",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_juggernaut.png"
+    },
+    {
+      "apiName": "DA_18_Inferno",
+      "en": "Inferno",
+      "de": "Feuerteufel",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_inferno.png"
+    },
+    {
+      "apiName": "DA_AluneUniqueTrait18",
+      "en": "Attuned",
+      "de": "Eingestimmt",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_attuned.png"
+    },
+    {
+      "apiName": "DA_18_Rival",
+      "en": "Rival",
+      "de": "Rivale",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_rival.png"
+    },
+    {
+      "apiName": "DA_18_Vanguard",
+      "en": "Vanguard",
+      "de": "Frontkämpfer",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_vanguard.png"
+    },
+    {
+      "apiName": "DA_18_Brawler",
+      "en": "Brawler",
+      "de": "Raufbold",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_brawler.png"
+    },
+    {
+      "apiName": "DA_18_Blackthorn",
+      "en": "Blackthorn",
+      "de": "Schwarzdorn",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_oldgod.png"
+    },
+    {
+      "apiName": "DA_18_Executioner",
+      "en": "Executioner",
+      "de": "Henker",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_executioner.png"
+    },
+    {
+      "apiName": "DA_18_ApexPredator",
+      "en": "Apex Predator",
+      "de": "Meisterjäger",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_apexpredator.png"
+    },
+    {
+      "apiName": "DA_Riftbeast18",
+      "en": "Riftbeast",
+      "de": "Kluftbestie",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_riftbeast.png"
+    },
+    {
+      "apiName": "DA_18_Caustic",
+      "en": "Caustic",
+      "de": "Säurespucker",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_caustic.png"
+    },
+    {
+      "apiName": "DA_18_Fae",
+      "en": "Fae",
+      "de": "Fee",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_fae.png"
+    },
+    {
+      "apiName": "DA_18_Lunar",
+      "en": "Lunar",
+      "de": "Lunar",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_lunar.png"
+    },
+    {
+      "apiName": "DA_18_Defender",
+      "en": "Defender",
+      "de": "Verteidiger",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_defender.png"
+    },
+    {
+      "apiName": "DA_18_Spellweaver",
+      "en": "Spellweaver",
+      "de": "Zaubermeister",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_spellweaver.png"
+    },
+    {
+      "apiName": "DA_18_ZyraUniqueTrait",
+      "en": "Thornmaiden",
+      "de": "Dornenmaid",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_zyraorigin.png"
+    },
+    {
+      "apiName": "DA_FloraFatalis18",
+      "en": "Flora Fatalis",
+      "de": "Flora Fatalis",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_florafatalis.png"
+    },
+    {
+      "apiName": "DA_18_Summoner",
+      "en": "Summoner",
+      "de": "Beschwörer",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_summoner.png"
+    },
+    {
+      "apiName": "DA_18_Blossom",
+      "en": "Blossom",
+      "de": "Blütenpracht",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_blossom.png"
+    },
+    {
+      "apiName": "DA_Emerald18",
+      "en": "Emerald Aspect",
+      "de": "Smaragdaspekt",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/ux/traiticons/trait_icon_18_emeraldaspect.png"
+    }
+  ]
+}

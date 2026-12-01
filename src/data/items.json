@@ -1,0 +1,300 @@
+{
+  "set": 18,
+  "updatedAt": "2026-12-01T00:10:46.749Z",
+  "items": [
+    {
+      "apiName": "TFT_Item_RabadonsDeathcap",
+      "en": "Rabadon's Deathcap",
+      "de": "Rabadons Todeshaube",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_rabadonsdeathcap.png"
+    },
+    {
+      "apiName": "TFT_Item_InfinityEdge",
+      "en": "Infinity Edge",
+      "de": "Klinge der Unendlichkeit",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_infinityedge.png"
+    },
+    {
+      "apiName": "TFT_Item_FrozenHeart",
+      "en": "Protector's Vow",
+      "de": "Schwur des Beschützers",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_frozenheart.png"
+    },
+    {
+      "apiName": "TFT_Item_Redemption",
+      "en": "Spirit Visage",
+      "de": "Geistessicht",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_spiritvisagerr.png"
+    },
+    {
+      "apiName": "TFT_Item_TacticiansRing",
+      "en": "Tactician's Cape",
+      "de": "Umhang des Taktikers",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_tacticiansring.png"
+    },
+    {
+      "apiName": "TFT_Item_ThiefsGloves",
+      "en": "Thief's Gloves",
+      "de": "Handschuhe des Diebs",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_thiefsgloves.png"
+    },
+    {
+      "apiName": "TFT_Item_GuinsoosRageblade",
+      "en": "Guinsoo's Rageblade",
+      "de": "Guinsoos Wutklinge",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_guinsoosrageblade.png"
+    },
+    {
+      "apiName": "TFT_Item_IonicSpark",
+      "en": "Ionic Spark",
+      "de": "Ionischer Funke",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_ionicspark.png"
+    },
+    {
+      "apiName": "TFT_Item_SteraksGage",
+      "en": "Sterak's Gage",
+      "de": "Steraks Pegel",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_steraksgage.png"
+    },
+    {
+      "apiName": "TFT_Item_DragonsClaw",
+      "en": "Dragon's Claw",
+      "de": "Drachenklaue",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_dragonsclaw.png"
+    },
+    {
+      "apiName": "TFT_Item_PowerGauntlet",
+      "en": "Striker's Flail",
+      "de": "Stürmerflegel",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_powergauntlet.png"
+    },
+    {
+      "apiName": "TFT_Item_GargoyleStoneplate",
+      "en": "Gargoyle Stoneplate",
+      "de": "Steinpanzer des Wasserspeiers",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_gargoylestoneplate.png"
+    },
+    {
+      "apiName": "TFT_Item_BrambleVest",
+      "en": "Bramble Vest",
+      "de": "Dornenweste",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_bramblevest.png"
+    },
+    {
+      "apiName": "TFT_Item_ChainVest",
+      "en": "Chain Vest",
+      "de": "Kettenweste",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_chainvest.png"
+    },
+    {
+      "apiName": "TFT_Item_RecurveBow",
+      "en": "Recurve Bow",
+      "de": "Rekursivbogen",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_recurvebow.png"
+    },
+    {
+      "apiName": "TFT_Item_MadredsBloodrazor",
+      "en": "Giant Slayer",
+      "de": "Riesenschlächter",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_madredsbloodrazor.png"
+    },
+    {
+      "apiName": "TFT_Item_RedBuff",
+      "en": "Sunfire Cape",
+      "de": "Sonnenfeuer-Umhang",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_redbuff.png"
+    },
+    {
+      "apiName": "TFT_Item_UnstableConcoction",
+      "en": "Hand Of Justice",
+      "de": "Hand der Gerechtigkeit",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_unstableconcoction.png"
+    },
+    {
+      "apiName": "TFT_Item_GuardianAngel",
+      "en": "Edge of Night",
+      "de": "Saum der Nacht",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_guardianangel.png"
+    },
+    {
+      "apiName": "TFT_Item_TearOfTheGoddess",
+      "en": "Tear of the Goddess",
+      "de": "Träne der Göttin",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_tearofthegoddess.png"
+    },
+    {
+      "apiName": "TFT_Item_NegatronCloak",
+      "en": "Negatron Cloak",
+      "de": "Negatron-Mantel",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_negatroncloak.png"
+    },
+    {
+      "apiName": "TFT_Item_TitansResolve",
+      "en": "Titan's Resolve",
+      "de": "Entschlossenheit des Titanen",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_titansresolve.png"
+    },
+    {
+      "apiName": "TFT_Item_RunaansHurricane",
+      "en": "Kraken's Fury",
+      "de": "Zorn des Kraken",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_krakenslayer.png"
+    },
+    {
+      "apiName": "TFT_Item_SparringGloves",
+      "en": "Sparring Gloves",
+      "de": "Kampfhandschuhe",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_sparringgloves.png"
+    },
+    {
+      "apiName": "TFT_Item_Bloodthirster",
+      "en": "Bloodthirster",
+      "de": "Blutdürster",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_bloodthirster.png"
+    },
+    {
+      "apiName": "TFT_Item_ArchangelsStaff",
+      "en": "Archangel's Staff",
+      "de": "Stab des Erzengels",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_archangelsstaff.png"
+    },
+    {
+      "apiName": "TFT_Item_SpearOfShojin",
+      "en": "Spear of Shojin",
+      "de": "Speer von Shojin",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_spearofshojin.png"
+    },
+    {
+      "apiName": "TFT_Item_SpectralGauntlet",
+      "en": "Evenshroud",
+      "de": "Abendschleier",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_spectralgauntlet.png"
+    },
+    {
+      "apiName": "TFT_Item_Spatula",
+      "en": "Spatula",
+      "de": "Pfannenwender",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_spatula.png"
+    },
+    {
+      "apiName": "TFT_Item_Leviathan",
+      "en": "Nashor's Tooth",
+      "de": "Nashors Zahn",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_leviathan.png"
+    },
+    {
+      "apiName": "TFT_Item_Morellonomicon",
+      "en": "Morellonomicon",
+      "de": "Morellonomikon",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_morellonomicon.png"
+    },
+    {
+      "apiName": "TFT_Item_RapidFireCannon",
+      "en": "Red Buff",
+      "de": "Roter Buff",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_rapidfirecannon.png"
+    },
+    {
+      "apiName": "TFT_Item_Crownguard",
+      "en": "Crownguard",
+      "de": "Kronwacht",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_crownguard.png"
+    },
+    {
+      "apiName": "TFT_Item_BFSword",
+      "en": "B.F. Sword",
+      "de": "Riesenschwert",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_bfsword.png"
+    },
+    {
+      "apiName": "TFT_Item_AdaptiveHelm",
+      "en": "Adaptive Helm",
+      "de": "Adaptiver Helm",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_adaptivehelm.png"
+    },
+    {
+      "apiName": "TFT_Item_BlueBuff",
+      "en": "Blue Buff",
+      "de": "Blauer Buff",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_bluebuff.png"
+    },
+    {
+      "apiName": "TFT_Item_LastWhisper",
+      "en": "Last Whisper",
+      "de": "Letzter Atemzug",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_lastwhisper.png"
+    },
+    {
+      "apiName": "TFT_Item_JeweledGauntlet",
+      "en": "Jeweled Gauntlet",
+      "de": "Juwelenbesetzter Handschuh",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_jeweledgauntlet.png"
+    },
+    {
+      "apiName": "TFT_Item_GiantsBelt",
+      "en": "Giant's Belt",
+      "de": "Gürtel des Riesen",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_giantsbelt.png"
+    },
+    {
+      "apiName": "TFT_Item_NeedlesslyLargeRod",
+      "en": "Needlessly Large Rod",
+      "de": "Übergroßer Stab",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_needlesslylargerod.png"
+    },
+    {
+      "apiName": "TFT_Item_NightHarvester",
+      "en": "Steadfast Heart",
+      "de": "Unerschütterliches Herz",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_nightharvester.png"
+    },
+    {
+      "apiName": "TFT_Item_FryingPan",
+      "en": "Frying Pan",
+      "de": "Bratpfanne",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_fryingpan.png"
+    },
+    {
+      "apiName": "TFT_Item_ForceOfNature",
+      "en": "Tactician's Crown",
+      "de": "Krone des Taktikers",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_forceofnature.png"
+    },
+    {
+      "apiName": "TFT_Item_Quicksilver",
+      "en": "Quicksilver",
+      "de": "Quecksilber",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_quicksilver.png"
+    },
+    {
+      "apiName": "TFT_Item_Deathblade",
+      "en": "Deathblade",
+      "de": "Klinge des Todes",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_deathblade.png"
+    },
+    {
+      "apiName": "TFT_Item_TacticiansScepter",
+      "en": "Tactician's Shield",
+      "de": "Schild des Taktikers",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_tacticiansscepter.png"
+    },
+    {
+      "apiName": "TFT_Item_WarmogsArmor",
+      "en": "Warmog's Armor",
+      "de": "Warmogs Rüstung",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_warmogsarmor.png"
+    },
+    {
+      "apiName": "TFT_Item_StatikkShiv",
+      "en": "Void Staff",
+      "de": "Leerenstab",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_voidstaff.png"
+    },
+    {
+      "apiName": "TFT_Item_HextechGunblade",
+      "en": "Hextech Gunblade",
+      "de": "Hextech-Gunblade",
+      "icon": "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_hextechgunblade.png"
+    }
+  ]
+}
