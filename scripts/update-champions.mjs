@@ -1,6 +1,6 @@
 // Laedt TFT-Daten (de_de und en_us) von CommunityDragon und schreibt
 // Champion-, Item-, Trait- und Augmentdaten fuer das jeweils neueste Set.
-import { writeFileSync } from 'node:fs';
+import { writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { buildChampionMap } from '../src/lib/champions.mjs';
@@ -24,8 +24,53 @@ function mergeLocalized(enEntries, deEntries) {
     const enName = enById.get(apiName)?.name || deById.get(apiName)?.name || apiName;
     const deName = deById.get(apiName)?.name || enName;
     const icon = enById.get(apiName)?.icon ?? deById.get(apiName)?.icon ?? null;
-    return { apiName, en: enName, de: deName, icon };
+    const merged = { apiName, en: enName, de: deName, icon };
+    // Additiv: nur Artefakte tragen das Feld, alle anderen Eintraege bleiben unveraendert.
+    if (enById.get(apiName)?.isArtifact || deById.get(apiName)?.isArtifact) merged.isArtifact = true;
+    return merged;
   });
+}
+
+// Gleiche Normalisierung wie norm() in src/useGameData.js: Praefix DA_ bzw.
+// TFT_Item_ entfernen, danach alles ausser [a-z0-9] entfernen.
+function norm(value) {
+  return String(value ?? '')
+    .replace(/^(DA_|TFT_Item_)/, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '');
+}
+
+// Nur Warnungen, kein Abbruch.
+function warnAboutItems(items) {
+  const missingIcon = items.filter((item) => !item.icon).map((item) => item.apiName);
+  if (missingIcon.length) {
+    console.warn(`WARNUNG: ${missingIcon.length} Items ohne Icon: ${missingIcon.join(', ')}`);
+  }
+
+  const compsFile = path.join(OUT_DIR, 'comps.json');
+  if (!existsSync(compsFile)) {
+    console.warn('WARNUNG: comps.json nicht gefunden; Comp-ID-Abgleich uebersprungen.');
+    return;
+  }
+  let comps;
+  try {
+    comps = JSON.parse(readFileSync(compsFile, 'utf8'));
+  } catch (error) {
+    console.warn(`WARNUNG: comps.json nicht lesbar (${error.message}); Comp-ID-Abgleich uebersprungen.`);
+    return;
+  }
+  const compIds = new Set();
+  for (const comp of comps?.comps || []) {
+    for (const unit of comp?.units || []) {
+      for (const id of unit?.items || []) compIds.add(id);
+    }
+  }
+  const known = new Set(items.map((item) => norm(item.apiName)));
+  const missing = [...compIds].filter((id) => !known.has(norm(id)));
+  console.log(`Comp-Items: ${compIds.size} verschiedene IDs, ${missing.length} fehlen in items.json`);
+  if (missing.length) {
+    console.warn(`WARNUNG: Comp-Item-IDs ohne Eintrag in der Item-Map: ${missing.join(', ')}`);
+  }
 }
 
 function validate(datasets) {
@@ -41,6 +86,7 @@ function validate(datasets) {
     for (const failure of failures) console.error(`- ${failure}`);
     process.exit(1);
   }
+  warnAboutItems(datasets.items.items);
 }
 
 const [de, en] = await Promise.all([load('de_de'), load('en_us')]);
