@@ -1,28 +1,30 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import champions from './data/champions.json';
-import { useGameData } from './useGameData.js';
+import { useGameData, norm } from './useGameData.js';
 import { useLanguage } from './i18n.js';
 
 const CHAMP = Object.fromEntries((Array.isArray(champions?.champions) ? champions.champions : []).filter((c) => c && typeof c === 'object').map((c) => [c.apiName, c]));
 const ROWS = 4;
 const COLS = 7;
 const assetUrl = (p) => (p && String(p).startsWith('http') ? String(p) : null);
-const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const itemNames = (u) => (Array.isArray(u?.items) ? u.items : []).map((it) => typeof it === 'string' ? it : it?.apiName || it?.id || it?.name).filter(Boolean);
 
 // Lookups aus den lokalen JSONs bauen; Schlüssel normalisiert für robustes Matching.
+// game.items enthält bereits apiName- und en-Alias-Schlüssel (siehe useGameData.js).
 function makeLookups(game, lang) {
   const items = Object.create(null);
-  Object.entries(game.items || {}).forEach(([apiName, entry]) => {
-    const normed = { apiName, name: entry.name, icon: entry.icon || null, tags: [] };
-    items[norm(apiName)] = normed;
+  Object.entries(game.items || {}).forEach(([key, entry]) => {
+    items[key] = { apiName: key, name: entry.name, icon: entry.icon || null, tags: [] };
   });
   const traits = game.traits || {};
   return { items, traits };
 }
 function itemInfo(raw, items) {
   const rawName = typeof raw === 'string' ? raw : raw?.apiName || raw?.id || raw?.name || '';
-  return items[norm(rawName)] || { apiName: rawName, name: typeof raw === 'object' ? raw?.name || rawName : rawName, icon: null, tags: [] };
+  const found = items[norm(rawName)];
+  if (found) return found;
+  // Kein Treffer (z. B. Artefakte, die noch nicht in items.json stehen): Rohname behalten, Artefakt markieren.
+  return { apiName: rawName, name: typeof raw === 'object' ? raw?.name || rawName : rawName, icon: null, tags: [], unresolved: true };
 }
 function isEmblem(raw, info) {
   const key = `${info?.apiName || ''} ${typeof raw === 'object' ? (raw?.apiName || '') : raw || ''}`.toLowerCase();
@@ -50,7 +52,7 @@ function SafeImage({ src, alt = '', className = '', fallback = '✦', title }) {
 }
 function traitDisplay(trait, traits, lang) {
   const id = trait?.apiName || trait?.id || trait?.name || '';
-  const found = traits[norm(id)];
+  const found = traits[norm(id)] || traits[String(id).toLowerCase()];
   const label = found?.name || String(id).replace(/^DA_/, '').replace(/^\d+_/, '').replace(/\d+$/, '').replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').trim();
   return { label: label || (lang === 'de' ? 'Merkmal' : 'Trait'), icon: found?.icon || null, count: trait?.units ?? trait?.count };
 }
@@ -123,7 +125,10 @@ function ItemIcons({ unit, items, className = '' }) {
   return <span className={`detail-item-icons ${className}`}>{build.map(({ info }, index) => {
     const special = isSpecial(info.apiName, info, 'radiant') ? 'radiant' : isSpecial(info.apiName, info, 'artifact') ? 'artifact' : '';
     const gloves = isThievesGloves(info);
-    return <span className={`detail-item-icon ${special} ${gloves ? 'thieves-gloves' : ''}`} key={`${info.apiName}-${index}`} title={gloves ? `${info.name || info.apiName} · belegt alle 3 Slots` : info.name || info.apiName} aria-label={gloves ? `${info.name || info.apiName}, alle drei Slots` : info.name || info.apiName}><SafeImage src={info.icon} title={info.name || info.apiName} fallback="◇" />{gloves && <b className="detail-slot-badge">3</b>}</span>;
+    // Artefakte ohne Eintrag in items.json: sichtbarer ⚡-Fallback statt ◇
+    const fallback = special === 'artifact' ? '⚡' : '◇';
+    const label = special === 'artifact' && info.unresolved ? `${info.name || info.apiName} (Artefakt)` : info.name || info.apiName;
+    return <span className={`detail-item-icon ${special} ${gloves ? 'thieves-gloves' : ''}`} key={`${info.apiName}-${index}`} title={gloves ? `${label} · belegt alle 3 Slots` : label} aria-label={gloves ? `${label}, alle drei Slots` : label}><SafeImage src={info.icon} title={label} fallback={fallback} />{gloves && <b className="detail-slot-badge">3</b>}</span>;
   })}</span>;
 }
 
