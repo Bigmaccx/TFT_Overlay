@@ -69,7 +69,6 @@ function starEstimate(u, cost, core, comp) {
 }
 
 function ChampTile({ u, items, norm, core, comp, lang, t }) {
-  const [hover, setHover] = useState(false);
   const info = CHAMP[u.id] || {};
   const name = info[lang] || info.de || info.en || u[`name_${lang}`] || u.name_de || u.name_en || u.id || '?';
   const cost = info.cost;
@@ -79,7 +78,7 @@ function ChampTile({ u, items, norm, core, comp, lang, t }) {
   const itemNames = itemList.map((it) => items[norm(it)]?.name || it);
   return (
     <div className="relative flex flex-col items-center shrink-0"
-      onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
+      title={`${name}${cost != null ? ` (${cost}¢)` : ''}${itemNames.length ? ' · ' + itemNames.join(', ') : ''}`}>
       {/* Kern-Champions: dickerer Rahmen + Leuchtrand in der Kostenfarbe */}
       <div className="relative w-10 h-10 rounded-md flex items-center justify-center text-sm font-bold bg-black/40"
         style={{ border: `${core ? 3 : 2}px solid ${color}`, boxShadow: core ? `0 0 10px ${color}` : undefined }}>
@@ -90,14 +89,7 @@ function ChampTile({ u, items, norm, core, comp, lang, t }) {
         {/* Kern-Champions: volle Itemliste; übrige: keine Items in der Übersicht */}
         {core ? itemList.map((it) => <ItemDot key={it} id={it} lookup={items} norm={norm} />) : null}
       </div>
-      {hover && (
-        <div className="absolute z-10 bottom-full mb-2 w-48 p-2 rounded-lg bg-black/90 border border-white/20 text-xs">
-          <div className="font-semibold">{name} {cost != null && <span style={{ color }}>({cost}¢)</span>}</div>
-          {u.count > 1 && <div className="text-white/60">{t.times === '×' ? `Häufigkeit in Boards: ${u.count}${t.times}` : `Played ${u.count}${t.times}`}</div>}
-          <div className="text-gold">{core ? t.coreItems : t.recommendedItems}</div>
-          <div>{itemNames.join(', ') || '–'}</div>
-        </div>
-      )}
+      <div className="champ-label" title={name}>{name}</div>
     </div>
   );
 }
