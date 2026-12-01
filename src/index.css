@@ -136,8 +136,10 @@ body { font-family: 'Segoe UI', system-ui, sans-serif; color: #e8eaf6; user-sele
 .detail-phase-switch button.active { background:#344b79; color:#fff; box-shadow:0 2px 8px rgba(0,0,0,.2); }
 .detail-board-frame { display:flex; align-items:center; gap:10px; }
 .detail-board-labels { display:flex; flex:0 0 48px; flex-direction:column; justify-content:space-between; height:152px; color:rgba(232,234,246,.38); font-size:7px; font-weight:800; letter-spacing:.08em; writing-mode:vertical-rl; transform:rotate(180deg); }
-.detail-board { display:grid; width:100%; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px 3px; }
+/* TFT-Hex-Raster: versetzte Reihen um eine halbe Zelle (Annahme: 7 Spalten, 3px Spaltenabstand) */
+.detail-board { --hex-half-step: calc((100% + 3px) / 15); display:grid; width:100%; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px 3px; padding-right:var(--hex-half-step); box-sizing:border-box; }
 .detail-hex { position:relative; display:flex; aspect-ratio:1.08; align-items:center; justify-content:center; min-width:0; clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%); background:rgba(95,119,169,.19); }
+.detail-hex.row-offset { position:relative; left:var(--hex-half-step); }
 .detail-hex.occupied { background:rgba(95,143,216,.43); }.detail-hex.phase-dim { opacity:.18; filter:grayscale(1); }
 .detail-board-note { margin:9px 0 0; color:rgba(232,234,246,.43); font-size:9px; }
 .detail-emblem-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
