@@ -44,9 +44,9 @@ const isArtifactId = (id) => /artifact/i.test(String(id || ''));
 function ItemDot({ id, lookup, norm }) {
   const it = lookup[norm(id)];
   const label = it?.name || id;
-  if (it?.icon) return <img src={it.icon} alt={label} title={label} className="w-3.5 h-3.5 rounded-sm" />;
+  if (it?.icon) return <img src={it.icon} alt={label} title={label} className="w-[18px] h-[18px] rounded-sm" />;
   if (it?.isArtifact || (!it && isArtifactId(id))) {
-    return <span className="w-3.5 h-3.5 rounded-sm bg-white/20 text-[9px] leading-[14px] text-center text-gold" title={`${label} (Artefakt)`}>⚡</span>;
+    return <span className="w-[18px] h-[18px] rounded-sm bg-white/20 text-[11px] leading-[18px] text-center text-gold" title={`${label} (Artefakt)`}>⚡</span>;
   }
   return <span className="w-3 h-3 rounded-sm bg-white/20" title={label} />;
 }
@@ -80,12 +80,13 @@ function ChampTile({ u, items, norm, core, comp, lang, t }) {
   return (
     <div className="relative flex flex-col items-center shrink-0"
       onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
-      <div className="relative w-10 h-10 rounded-md flex items-center justify-center text-sm font-bold bg-black/40 overflow-hidden"
-        style={{ border: `2px solid ${color}` }}>
-        {info.icon ? <img src={info.icon} alt={name} className="w-full h-full object-cover" /> : name.charAt(0)}
+      {/* Kern-Champions: dickerer Rahmen + Leuchtrand in der Kostenfarbe */}
+      <div className="relative w-10 h-10 rounded-md flex items-center justify-center text-sm font-bold bg-black/40"
+        style={{ border: `${core ? 3 : 2}px solid ${color}`, boxShadow: core ? `0 0 10px ${color}` : undefined }}>
+        {info.icon ? <img src={info.icon} alt={name} className="w-full h-full object-cover rounded-[4px]" /> : name.charAt(0)}
         {stars > 0 && <span className="star-badge" aria-label={`${stars} ★`}>{'★'.repeat(stars)}</span>}
       </div>
-      <div className="flex gap-0.5 mt-0.5 min-h-[14px]">
+      <div className="flex gap-0.5 mt-0.5 min-h-[18px]">
         {/* Kern-Champions: volle Itemliste; übrige: keine Items in der Übersicht */}
         {core ? itemList.map((it) => <ItemDot key={it} id={it} lookup={items} norm={norm} />) : null}
       </div>
@@ -159,7 +160,7 @@ function CompCard({ c, i, items, norm, traits, traitName, lang, t }) {
         <Tier t={c.tier} />
       </div>
       {/* Alle Champions in einer Reihe, nach Kosten sortiert */}
-      <div className="flex flex-nowrap gap-1.5 overflow-x-auto pb-1">
+      <div className="flex flex-nowrap gap-1.5 overflow-x-auto pb-1 px-1 pt-1">
         {sortUnits(c.units).map((u, j) => (
           <ChampTile key={`${u.id}-${j}`} u={u} items={items} norm={norm} core={isCore(u, c)} comp={c} lang={lang} t={t} />
         ))}
