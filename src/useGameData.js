@@ -25,16 +25,12 @@ export function useGameData(lang) {
     const build = (it) => ({
       name: it[lang] || it.de || it.en || it.apiName,
       icon: it.icon || null,
+      isArtifact: !!it.isArtifact,
     });
-    // 1. Durchgang: apiName hat Vorrang.
+    // Alle Comp-Item-IDs lassen sich über norm(apiName) auflösen (per Workflow-Diagnose geprüft),
+    // ein Alias über den englischen Namen ist nicht mehr nötig.
     list.forEach((it) => {
       items[norm(it.apiName)] = build(it);
-    });
-    // 2. Durchgang: neuer englischer Name als Alias (comps.json nutzt die neuen Namen).
-    // Überschreibt nie einen vorhandenen Schlüssel.
-    list.forEach((it) => {
-      const alias = norm(it.en);
-      if (alias && !(alias in items)) items[alias] = build(it);
     });
     const traits = {};
     (Array.isArray(traitsData?.traits) ? traitsData.traits : []).forEach((tr) => {
