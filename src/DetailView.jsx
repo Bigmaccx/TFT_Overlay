@@ -10,11 +10,11 @@ const assetUrl = (p) => (p && String(p).startsWith('http') ? String(p) : null);
 const itemNames = (u) => (Array.isArray(u?.items) ? u.items : []).map((it) => typeof it === 'string' ? it : it?.apiName || it?.id || it?.name).filter(Boolean);
 
 // Lookups aus den lokalen JSONs bauen; Schlüssel normalisiert für robustes Matching.
-// game.items enthält bereits apiName- und en-Alias-Schlüssel (siehe useGameData.js).
+// game.items enthält die per norm(apiName) normalisierten Schlüssel (siehe useGameData.js).
 function makeLookups(game, lang) {
   const items = Object.create(null);
   Object.entries(game.items || {}).forEach(([key, entry]) => {
-    items[key] = { apiName: key, name: entry.name, icon: entry.icon || null, tags: [] };
+    items[key] = { apiName: key, name: entry.name, icon: entry.icon || null, isArtifact: !!entry.isArtifact, tags: [] };
   });
   const traits = game.traits || {};
   return { items, traits };
@@ -23,7 +23,7 @@ function itemInfo(raw, items) {
   const rawName = typeof raw === 'string' ? raw : raw?.apiName || raw?.id || raw?.name || '';
   const found = items[norm(rawName)];
   if (found) return found;
-  // Kein Treffer (z. B. Artefakte, die noch nicht in items.json stehen): Rohname behalten, Artefakt markieren.
+  // Kein Treffer: Rohname behalten, Artefakt-Erkennung läuft dann über die Regex in isSpecial.
   return { apiName: rawName, name: typeof raw === 'object' ? raw?.name || rawName : rawName, icon: null, tags: [], unresolved: true };
 }
 function isEmblem(raw, info) {
@@ -32,6 +32,8 @@ function isEmblem(raw, info) {
 }
 function isThievesGloves(info) { return /thief'?s?gloves|tft[_-]?item[_-]?thief/.test(norm(info?.apiName)); }
 function isSpecial(raw, info, kind) {
+  // Artefakte: primär über das isArtifact-Flag aus items.json, Regex nur als Fallback.
+  if (kind !== 'radiant' && info?.isArtifact) return true;
   const key = `${info?.apiName || ''} ${typeof raw === 'object' ? (raw?.apiName || '') : raw || ''}`.toLowerCase();
   return kind === 'radiant' ? /radiant|lightforged|shinebright/.test(key) : /artifact|ornn/.test(key);
 }
@@ -125,7 +127,7 @@ function ItemIcons({ unit, items, className = '' }) {
   return <span className={`detail-item-icons ${className}`}>{build.map(({ info }, index) => {
     const special = isSpecial(info.apiName, info, 'radiant') ? 'radiant' : isSpecial(info.apiName, info, 'artifact') ? 'artifact' : '';
     const gloves = isThievesGloves(info);
-    // Artefakte ohne Eintrag in items.json: sichtbarer ⚡-Fallback statt ◇
+    // Artefakte ohne Icon: sichtbarer ⚡-Fallback statt ◇
     const fallback = special === 'artifact' ? '⚡' : '◇';
     const label = special === 'artifact' && info.unresolved ? `${info.name || info.apiName} (Artefakt)` : info.name || info.apiName;
     return <span className={`detail-item-icon ${special} ${gloves ? 'thieves-gloves' : ''}`} key={`${info.apiName}-${index}`} title={gloves ? `${label} · belegt alle 3 Slots` : label} aria-label={gloves ? `${label}, alle drei Slots` : label}><SafeImage src={info.icon} title={label} fallback={fallback} />{gloves && <b className="detail-slot-badge">3</b>}</span>;
