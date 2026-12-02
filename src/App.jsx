@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import compData from './data/comps.json';
 import champions from './data/champions.json';
 import Splash from './Splash.jsx';
@@ -29,6 +30,16 @@ function prettyTrait(raw) {
     .trim();
 }
 
+function FixedTooltip({ value }) {
+  if (!value) return null;
+  const { x, y, title, cost, items: itemNames = [] } = value;
+  return typeof document === 'undefined' ? null : createPortal(<div className="hover-tooltip" style={{ left: `${Math.max(8, Math.min(x + 14, window.innerWidth - 288))}px`, top: `${Math.max(8, Math.min(y + 14, window.innerHeight - 190))}px` }}>
+    <strong>{title}</strong>
+    {cost != null && <span className="hover-tooltip-cost">{cost} Gold</span>}
+    {itemNames.length > 0 && <span className="hover-tooltip-items">{itemNames.join(' · ')}</span>}
+  </div>, document.body);
+}
+
 function Tier({ t }) {
   if (!t) return null;
   return (
@@ -41,14 +52,15 @@ function Tier({ t }) {
 // Die Regex bleibt nur als Fallback für unaufgelöste IDs.
 const isArtifactId = (id) => /artifact/i.test(String(id || ''));
 
-function ItemDot({ id, lookup, norm }) {
+function ItemDot({ id, lookup, norm, showTooltip, moveTooltip, hideTooltip }) {
   const it = lookup[norm(id)];
   const label = it?.name || id;
-  if (it?.icon) return <img src={it.icon} alt={label} title={label} className="w-[18px] h-[18px] rounded-sm" />;
+  const events = { onMouseEnter: (e) => { e.stopPropagation(); showTooltip(e, { title: label }); }, onMouseMove: (e) => { e.stopPropagation(); moveTooltip(e); }, onMouseLeave: hideTooltip };
+  if (it?.icon) return <img src={it.icon} alt={label} className="w-[18px] h-[18px] rounded-sm" {...events} />;
   if (it?.isArtifact || (!it && isArtifactId(id))) {
-    return <span className="w-[18px] h-[18px] rounded-sm bg-white/20 text-[11px] leading-[18px] text-center text-gold" title={`${label} (Artefakt)`}>⚡</span>;
+    return <span className="w-[18px] h-[18px] rounded-sm bg-white/20 text-[11px] leading-[18px] text-center text-gold" {...events}>⚡</span>;
   }
-  return <span className="w-3 h-3 rounded-sm bg-white/20" title={label} />;
+  return <span className="w-3 h-3 rounded-sm bg-white/20" {...events} />;
 }
 
 // Kern-Champion = Unit mit der maximalen Itemanzahl in der Comp (mindestens 2 Items).
@@ -68,7 +80,7 @@ function starEstimate(u, cost, core, comp) {
   return cost >= 4 && core ? 2 : 0;
 }
 
-function ChampTile({ u, items, norm, core, comp, lang, t }) {
+function ChampTile({ u, items, norm, core, comp, lang, t, showTooltip, moveTooltip, hideTooltip }) {
   const info = CHAMP[u.id] || {};
   const name = info[lang] || info.de || info.en || u[`name_${lang}`] || u.name_de || u.name_en || u.id || '?';
   const cost = info.cost;
@@ -78,7 +90,7 @@ function ChampTile({ u, items, norm, core, comp, lang, t }) {
   const itemNames = itemList.map((it) => items[norm(it)]?.name || it);
   return (
     <div className="relative flex flex-col items-center shrink-0"
-      title={`${name}${cost != null ? ` (${cost}¢)` : ''}${itemNames.length ? ' · ' + itemNames.join(', ') : ''}`}>
+      onMouseEnter={(e) => showTooltip(e, { title: name, cost, items: itemNames })} onMouseMove={moveTooltip} onMouseLeave={hideTooltip}>
       {/* Kern-Champions: dickerer Rahmen + Leuchtrand in der Kostenfarbe */}
       <div className="relative w-10 h-10 rounded-md flex items-center justify-center text-sm font-bold bg-black/40"
         style={{ border: `${core ? 3 : 2}px solid ${color}`, boxShadow: core ? `0 0 10px ${color}` : undefined }}>
@@ -87,9 +99,9 @@ function ChampTile({ u, items, norm, core, comp, lang, t }) {
       </div>
       <div className="flex gap-0.5 mt-0.5 min-h-[18px]">
         {/* Kern-Champions: volle Itemliste; übrige: keine Items in der Übersicht */}
-        {core ? itemList.map((it) => <ItemDot key={it} id={it} lookup={items} norm={norm} />) : null}
+        {core ? itemList.map((it) => <ItemDot key={it} id={it} lookup={items} norm={norm} showTooltip={showTooltip} moveTooltip={moveTooltip} hideTooltip={hideTooltip} />) : null}
       </div>
-      <div className="champ-label" title={name}>{name}</div>
+      <div className="champ-label">{name}</div>
     </div>
   );
 }
@@ -142,7 +154,7 @@ function TraitBar({ comp, traitName, traits }) {
   );
 }
 
-function CompCard({ c, i, items, norm, traits, traitName, lang, t }) {
+function CompCard({ c, i, items, norm, traits, traitName, lang, t, showTooltip, moveTooltip, hideTooltip }) {
   return (
     <div onClick={() => window.tft?.openDetail?.(c)} role="button" tabIndex={0}
       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') window.tft?.openDetail?.(c); }}
@@ -154,7 +166,7 @@ function CompCard({ c, i, items, norm, traits, traitName, lang, t }) {
       {/* Alle Champions in einer Reihe, nach Kosten sortiert */}
       <div className="flex flex-nowrap gap-1.5 overflow-x-auto pb-1 px-1 pt-1">
         {sortUnits(c.units).map((u, j) => (
-          <ChampTile key={`${u.id}-${j}`} u={u} items={items} norm={norm} core={isCore(u, c)} comp={c} lang={lang} t={t} />
+          <ChampTile key={`${u.id}-${j}`} u={u} items={items} norm={norm} core={isCore(u, c)} comp={c} lang={lang} t={t} showTooltip={showTooltip} moveTooltip={moveTooltip} hideTooltip={hideTooltip} />
         ))}
       </div>
       <TraitBar comp={c} traitName={traitName} traits={traits} />
@@ -164,6 +176,10 @@ function CompCard({ c, i, items, norm, traits, traitName, lang, t }) {
 
 function Comps({ game, lang, t }) {
   const { items, traits, normItemKey } = game;
+  const [tooltip, setTooltip] = useState(null);
+  const showTooltip = (e, content) => setTooltip({ ...content, x: e.clientX, y: e.clientY });
+  const moveTooltip = (e) => setTooltip((v) => v ? { ...v, x: e.clientX, y: e.clientY } : v);
+  const hideTooltip = () => setTooltip(null);
   // comps.json liefert den Trait-Schlüssel im Feld "name" (z. B. DA_Juggernaut18)
   const traitName = (tr) => {
     const key = String(tr?.apiName || tr?.id || tr?.name || '').toLowerCase();
@@ -191,13 +207,14 @@ function Comps({ game, lang, t }) {
             <span className="flex-1 h-px bg-white/10" />
           </div>
           {g.list.map((c, i) => (
-            <CompCard key={`${g.tier}-${i}`} c={c} i={i} items={items} norm={normItemKey} traits={traits} traitName={traitName} lang={lang} t={t} />
+            <CompCard key={`${g.tier}-${i}`} c={c} i={i} items={items} norm={normItemKey} traits={traits} traitName={traitName} lang={lang} t={t} showTooltip={showTooltip} moveTooltip={moveTooltip} hideTooltip={hideTooltip} />
           ))}
         </section>
       ))}
       <div className="text-[10px] text-white/40 mt-2">
         Set: {game.setName || t.setLoading}{game.updatedAt ? ` · ${t.updated}: ${new Date(game.updatedAt).toLocaleString(lang === 'de' ? 'de-DE' : 'en-US')}` : ''}
       </div>
+      <FixedTooltip value={tooltip} />
     </div>
   );
 }
