@@ -6,13 +6,13 @@ import Splash from './Splash.jsx';
 import DetailView from './DetailView.jsx';
 import { useGameData } from './useGameData.js';
 import { useLanguage } from './i18n.js';
+import StatusDot from './StatusDot.jsx';
 import {
   TIER_ORDER,
   TIER_COLOR,
   COST_COLOR,
   FALLBACK_TIER_COLOR,
   FALLBACK_COST_COLOR,
-  LIVE_POLL_INTERVAL_MS,
   TRAIT_STYLE_STEPS,
   TRAIT_STYLE_FALLBACK,
 } from './constants.js';
@@ -249,30 +249,11 @@ function SettingsMenu({ lang, setLang, t }) {
 }
 
 function MainOverlay() {
-  const [live, setLive] = useState(null);
   const [showSplash, setShowSplash] = useState(true);
   const [hidden, setHidden] = useState(false);
   const [version, setVersion] = useState('');
   const { lang, setLang, t } = useLanguage();
   const game = useGameData(lang);
-
-  useEffect(() => {
-    let on = true;
-    const poll = async () => {
-      if (!window.tft) return;
-      try {
-        const g = await window.tft.liveGame();
-        if (on) setLive(g);
-      } catch (err) {
-        // Riot-Live-API nicht erreichbar (kein Spiel aktiv) -> Statuspunkt rot
-        console.debug('[TFT Overlay] liveGame-Abfrage fehlgeschlagen:', err);
-        if (on) setLive(null);
-      }
-    };
-    poll();
-    const id = setInterval(poll, LIVE_POLL_INTERVAL_MS);
-    return () => { on = false; clearInterval(id); };
-  }, []);
 
   // App-Version aus Electron lesen
   useEffect(() => {
@@ -300,7 +281,7 @@ function MainOverlay() {
           <span>TFT <span className="text-accent">Overlay</span></span>
         </div>
         <div className="flex items-center gap-2 no-drag">
-          <span className={`w-2 h-2 rounded-full ${live ? 'bg-green-400' : 'bg-red-400'}`} title={live ? t.live : t.noGame} />
+          <StatusDot liveLabel={t.live} noGameLabel={t.noGame} />
           <SettingsMenu lang={lang} setLang={setLang} t={t} />
           <button onClick={() => window.tft?.resetLayout?.()} title={t.resetLayout} className="text-white/50 hover:text-white">⟲</button>
           <button onClick={() => window.tft?.quit()} className="text-white/50 hover:text-white">✕</button>
