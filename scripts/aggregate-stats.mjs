@@ -52,10 +52,40 @@ async function riot(url, attempt = 0) {
   return res.json();
 }
 
+// Debug: Rohantwort der Liga ausgeben (Status, entries-Anzahl, Body, entries ohne puuid).
+// Der Key steht nur im Request-Header und wird nie ausgegeben.
+async function debugLeagueResponse(url) {
+  try {
+    const res = await fetch(url, { headers: { "X-Riot-Token": KEY } });
+    const text = await res.text();
+    let body;
+    try {
+      body = JSON.parse(text);
+    } catch {
+      body = null;
+    }
+    const entries = Array.isArray(body?.entries) ? body.entries : [];
+    const withoutPuuid = entries.filter((e) => !e || !e.puuid).length;
+    console.error("--- DEBUG: leere Challenger-Liste ---");
+    console.error(`URL: ${url}`);
+    console.error(`HTTP-Status: ${res.status}`);
+    console.error(`Anzahl entries: ${entries.length}`);
+    console.error(`entries ohne puuid: ${withoutPuuid}`);
+    console.error("Kompletter Body:");
+    console.error(body !== null ? JSON.stringify(body, null, 2) : text);
+    console.error("--- ENDE DEBUG ---");
+  } catch (e) {
+    console.error("Debug-Abfrage fehlgeschlagen:", e.message);
+  }
+}
+
 async function getTopPuuids() {
-  const league = await riot(`https://${PLATFORM}.api.riotgames.com/tft/league/v1/challenger`);
+  const url = `https://${PLATFORM}.api.riotgames.com/tft/league/v1/challenger`;
+  const league = await riot(url);
   const entries = (league.entries || []).sort((a, b) => b.leaguePoints - a.leaguePoints);
-  return entries.slice(0, PLAYER_COUNT).map((e) => e.puuid).filter(Boolean);
+  const puuids = entries.slice(0, PLAYER_COUNT).map((e) => e.puuid).filter(Boolean);
+  if (!puuids.length) await debugLeagueResponse(url);
+  return puuids;
 }
 
 const getMatchIds = (puuid) =>
