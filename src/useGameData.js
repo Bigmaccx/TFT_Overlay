@@ -18,7 +18,8 @@ import traitsData from './data/traits.json';
  *     traits:     { [apiName in Kleinbuchstaben]: { name, icon } }
  *     setName:    z. B. 'Set 14' oder null
  *     updatedAt:  Datenstand aus items.json oder null
- *     normItemKey: VERALTET, Alias für norm (siehe unten)
+ *     normItemKey: VERALTET, Alias für norm (siehe unten); wird noch in App.jsx
+ *                 genutzt (Comps -> CompCard via norm-Prop)
  *     norm:       Normalisierungsfunktion für Item-IDs
  *   }
  *
@@ -38,7 +39,8 @@ export function norm(id) {
 }
 
 // VERALTET: Rückwärtskompatibler Name für bestehende Aufrufer. Neuer Code nutzt norm().
-// Nutzung noch nicht geprüft, deshalb bleibt der Alias vorerst bestehen.
+// Wird noch in App.jsx genutzt (Comps -> CompCard via norm-Prop, aus game.normItemKey),
+// deshalb bleibt der Alias bestehen. Entfernen nur zusammen mit einer Änderung in App.jsx.
 const normItemKey = norm;
 
 export function useGameData(lang) {
