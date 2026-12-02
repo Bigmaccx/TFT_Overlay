@@ -163,3 +163,11 @@ body { font-family: 'Segoe UI', system-ui, sans-serif; color: #e8eaf6; user-sele
 
 .detail-item-icon.thieves-gloves { position:relative; width:29px; height:27px; border-color:rgba(255,215,112,.72); box-shadow:0 0 9px rgba(255,207,83,.2); }.detail-slot-badge { position:absolute; right:-1px; bottom:-1px; display:flex; width:11px; height:11px; align-items:center; justify-content:center; border-radius:4px 0 0 0; background:#f4c856; color:#17131c; font-size:7px; line-height:1; }
 .champ-label { max-width:44px; margin-top:1px; overflow:hidden; color:rgba(232,234,246,.78); font-size:9px; line-height:11px; text-align:center; text-overflow:ellipsis; white-space:nowrap; }
+
+
+/* JavaScript hover tooltip: fixed to viewport to escape clipped/scrolling parents. */
+.hover-tooltip { position:fixed; z-index:2147483647; display:flex; flex-direction:column; gap:4px; box-sizing:border-box; width:max-content; max-width:280px; max-height:180px; overflow:hidden; padding:9px 11px; border:1px solid rgba(169,199,255,.38); border-radius:8px; background:rgba(12,16,29,.98); box-shadow:0 8px 28px rgba(0,0,0,.55); color:#e8eaf6; font-size:11px; line-height:1.35; pointer-events:none; }
+.hover-tooltip strong { color:#fff; font-size:12px; }
+.hover-tooltip-cost { color:#f5c542; font-weight:700; }
+.hover-tooltip-items { color:rgba(232,234,246,.72); }
+.detail-champion-hover { display:inline-flex; pointer-events:auto; }
