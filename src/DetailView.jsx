@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import champions from './data/champions.json';
 import { useGameData, norm } from './useGameData.js';
 import { useLanguage } from './i18n.js';
@@ -46,6 +47,15 @@ function itemBuild(unit, items) {
   // Thief's Gloves belegt alle drei Slots und wird allein als komplette Kombi angezeigt.
   const build = gloves ? [gloves] : normal.slice(0, 3);
   return { build, emblems, all: normal.slice(0, 3) };
+}
+function FixedTooltip({ value }) {
+  if (!value) return null;
+  const { x, y, title, cost, items: itemNames = [] } = value;
+  return typeof document === 'undefined' ? null : createPortal(<div className="hover-tooltip" style={{ left: `${Math.max(8, Math.min(x + 14, window.innerWidth - 288))}px`, top: `${Math.max(8, Math.min(y + 14, window.innerHeight - 190))}px` }}>
+    <strong>{title}</strong>
+    {cost != null && <span className="hover-tooltip-cost">{cost} Gold</span>}
+    {itemNames.length > 0 && <span className="hover-tooltip-items">{itemNames.join(' · ')}</span>}
+  </div>, document.body);
 }
 function Tier({ value }) { return value ? <span className={`detail-tier tier-${String(value).toLowerCase()}`}>{value}</span> : null; }
 function SafeImage({ src, alt = '', className = '', fallback = '✦', title }) {
@@ -118,12 +128,12 @@ function champName(unit, lang) {
   return info[lang] || info.de || info.en || unit?.[`name_${lang}`] || unit?.name_de || unit?.name_en || unit?.id || '?';
 }
 
-function ChampionIcon({ unit, size = 'board', lang }) {
+function ChampionIcon({ unit, size = 'board', lang, onChampionHover }) {
   const info = CHAMP[unit?.id] || {};
   const name = champName(unit, lang);
-  return <SafeImage src={info.icon} alt={name} title={name} fallback={name?.charAt(0) || '?'} className={`detail-champion-icon ${size}`} />;
+  return <span className="detail-champion-hover" {...onChampionHover?.(unit)}><SafeImage src={info.icon} alt={name} fallback={name?.charAt(0) || '?'} className={`detail-champion-icon ${size}`} /></span>;
 }
-function ItemIcons({ unit, items, className = '' }) {
+function ItemIcons({ unit, items, className = '', onItemHover }) {
   const { build } = itemBuild(unit, items);
   return <span className={`detail-item-icons ${className}`}>{build.map(({ info }, index) => {
     const special = isSpecial(info.apiName, info, 'radiant') ? 'radiant' : isSpecial(info.apiName, info, 'artifact') ? 'artifact' : '';
@@ -131,7 +141,7 @@ function ItemIcons({ unit, items, className = '' }) {
     // Artefakte ohne Icon: sichtbarer ⚡-Fallback statt ◇
     const fallback = special === 'artifact' ? '⚡' : '◇';
     const label = special === 'artifact' && info.unresolved ? `${info.name || info.apiName} (Artefakt)` : info.name || info.apiName;
-    return <span className={`detail-item-icon ${special} ${gloves ? 'thieves-gloves' : ''}`} key={`${info.apiName}-${index}`} title={gloves ? `${label} · belegt alle 3 Slots` : label} aria-label={gloves ? `${label}, alle drei Slots` : label}><SafeImage src={info.icon} title={label} fallback={fallback} />{gloves && <b className="detail-slot-badge">3</b>}</span>;
+    return <span className={`detail-item-icon ${special} ${gloves ? 'thieves-gloves' : ''}`} key={`${info.apiName}-${index}`} aria-label={label} {...onItemHover?.(label)}><SafeImage src={info.icon} fallback={fallback} />{gloves && <b className="detail-slot-badge">3</b>}</span>;
   })}</span>;
 }
 
@@ -143,10 +153,21 @@ const DETAIL_STRINGS = {
 function DetailView() {
   const [comp, setComp] = useState(null);
   const [phase, setPhase] = useState('Late');
+  const [tooltip, setTooltip] = useState(null);
   const { lang, t: _t } = useLanguage();
   const game = useGameData(lang);
   const d = DETAIL_STRINGS[lang] || DETAIL_STRINGS.de;
   const { items, traits } = useMemo(() => makeLookups(game, lang), [game, lang]);
+  const championHover = (unit) => ({
+    onMouseEnter: (e) => { e.stopPropagation(); const name = champName(unit, lang); setTooltip({ title: name, cost: CHAMP[unit?.id]?.cost, items: itemNames(unit).map((id) => itemInfo(id, items).name), x: e.clientX, y: e.clientY }); },
+    onMouseMove: (e) => { e.stopPropagation(); setTooltip((v) => v ? { ...v, x: e.clientX, y: e.clientY } : v); },
+    onMouseLeave: () => setTooltip(null),
+  });
+  const itemHover = (label) => ({
+    onMouseEnter: (e) => { e.stopPropagation(); setTooltip({ title: label, x: e.clientX, y: e.clientY }); },
+    onMouseMove: (e) => { e.stopPropagation(); setTooltip((v) => v ? { ...v, x: e.clientX, y: e.clientY } : v); },
+    onMouseLeave: () => setTooltip(null),
+  });
   useEffect(() => {
     let active = true;
     try { Promise.resolve(window.tft?.getDetailComp?.()).then((value) => { if (active) setComp(value || null); }).catch(() => {}); } catch {}
@@ -182,14 +203,15 @@ function DetailView() {
         <div className="detail-stats">{statRows.map(([label, value, percent]) => <div key={label}><span>{label}</span><b>{value == null ? '–' : label === d.stats.games ? value : `${Number(value).toFixed(1)}${percent ? '%' : ''}`}</b></div>)}</div>
       </section>
       <section className="detail-card"><div className="detail-section-heading"><div><span className="detail-eyebrow">{d.items}</span><h2>{d.focus}</h2></div><span className="detail-section-note">{d.focusNote}</span></div>
-        {focusUnits.length ? <div className="detail-focus-grid">{focusUnits.map((unit, index) => { const isTank = tanks.some((x) => x.unit === unit); const title = champName(unit, lang); return <article className={`detail-focus-unit ${isTank ? 'tank' : 'damage'}`} key={`${unit.id}-${index}`}><ChampionIcon unit={unit} size="focus" lang={lang} /><div className="detail-focus-info"><div className="detail-focus-role">{isTank ? d.tank : d.damage}</div><h3>{title}</h3><ItemIcons unit={unit} items={items} /></div></article>; })}</div> : <p className="detail-muted">{d.noUnits}</p>}
+        {focusUnits.length ? <div className="detail-focus-grid">{focusUnits.map((unit, index) => { const isTank = tanks.some((x) => x.unit === unit); const title = champName(unit, lang); return <article className={`detail-focus-unit ${isTank ? 'tank' : 'damage'}`} key={`${unit.id}-${index}`}><ChampionIcon unit={unit} size="focus" lang={lang} onChampionHover={championHover} /><div className="detail-focus-info"><div className="detail-focus-role">{isTank ? d.tank : d.damage}</div><h3>{title}</h3><ItemIcons unit={unit} items={items} onItemHover={itemHover} /></div></article>; })}</div> : <p className="detail-muted">{d.noUnits}</p>}
       </section>
       <section className="detail-card"><div className="detail-section-heading"><div><span className="detail-eyebrow">{d.formation}</span><h2>{d.phases}</h2></div><div className="detail-phase-switch" role="tablist" aria-label={d.phases}>{['Early', 'Mid', 'Late'].map((name) => <button type="button" role="tab" aria-selected={phase === name} className={phase === name ? 'active' : ''} onClick={() => setPhase(name)} key={name}>{name}</button>)}</div></div>
-        <div className="detail-board-frame"><div className="detail-board-labels"><span>{d.backline}</span><span>{d.frontline}</span></div><div className="detail-board" role="grid" aria-label={d.boardLabel(phase)}>{board.map((row, r) => <div className={`detail-board-row ${r % 2 === 1 ? 'row-offset' : ''}`} role="row" key={r}>{row.map((unit, c) => { const shown = unit && phaseVisible(unit); return <div key={`${r}-${c}`} role="gridcell" className={`detail-hex-cell ${unit && !shown ? 'phase-dim' : ''}`} title={unit ? champName(unit, lang) : undefined}><div className={`detail-hex ${shown ? 'occupied' : 'empty-hex'}`} style={shown ? { '--hex-color': COST_COLOR[Number(CHAMP[unit.id]?.cost)] || '#5f8fd8' } : undefined}>{shown ? <div className="detail-hex-inner"><ChampionIcon unit={unit} size="hex" lang={lang} /></div> : <div className="detail-hex-empty-inner" />}</div>{shown && itemNames(unit).length > 0 && <ItemIcons unit={unit} items={items} className="hex-items" />}</div>; })}</div>)}</div></div><p className="detail-board-note">{d.boardNote}</p>
+        <div className="detail-board-frame"><div className="detail-board-labels"><span>{d.backline}</span><span>{d.frontline}</span></div><div className="detail-board" role="grid" aria-label={d.boardLabel(phase)}>{board.map((row, r) => <div className={`detail-board-row ${r % 2 === 1 ? 'row-offset' : ''}`} role="row" key={r}>{row.map((unit, c) => { const shown = unit && phaseVisible(unit); return <div key={`${r}-${c}`} role="gridcell" className={`detail-hex-cell ${unit && !shown ? 'phase-dim' : ''}`} {...(shown ? championHover(unit) : {})}><div className={`detail-hex ${shown ? 'occupied' : 'empty-hex'}`} style={shown ? { '--hex-color': COST_COLOR[Number(CHAMP[unit.id]?.cost)] || '#5f8fd8' } : undefined}>{shown ? <div className="detail-hex-inner"><ChampionIcon unit={unit} size="hex" lang={lang} onChampionHover={championHover} /></div> : <div className="detail-hex-empty-inner" />}</div>{shown && itemNames(unit).length > 0 && <ItemIcons unit={unit} items={items} className="hex-items" onItemHover={itemHover} />}</div>; })}</div>)}</div></div><p className="detail-board-note">{d.boardNote}</p>
       </section>
       {emblems.length > 0 && <section className="detail-card"><div className="detail-section-heading"><div><span className="detail-eyebrow">{d.emblems}</span><h2>{d.emblemsTitle}</h2></div><span className="detail-section-note">{d.emblemsNote}</span></div><div className="detail-emblem-list">{emblems.map(({ unit, info }, index) => { const traitName = info.name || info.apiName.replace(/^.*?Emblem(?:Item)?[_-]?/i, '').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/_/g, ' ') || (lang === 'de' ? 'Emblem' : 'Emblem'); const name = champName(unit, lang); return <div className="detail-emblem-row" key={`${unit.id}-${info.apiName}-${index}`}><span className="detail-emblem-icon" title={info.name || info.apiName}><SafeImage src={info.icon} alt={info.name || info.apiName} fallback="◈" /></span><span className="detail-emblem-trait"><b>{traitName}</b><small>{name}</small></span></div>; })}</div></section>}
-      {optional.length > 0 && <section className="detail-card"><div className="detail-section-heading"><div><span className="detail-eyebrow">{d.optional}</span><h2>{d.optionalTitle}</h2></div></div><div className="detail-optional-list">{optional.map((unit, index) => { const name = champName(unit, lang); return <div className="detail-optional-unit" key={`${unit.id}-${index}`}><ChampionIcon unit={unit} size="optional" lang={lang} /><span>{name}</span><ItemIcons unit={unit} items={items} /></div>; })}</div></section>}
+      {optional.length > 0 && <section className="detail-card"><div className="detail-section-heading"><div><span className="detail-eyebrow">{d.optional}</span><h2>{d.optionalTitle}</h2></div></div><div className="detail-optional-list">{optional.map((unit, index) => { const name = champName(unit, lang); return <div className="detail-optional-unit" key={`${unit.id}-${index}`}><ChampionIcon unit={unit} size="optional" lang={lang} onChampionHover={championHover} /><span>{name}</span><ItemIcons unit={unit} items={items} onItemHover={itemHover} /></div>; })}</div></section>}
     </div>}
+    <FixedTooltip value={tooltip} />
   </main>;
 }
 export default DetailView;
