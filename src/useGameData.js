@@ -2,8 +2,30 @@ import { useMemo } from 'react';
 import itemsData from './data/items.json';
 import traitsData from './data/traits.json';
 
-// Lokale, vom Workflow gepflegte JSONs sind die primäre Datenquelle.
-// CommunityDragon wird nur noch für Icons/Fallbacks genutzt (CDragon-URLs in den JSONs).
+/*
+ * Datenzugriff für Items und Traits.
+ *
+ * Datenquellen (vom Workflow gepflegt, hier nur gelesen):
+ *   src/data/items.json  -> { set, updatedAt, items: [{ apiName, de, en, icon, isArtifact }] }
+ *   src/data/traits.json -> { traits: [{ apiName, de, en, icon }] }
+ *
+ * Lokale, vom Workflow gepflegte JSONs sind die primäre Datenquelle.
+ * CommunityDragon wird nur noch für Icons/Fallbacks genutzt (CDragon-URLs in den JSONs).
+ *
+ * Rückgabe von useGameData(lang):
+ *   {
+ *     items:      { [norm(apiName)]: { name, icon, isArtifact } }
+ *     traits:     { [apiName in Kleinbuchstaben]: { name, icon } }
+ *     setName:    z. B. 'Set 14' oder null
+ *     updatedAt:  Datenstand aus items.json oder null
+ *     normItemKey: VERALTET, Alias für norm (siehe unten)
+ *     norm:       Normalisierungsfunktion für Item-IDs
+ *   }
+ *
+ * Schnittstelle für später: Weitere Quellen (z. B. Stats-JSONs oder ein
+ * Item-Register) sollen hier angebunden werden und über denselben
+ * norm()-Schlüssel auflösbar sein. Aktuell ist dafür noch kein Code vorhanden.
+ */
 
 // Gemeinsame Normalisierung: Präfixe DA_/TFT_Item_ entfernen, dann nur [a-z0-9] behalten.
 // Entfernt Apostrophe, Leerzeichen und Unterstriche am Ende ("DA_AdaptiveHelm_" -> "adaptivehelm").
@@ -15,7 +37,8 @@ export function norm(id) {
     .replace(/[^a-z0-9]/g, '');
 }
 
-// Rückwärtskompatibler Name für bestehende Aufrufer.
+// VERALTET: Rückwärtskompatibler Name für bestehende Aufrufer. Neuer Code nutzt norm().
+// Nutzung noch nicht geprüft, deshalb bleibt der Alias vorerst bestehen.
 const normItemKey = norm;
 
 export function useGameData(lang) {
