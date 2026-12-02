@@ -6,15 +6,21 @@ import Splash from './Splash.jsx';
 import DetailView from './DetailView.jsx';
 import { useGameData } from './useGameData.js';
 import { useLanguage } from './i18n.js';
+import {
+  TIER_ORDER,
+  TIER_COLOR,
+  COST_COLOR,
+  FALLBACK_TIER_COLOR,
+  FALLBACK_COST_COLOR,
+  LIVE_POLL_INTERVAL_MS,
+  TRAIT_STYLE_STEPS,
+  TRAIT_STYLE_FALLBACK,
+} from './constants.js';
 
 const CHAMP = Object.fromEntries((Array.isArray(champions?.champions) ? champions.champions : []).filter((c) => c && typeof c === 'object').map((c) => [c.apiName, c]));
 // Nur gültige Comps übernehmen (Objekte mit units-Array)
 const rawComps = Array.isArray(compData) ? compData : (Array.isArray(compData?.comps) ? compData.comps : []);
 const comps = rawComps.filter((c) => c && typeof c === 'object' && Array.isArray(c.units));
-
-const TIER_ORDER = ['S', 'A', 'B', 'C'];
-const TIER_COLOR = { S: '#f5c542', A: '#7c5cff', B: '#3fa7ff', C: '#8a8fb0' };
-const COST_COLOR = { 1: '#8a8fb0', 2: '#3ddc84', 3: '#3fa7ff', 4: '#b16cff', 5: '#f5c542' };
 
 // Rohen Trait-Schlüssel lesbar machen, falls die lokalen Daten nichts liefern:
 // "DA_18_Greenfather" -> "Greenfather", "DA_Juggernaut18" -> "Juggernaut"
@@ -44,12 +50,14 @@ function Tier({ t }) {
   if (!t) return null;
   return (
     <span className="inline-flex items-center justify-center w-6 h-6 rounded font-bold text-xs text-black"
-      style={{ background: TIER_COLOR[t] || '#888' }}>{t}</span>
+      style={{ background: TIER_COLOR[t] || FALLBACK_TIER_COLOR }}>{t}</span>
   );
 }
 
 // Artefakte werden primär über das isArtifact-Flag aus items.json erkannt.
 // Die Regex bleibt nur als Fallback für unaufgelöste IDs.
+// Schnittstelle: Ein späteres zentrales Item-Register (siehe TODO(item-register)
+// in constants.js) soll hier die einzige Quelle für Namen, Icons und isArtifact werden.
 const isArtifactId = (id) => /artifact/i.test(String(id || ''));
 
 function ItemDot({ id, lookup, norm, showTooltip, moveTooltip, hideTooltip }) {
@@ -72,6 +80,8 @@ function isCore(u, comp) {
 }
 
 // Stern-Badges sind nur eine Heuristik: Die Quelldaten enthalten Häufigkeiten, keine Sterne-Level.
+// Schnittstelle: Sobald Stats-JSONs vorliegen (siehe TODO(stats-json) in constants.js),
+// soll diese Heuristik durch echte Werte ersetzt werden.
 function starEstimate(u, cost, core, comp) {
   const total = Math.max(1, (comp?.units || []).reduce((n, unit) => n + (Number(unit?.count) || 0), 0) || 1);
   const share = (Number(u.count) || 0) / total;
@@ -84,7 +94,7 @@ function ChampTile({ u, items, norm, core, comp, lang, t, showTooltip, moveToolt
   const info = CHAMP[u.id] || {};
   const name = info[lang] || info.de || info.en || u[`name_${lang}`] || u.name_de || u.name_en || u.id || '?';
   const cost = info.cost;
-  const color = COST_COLOR[cost] || '#888';
+  const color = COST_COLOR[cost] || FALLBACK_COST_COLOR;
   const itemList = u.items || [];
   const stars = starEstimate(u, cost, core, comp);
   const itemNames = itemList.map((it) => items[norm(it)]?.name || it);
@@ -118,10 +128,8 @@ function sortUnits(units) {
 const TRAIT_STYLE = (n, max) => {
   // Farbe nach Stufe: Anteil an der höchsten Anzahl in der Comp
   const r = max ? n / max : 0;
-  if (r >= 1) return { bg: '#b8a3ff', fg: '#10101a' };
-  if (r >= 0.67) return { bg: '#f5c542', fg: '#10101a' };
-  if (r >= 0.34) return { bg: '#c0c6d6', fg: '#10101a' };
-  return { bg: '#a0643a', fg: '#fff' };
+  const step = TRAIT_STYLE_STEPS.find((s) => r >= s.minRatio);
+  return step ? { bg: step.bg, fg: step.fg } : TRAIT_STYLE_FALLBACK;
 };
 
 function TraitBar({ comp, traitName, traits }) {
@@ -252,11 +260,17 @@ function MainOverlay() {
     let on = true;
     const poll = async () => {
       if (!window.tft) return;
-      const g = await window.tft.liveGame();
-      if (on) setLive(g);
+      try {
+        const g = await window.tft.liveGame();
+        if (on) setLive(g);
+      } catch (err) {
+        // Riot-Live-API nicht erreichbar (kein Spiel aktiv) -> Statuspunkt rot
+        console.debug('[TFT Overlay] liveGame-Abfrage fehlgeschlagen:', err);
+        if (on) setLive(null);
+      }
     };
     poll();
-    const id = setInterval(poll, 3000);
+    const id = setInterval(poll, LIVE_POLL_INTERVAL_MS);
     return () => { on = false; clearInterval(id); };
   }, []);
 
