@@ -22,6 +22,9 @@ if (!KEY) {
 const PLATFORM = "euw1";
 const TFT_ROUTING = "europe";
 
+// Apex-Tiers in Reihenfolge; der erste Tier mit Spielern wird genutzt
+const LEAGUE_TIERS = ["challenger", "grandmaster", "master"];
+
 const PLAYER_COUNT = Number(process.env.PLAYER_COUNT || 15);
 const MATCHES_PER_PLAYER = Number(process.env.MATCHES_PER_PLAYER || 8);
 const MAX_MATCHES = Number(process.env.MAX_MATCHES || 80); // Sample-Groesse, Default 80
@@ -79,13 +82,18 @@ async function debugLeagueResponse(url) {
   }
 }
 
+// Liefert { tier, puuids } vom ersten Apex-Tier mit Spielern; tier = null, wenn alle leer sind.
 async function getTopPuuids() {
-  const url = `https://${PLATFORM}.api.riotgames.com/tft/league/v1/challenger`;
-  const league = await riot(url);
-  const entries = (league.entries || []).sort((a, b) => b.leaguePoints - a.leaguePoints);
-  const puuids = entries.slice(0, PLAYER_COUNT).map((e) => e.puuid).filter(Boolean);
-  if (!puuids.length) await debugLeagueResponse(url);
-  return puuids;
+  for (const tier of LEAGUE_TIERS) {
+    const url = `https://${PLATFORM}.api.riotgames.com/tft/league/v1/${tier}`;
+    const league = await riot(url);
+    const entries = (league.entries || []).sort((a, b) => b.leaguePoints - a.leaguePoints);
+    const puuids = entries.slice(0, PLAYER_COUNT).map((e) => e.puuid).filter(Boolean);
+    if (puuids.length) return { tier, puuids };
+    console.warn(`${tier}: 0 Spieler${tier !== LEAGUE_TIERS[LEAGUE_TIERS.length - 1] ? ", weiter mit naechstem Tier" : ""}`);
+    if (tier === LEAGUE_TIERS[0]) await debugLeagueResponse(url);
+  }
+  return { tier: null, puuids: [] };
 }
 
 const getMatchIds = (puuid) =>
@@ -144,9 +152,13 @@ function aggregate(matches) {
 }
 
 async function main() {
-  const puuids = await getTopPuuids();
-  console.log(`${puuids.length} Spieler geladen`);
-  if (!puuids.length) throw new Error("Keine Spieler in der Challenger-Liste");
+  const { tier, puuids } = await getTopPuuids();
+  if (!puuids.length) {
+    console.warn("Challenger-, Grandmaster- und Master-Liste leer (evtl. nach Set-Wechsel/Rank-Reset) – Abbruch.");
+    process.exit(0);
+  }
+  if (tier !== LEAGUE_TIERS[0]) console.warn(`Fallback aktiv: Spieler stammen aus ${tier}.`);
+  console.log(`${puuids.length} Spieler geladen (${tier})`);
 
   const ids = new Set();
   for (const puuid of puuids) {
