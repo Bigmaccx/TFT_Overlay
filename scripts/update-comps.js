@@ -41,6 +41,16 @@ function loadChampionNames() {
 
 const CHAMPION_NAMES = loadChampionNames();
 
+// Fallback, solange champions.json das aktuelle Set nicht kennt:
+// DA_KSante19 -> KSante, DA_Seraphine19_Indie -> Seraphine, DA_19_Ahri -> Ahri, TFT18_Lux -> Lux
+function nameFromId(id) {
+  const s = String(id || "")
+    .replace(/^(DA|TFT\d*)_/, "")
+    .replace(/^\d+_/, "")
+    .replace(/\d+(_.*)?$/, "");
+  return s || id;
+}
+
 async function riot(url, attempt = 0) {
   const res = await fetch(url, { headers: { "X-Riot-Token": KEY } });
   if (res.status === 429 && attempt < 6) {
@@ -137,12 +147,12 @@ function extractComps(matches) {
       top4Rate: Number((e.top4 / e.games).toFixed(2)),
       winRate: Number((e.wins / e.games).toFixed(2)),
       units: topN(new Map([...e.units].map(([k, v]) => [k, v.count])), 9).map(([id, count]) => {
-        // Anzeigenamen nachschlagen; ohne Treffer bleibt der interne Code als Fallback
+        // Anzeigenamen nachschlagen; ohne Treffer wird ein lesbarer Name aus der ID abgeleitet
         const names = CHAMPION_NAMES.get(id);
         return {
           id,
-          name_en: names?.en ?? id,
-          name_de: names?.de ?? id,
+          name_en: names?.en ?? nameFromId(id),
+          name_de: names?.de ?? nameFromId(id),
           count,
           items: topN(e.units.get(id).items, 3).map(([item]) => item),
         };
