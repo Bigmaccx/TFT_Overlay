@@ -62,6 +62,7 @@ function nameFromId(id) {
     MonkeyKing: "Wukong",
     JarvanIV: "Jarvan IV",
     RenataGlasc: "Renata Glasc",
+    DrMundo: "Dr. Mundo",
   };
   return specialNames[s] || s.replace(/([a-z0-9])([A-Z])/g, "$1 $2");
 }
@@ -196,24 +197,38 @@ function parsePatch(gameVersion) {
   return m ? m[1] : null;
 }
 
-// Patch über alle Matches ermitteln: häufigster Wert gewinnt.
-// Unbekannte Formate fallen auf die häufigste unveränderte game_version zurück.
+// Patch über alle Matches ermitteln: häufigster numerischer Wert gewinnt.
 function detectPatch(matches) {
   const counter = new Map();
-  const rawVersions = new Map();
   for (const m of matches) {
-    const rawVersion = m.info.game_version;
-    if (rawVersion != null && String(rawVersion).trim()) {
-      const raw = String(rawVersion).trim();
-      rawVersions.set(raw, (rawVersions.get(raw) || 0) + 1);
-    }
-    const p = parsePatch(rawVersion);
+    const p = parsePatch(m.info.game_version);
     if (p) counter.set(p, (counter.get(p) || 0) + 1);
   }
   const top = topN(counter, 1);
-  if (top.length) return top[0][0];
-  const rawTop = topN(rawVersions, 1);
-  return rawTop.length ? rawTop[0][0] : null;
+  return top.length ? top[0][0] : null;
+}
+
+// Häufigste unveränderte Spielversion zur Anzeige ermitteln.
+function detectRawVersion(matches) {
+  const counter = new Map();
+  for (const m of matches) {
+    const raw = String(m.info.game_version ?? "").trim();
+    if (raw) counter.set(raw, (counter.get(raw) || 0) + 1);
+  }
+  const top = topN(counter, 1);
+  return top.length ? top[0][0] : null;
+}
+
+// Zeitraum aus numerischen Unix-Zeitstempeln in Millisekunden ermitteln.
+function detectTimeRange(matches) {
+  const timestamps = matches
+    .map((m) => m.info.game_datetime)
+    .filter((value) => typeof value === "number" && Number.isFinite(value));
+  if (!timestamps.length) return { from: null, to: null };
+  return {
+    from: new Date(Math.min(...timestamps)).toISOString(),
+    to: new Date(Math.max(...timestamps)).toISOString(),
+  };
 }
 
 (async () => {
@@ -240,10 +255,14 @@ function detectPatch(matches) {
   }
   if (!matches.length) throw new Error("Keine Matches geladen");
 
+  const range = detectTimeRange(matches);
   const data = {
     set: matches[0].info.tft_set_number ?? null,
     patch: detectPatch(matches),
+    gameVersionRaw: detectRawVersion(matches),
     updatedAt: new Date().toISOString(),
+    dataFrom: range.from,
+    dataTo: range.to,
     matches: matches.length,
     comps: extractComps(matches),
   };
