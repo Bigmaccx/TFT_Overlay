@@ -2,10 +2,10 @@
   "set": 19,
   "patch": null,
   "gameVersionRaw": "TFT Unreal Version ?.?.?.?",
-  "updatedAt": "2026-12-14T00:36:01.079Z",
+  "updatedAt": "2026-12-14T01:16:35.596Z",
   "dataFrom": "2026-12-10T20:32:38.741Z",
-  "dataTo": "2026-12-14T00:31:20.099Z",
-  "matches": 72,
+  "dataTo": "2026-12-14T01:13:44.104Z",
+  "matches": 74,
   "comps": [
     {
       "traits": [
@@ -18,17 +18,17 @@
           "units": 2
         }
       ],
-      "games": 27,
-      "pickRate": 0.047,
-      "avgPlacement": 2.41,
-      "top4Rate": 0.89,
-      "winRate": 0.41,
+      "games": 26,
+      "pickRate": 0.044,
+      "avgPlacement": 2.46,
+      "top4Rate": 0.88,
+      "winRate": 0.38,
       "units": [
         {
           "id": "DA_Jax19",
           "name_en": "Jax",
           "name_de": "Jax",
-          "count": 27,
+          "count": 26,
           "items": [
             "DA_TitansResolve",
             "DA_SpearOfShojin",
@@ -39,7 +39,7 @@
           "id": "DA_Nasus19",
           "name_en": "Nasus",
           "name_de": "Nasus",
-          "count": 27,
+          "count": 26,
           "items": [
             "DA_Crownguard",
             "DA_WarmogsArmor",
@@ -50,7 +50,7 @@
           "id": "DA_Vi19",
           "name_en": "Vi",
           "name_de": "Vi",
-          "count": 27,
+          "count": 26,
           "items": [
             "DA_ThiefsGloves",
             "DA_SteraksGage",
@@ -61,7 +61,7 @@
           "id": "DA_Seraphine19_Indie",
           "name_en": "Seraphine",
           "name_de": "Seraphine",
-          "count": 26,
+          "count": 25,
           "items": [
             "DA_Morellonomicon",
             "DA_VoidStaff",
@@ -72,7 +72,7 @@
           "id": "DA_KSante19",
           "name_en": "K'Sante",
           "name_de": "K'Sante",
-          "count": 26,
+          "count": 25,
           "items": [
             "DA_Evenshroud",
             "DA_SpiritVisage",
@@ -94,7 +94,7 @@
           "id": "DA_Leona19",
           "name_en": "Leona",
           "name_de": "Leona",
-          "count": 24,
+          "count": 23,
           "items": [
             "DA_GargoyleStoneplate",
             "DA_IonicSpark",
@@ -105,7 +105,7 @@
           "id": "DA_Lillia19",
           "name_en": "Lillia",
           "name_de": "Lillia",
-          "count": 23,
+          "count": 22,
           "items": [
             "DA_BrambleVest",
             "DA_ThiefsGloves",
@@ -130,6 +130,121 @@
     {
       "traits": [
         {
+          "name": "DA_RnB19",
+          "units": 2
+        },
+        {
+          "name": "DA_Rell19_UniqueTrait",
+          "units": 1
+        }
+      ],
+      "games": 10,
+      "pickRate": 0.017,
+      "avgPlacement": 2.8,
+      "top4Rate": 0.9,
+      "winRate": 0.1,
+      "units": [
+        {
+          "id": "DA_Galio19",
+          "name_en": "Galio",
+          "name_de": "Galio",
+          "count": 10,
+          "items": []
+        },
+        {
+          "id": "DA_Rell19",
+          "name_en": "Rell",
+          "name_de": "Rell",
+          "count": 10,
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_WarmogsArmor",
+            "DA_IonicSpark"
+          ]
+        },
+        {
+          "id": "DA_Mel19",
+          "name_en": "Mel",
+          "name_de": "Mel",
+          "count": 10,
+          "items": [
+            "DA_JeweledGauntlet",
+            "DA_BlueBuff",
+            "DA_AdaptiveHelm"
+          ]
+        },
+        {
+          "id": "DA_Bard19",
+          "name_en": "Bard",
+          "name_de": "Bard",
+          "count": 7,
+          "items": [
+            "DA_ChaliceOfPower",
+            "DA_VoidStaff",
+            "DA_Morellonomicon"
+          ]
+        },
+        {
+          "id": "DA_Swain19",
+          "name_en": "Swain",
+          "name_de": "Swain",
+          "count": 7,
+          "items": [
+            "DA_SteadfastHeart",
+            "DA_AdaptiveHelm"
+          ]
+        },
+        {
+          "id": "DA_Locke19",
+          "name_en": "Locke",
+          "name_de": "Locke",
+          "count": 7,
+          "items": [
+            "DA_ThiefsGloves",
+            "DA_KrakensFury",
+            "DA_ArchangelsStaff"
+          ]
+        },
+        {
+          "id": "DA_Aurora19",
+          "name_en": "Aurora",
+          "name_de": "Aurora",
+          "count": 4,
+          "items": [
+            "DA_JeweledGauntlet",
+            "DA_SpearOfShojin",
+            "DA_NashorsTooth"
+          ]
+        },
+        {
+          "id": "DA_Pyke19",
+          "name_en": "Pyke",
+          "name_de": "Pyke",
+          "count": 4,
+          "items": [
+            "DA_EdgeOfNight",
+            "DA_Quicksilver",
+            "DA_HandOfJustice"
+          ]
+        },
+        {
+          "id": "DA_Alistar19",
+          "name_en": "Alistar",
+          "name_de": "Alistar",
+          "count": 4,
+          "items": [
+            "DA_ProtectorsVow",
+            "DA_Artifact_HorizonFocus",
+            "DA_TitansResolve"
+          ]
+        }
+      ],
+      "augments": [],
+      "tier": null
+    },
+    {
+      "traits": [
+        {
           "name": "DA_Trickshot19",
           "units": 4
         },
@@ -138,17 +253,17 @@
           "units": 1
         }
       ],
-      "games": 19,
-      "pickRate": 0.033,
-      "avgPlacement": 3.16,
-      "top4Rate": 0.74,
-      "winRate": 0.32,
+      "games": 20,
+      "pickRate": 0.034,
+      "avgPlacement": 3.1,
+      "top4Rate": 0.75,
+      "winRate": 0.3,
       "units": [
         {
           "id": "DA_TwistedFate19",
           "name_en": "Twisted Fate",
           "name_de": "Twisted Fate",
-          "count": 19,
+          "count": 20,
           "items": [
             "DA_JeweledGauntlet",
             "DA_HextechGunblade",
@@ -159,11 +274,11 @@
           "id": "DA_Vayne19",
           "name_en": "Vayne",
           "name_de": "Vayne",
-          "count": 17,
+          "count": 18,
           "items": [
             "DA_GuinsoosRageblade",
-            "DA_InfinityEdge",
-            "DA_KrakensFury"
+            "DA_KrakensFury",
+            "DA_InfinityEdge"
           ]
         },
         {
@@ -180,7 +295,7 @@
           "id": "DA_Yorick19",
           "name_en": "Yorick",
           "name_de": "Yorick",
-          "count": 14,
+          "count": 15,
           "items": [
             "DA_SpiritVisage",
             "DA_WarmogsArmor",
@@ -191,7 +306,7 @@
           "id": "DA_Braum19",
           "name_en": "Braum",
           "name_de": "Braum",
-          "count": 13,
+          "count": 14,
           "items": [
             "DA_GargoyleStoneplate",
             "DA_SpiritVisage",
@@ -202,7 +317,7 @@
           "id": "DA_Draven19",
           "name_en": "Draven",
           "name_de": "Draven",
-          "count": 13,
+          "count": 14,
           "items": [
             "DA_InfinityEdge",
             "DA_LastWhisper",
@@ -220,7 +335,7 @@
           "id": "DA_Zac19",
           "name_en": "Zac",
           "name_de": "Zac",
-          "count": 9,
+          "count": 10,
           "items": [
             "DA_ProtectorsVow",
             "DA_GargoyleStoneplate",
@@ -240,7 +355,7 @@
         }
       ],
       "augments": [],
-      "tier": null
+      "tier": "S"
     },
     {
       "traits": [
@@ -253,17 +368,17 @@
           "units": 3
         }
       ],
-      "games": 11,
-      "pickRate": 0.019,
-      "avgPlacement": 3.36,
-      "top4Rate": 0.91,
+      "games": 12,
+      "pickRate": 0.02,
+      "avgPlacement": 3.33,
+      "top4Rate": 0.92,
       "winRate": 0,
       "units": [
         {
           "id": "DA_Nasus19",
           "name_en": "Nasus",
           "name_de": "Nasus",
-          "count": 11,
+          "count": 12,
           "items": [
             "DA_SunfireCape",
             "DA_GargoyleStoneplate"
@@ -273,7 +388,7 @@
           "id": "DA_Lucian19",
           "name_en": "Lucian",
           "name_de": "Lucian",
-          "count": 11,
+          "count": 12,
           "items": [
             "DA_LastWhisper"
           ]
@@ -282,10 +397,10 @@
           "id": "DA_KSante19",
           "name_en": "K'Sante",
           "name_de": "K'Sante",
-          "count": 11,
+          "count": 12,
           "items": [
-            "DA_SpiritVisage",
             "DA_WarmogsArmor",
+            "DA_SpiritVisage",
             "DA_GargoyleStoneplate"
           ]
         },
@@ -293,7 +408,7 @@
           "id": "DA_Thresh19",
           "name_en": "Thresh",
           "name_de": "Thresh",
-          "count": 11,
+          "count": 12,
           "items": [
             "DA_GargoyleStoneplate",
             "DA_Crownguard",
@@ -304,7 +419,7 @@
           "id": "DA_Galio19",
           "name_en": "Galio",
           "name_de": "Galio",
-          "count": 11,
+          "count": 12,
           "items": [
             "DA_BrambleVest",
             "DA_GargoyleStoneplate",
@@ -315,7 +430,7 @@
           "id": "DA_Jhin19",
           "name_en": "Jhin",
           "name_de": "Jhin",
-          "count": 11,
+          "count": 12,
           "items": [
             "DA_InfinityEdge",
             "DA_LastWhisper",
@@ -326,18 +441,18 @@
           "id": "DA_Vladimir19",
           "name_en": "Vladimir",
           "name_de": "Vladimir",
-          "count": 11,
+          "count": 12,
           "items": [
             "DA_Morellonomicon",
-            "DA_VoidStaff",
-            "DA_AdaptiveHelm"
+            "DA_AdaptiveHelm",
+            "DA_VoidStaff"
           ]
         },
         {
           "id": "DA_Smeech19",
           "name_en": "Smeech",
           "name_de": "Smeech",
-          "count": 11,
+          "count": 12,
           "items": [
             "DA_SteraksGage",
             "DA_EdgeOfNight",
@@ -348,11 +463,11 @@
           "id": "DA_Mel19",
           "name_en": "Mel",
           "name_de": "Mel",
-          "count": 9,
+          "count": 10,
           "items": [
             "DA_SpearOfShojin",
-            "DA_RedBuff",
-            "DA_Morellonomicon"
+            "DA_NashorsTooth",
+            "DA_RedBuff"
           ]
         }
       ],
@@ -370,17 +485,17 @@
           "units": 1
         }
       ],
-      "games": 14,
-      "pickRate": 0.024,
-      "avgPlacement": 3.5,
-      "top4Rate": 0.71,
-      "winRate": 0.14,
+      "games": 16,
+      "pickRate": 0.027,
+      "avgPlacement": 3.75,
+      "top4Rate": 0.69,
+      "winRate": 0.13,
       "units": [
         {
           "id": "DA_Garen19",
           "name_en": "Garen",
           "name_de": "Garen",
-          "count": 14,
+          "count": 16,
           "items": [
             "DA_SteraksGage",
             "DA_GargoyleStoneplate",
@@ -391,18 +506,18 @@
           "id": "DA_Alune19",
           "name_en": "Alune",
           "name_de": "Alune",
-          "count": 14,
+          "count": 16,
           "items": [
+            "DA_ArchangelsStaff",
             "DA_AdaptiveHelm",
-            "DA_Morellonomicon",
-            "DA_RabadonsDeathcap"
+            "DA_RedBuff"
           ]
         },
         {
           "id": "DA_19_Ahri",
           "name_en": "Ahri",
           "name_de": "Ahri",
-          "count": 14,
+          "count": 16,
           "items": [
             "DA_JeweledGauntlet",
             "DA_SpearOfShojin",
@@ -413,7 +528,7 @@
           "id": "DA_Leona19",
           "name_en": "Leona",
           "name_de": "Leona",
-          "count": 14,
+          "count": 16,
           "items": [
             "DA_SpiritVisage",
             "DA_ProtectorsVow",
@@ -424,8 +539,9 @@
           "id": "DA_Malzahar19",
           "name_en": "Malzahar",
           "name_de": "Malzahar",
-          "count": 13,
+          "count": 15,
           "items": [
+            "DA_RedBuff",
             "DA_Morellonomicon"
           ]
         },
@@ -433,7 +549,7 @@
           "id": "DA_KSante19",
           "name_en": "K'Sante",
           "name_de": "K'Sante",
-          "count": 12,
+          "count": 14,
           "items": [
             "DA_Bloodthirster"
           ]
@@ -442,7 +558,7 @@
           "id": "DA_DrMundo19",
           "name_en": "Dr. Mundo",
           "name_de": "Dr. Mundo",
-          "count": 12,
+          "count": 14,
           "items": [
             "DA_SteadfastHeart",
             "DA_Crownguard",
@@ -453,7 +569,7 @@
           "id": "DA_Nidalee19",
           "name_en": "Nidalee",
           "name_de": "Nidalee",
-          "count": 10,
+          "count": 11,
           "items": [
             "DA_JeweledGauntlet",
             "DA_RabadonsDeathcap",
@@ -464,7 +580,7 @@
           "id": "DA_Yone19",
           "name_en": "Yone",
           "name_de": "Yone",
-          "count": 7,
+          "count": 9,
           "items": [
             "DA_ThiefsGloves",
             "DA_SteraksGage",
@@ -486,17 +602,17 @@
           "units": 3
         }
       ],
-      "games": 24,
+      "games": 25,
       "pickRate": 0.042,
       "avgPlacement": 3.96,
-      "top4Rate": 0.5,
+      "top4Rate": 0.52,
       "winRate": 0.08,
       "units": [
         {
           "id": "DA_Galio19",
           "name_en": "Galio",
           "name_de": "Galio",
-          "count": 24,
+          "count": 25,
           "items": [
             "DA_ProtectorsVow",
             "DA_SunfireCape",
@@ -507,14 +623,14 @@
           "id": "DA_Olaf19",
           "name_en": "Olaf",
           "name_de": "Olaf",
-          "count": 24,
+          "count": 25,
           "items": []
         },
         {
           "id": "DA_Locke19",
           "name_en": "Locke",
           "name_de": "Locke",
-          "count": 24,
+          "count": 25,
           "items": [
             "DA_ThiefsGloves",
             "DA_HextechGunblade",
@@ -525,18 +641,18 @@
           "id": "DA_Bard19",
           "name_en": "Bard",
           "name_de": "Bard",
-          "count": 24,
+          "count": 25,
           "items": [
             "DA_VoidStaff",
             "DA_SpearOfShojin",
-            "DA_Morellonomicon"
+            "DA_RedBuff"
           ]
         },
         {
           "id": "DA_Kayle19",
           "name_en": "Kayle",
           "name_de": "Kayle",
-          "count": 24,
+          "count": 25,
           "items": [
             "DA_JeweledGauntlet",
             "DA_GuinsoosRageblade",
@@ -547,7 +663,7 @@
           "id": "DA_Mel19",
           "name_en": "Mel",
           "name_de": "Mel",
-          "count": 24,
+          "count": 25,
           "items": [
             "DA_VoidStaff",
             "DA_Morellonomicon",
@@ -558,18 +674,18 @@
           "id": "DA_Yorick19",
           "name_en": "Yorick",
           "name_de": "Yorick",
-          "count": 24,
+          "count": 25,
           "items": [
             "DA_GargoyleStoneplate",
-            "DA_WarmogsArmor",
-            "DA_SpiritVisage"
+            "DA_SpiritVisage",
+            "DA_WarmogsArmor"
           ]
         },
         {
           "id": "DA_Swain19",
           "name_en": "Swain",
           "name_de": "Swain",
-          "count": 24,
+          "count": 25,
           "items": [
             "DA_SpiritVisage",
             "DA_Evenshroud",
@@ -580,16 +696,16 @@
           "id": "DA_Smeech19",
           "name_en": "Smeech",
           "name_de": "Smeech",
-          "count": 22,
+          "count": 23,
           "items": [
             "DA_SteraksGage",
-            "DA_EdgeOfNight",
-            "DA_Bloodthirster"
+            "DA_Bloodthirster",
+            "DA_EdgeOfNight"
           ]
         }
       ],
       "augments": [],
-      "tier": "S"
+      "tier": "A"
     },
     {
       "traits": [
@@ -602,17 +718,17 @@
           "units": 4
         }
       ],
-      "games": 29,
-      "pickRate": 0.05,
-      "avgPlacement": 4.62,
-      "top4Rate": 0.52,
+      "games": 30,
+      "pickRate": 0.051,
+      "avgPlacement": 4.6,
+      "top4Rate": 0.53,
       "winRate": 0,
       "units": [
         {
           "id": "DA_Olaf19",
           "name_en": "Olaf",
           "name_de": "Olaf",
-          "count": 29,
+          "count": 30,
           "items": [
             "DA_Evenshroud",
             "DA_GuinsoosRageblade",
@@ -623,7 +739,7 @@
           "id": "DA_Taric19",
           "name_en": "Taric",
           "name_de": "Taric",
-          "count": 29,
+          "count": 30,
           "items": [
             "DA_AdaptiveHelm",
             "DA_Evenshroud"
@@ -633,7 +749,7 @@
           "id": "DA_Zac19",
           "name_en": "Zac",
           "name_de": "Zac",
-          "count": 29,
+          "count": 30,
           "items": [
             "DA_SpiritVisage",
             "DA_GargoyleStoneplate",
@@ -644,7 +760,7 @@
           "id": "DA_TwistedFate19",
           "name_en": "Twisted Fate",
           "name_de": "Twisted Fate",
-          "count": 29,
+          "count": 30,
           "items": [
             "DA_GiantSlayer",
             "DA_RabadonsDeathcap",
@@ -655,7 +771,7 @@
           "id": "DA_Pyke19",
           "name_en": "Pyke",
           "name_de": "Pyke",
-          "count": 28,
+          "count": 29,
           "items": [
             "DA_HandOfJustice",
             "DA_Bloodthirster",
@@ -666,7 +782,7 @@
           "id": "DA_Vayne19",
           "name_en": "Vayne",
           "name_de": "Vayne",
-          "count": 28,
+          "count": 29,
           "items": [
             "DA_GuinsoosRageblade",
             "DA_KrakensFury",
@@ -677,18 +793,18 @@
           "id": "DA_Yorick19",
           "name_en": "Yorick",
           "name_de": "Yorick",
-          "count": 28,
+          "count": 29,
           "items": [
             "DA_SpiritVisage",
-            "DA_GargoyleStoneplate",
-            "DA_Crownguard"
+            "DA_Evenshroud",
+            "DA_GargoyleStoneplate"
           ]
         },
         {
           "id": "DA_Graves19",
           "name_en": "Graves",
           "name_de": "Graves",
-          "count": 28,
+          "count": 29,
           "items": [
             "DA_HandOfJustice",
             "DA_Deathblade",
@@ -699,12 +815,123 @@
           "id": "DA_Gnar19",
           "name_en": "Gnar",
           "name_de": "Gnar",
-          "count": 17,
+          "count": 18,
           "items": []
         }
       ],
       "augments": [],
-      "tier": "A"
+      "tier": "B"
+    },
+    {
+      "traits": [
+        {
+          "name": "DA_KDA19",
+          "units": 15
+        },
+        {
+          "name": "DA_Seraphine19_SuperstarTrait",
+          "units": 1
+        }
+      ],
+      "games": 10,
+      "pickRate": 0.017,
+      "avgPlacement": 4.8,
+      "top4Rate": 0.4,
+      "winRate": 0.1,
+      "units": [
+        {
+          "id": "DA_Gragas19",
+          "name_en": "Gragas",
+          "name_de": "Gragas",
+          "count": 10,
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage",
+            "DA_Crownguard"
+          ]
+        },
+        {
+          "id": "DA_Lillia19",
+          "name_en": "Lillia",
+          "name_de": "Lillia",
+          "count": 10,
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_SunfireCape",
+            "DA_IonicSpark"
+          ]
+        },
+        {
+          "id": "DA_Seraphine19_Indie",
+          "name_en": "Seraphine",
+          "name_de": "Seraphine",
+          "count": 10,
+          "items": [
+            "DA_Morellonomicon",
+            "DA_VoidStaff",
+            "DA_SpearOfShojin"
+          ]
+        },
+        {
+          "id": "DA_Neeko19",
+          "name_en": "Neeko",
+          "name_de": "Neeko",
+          "count": 9,
+          "items": [
+            "DA_SpearOfShojin",
+            "DA_JeweledGauntlet",
+            "DA_VoidStaff"
+          ]
+        },
+        {
+          "id": "DA_Evelynn19",
+          "name_en": "Evelynn",
+          "name_de": "Evelynn",
+          "count": 9,
+          "items": [
+            "DA_JeweledGauntlet",
+            "DA_NashorsTooth",
+            "DA_HandOfJustice"
+          ]
+        },
+        {
+          "id": "DA_Ekko19",
+          "name_en": "Ekko",
+          "name_de": "Ekko",
+          "count": 9,
+          "items": [
+            "DA_SteadfastHeart",
+            "DA_ThiefsGloves",
+            "DA_ProtectorsVow"
+          ]
+        },
+        {
+          "id": "DA_Leona19",
+          "name_en": "Leona",
+          "name_de": "Leona",
+          "count": 8,
+          "items": []
+        },
+        {
+          "id": "DA_19_Ahri",
+          "name_en": "Ahri",
+          "name_de": "Ahri",
+          "count": 2,
+          "items": [
+            "DA_SpearOfShojin",
+            "DA_LastWhisper"
+          ]
+        },
+        {
+          "id": "DA_Kaisa19",
+          "name_en": "Kai'Sa",
+          "name_de": "Kai'Sa",
+          "count": 2,
+          "items": []
+        }
+      ],
+      "augments": [],
+      "tier": null
     },
     {
       "traits": [
@@ -717,17 +944,17 @@
           "units": 6
         }
       ],
-      "games": 22,
-      "pickRate": 0.038,
-      "avgPlacement": 5,
-      "top4Rate": 0.45,
-      "winRate": 0.14,
+      "games": 23,
+      "pickRate": 0.039,
+      "avgPlacement": 5.04,
+      "top4Rate": 0.43,
+      "winRate": 0.13,
       "units": [
         {
           "id": "DA_Qiyana19",
           "name_en": "Qiyana",
           "name_de": "Qiyana",
-          "count": 22,
+          "count": 23,
           "items": [
             "DA_HandOfJustice",
             "DA_EdgeOfNight",
@@ -738,18 +965,18 @@
           "id": "DA_Evelynn19",
           "name_en": "Evelynn",
           "name_de": "Evelynn",
-          "count": 22,
+          "count": 23,
           "items": [
             "DA_HandOfJustice",
-            "DA_JeweledGauntlet",
-            "DA_RabadonsDeathcap"
+            "DA_RabadonsDeathcap",
+            "DA_JeweledGauntlet"
           ]
         },
         {
           "id": "DA_Kennen19",
           "name_en": "Kennen",
           "name_de": "Kennen",
-          "count": 21,
+          "count": 22,
           "items": [
             "DA_TacticiansCrown",
             "DA_ThiefsGloves",
@@ -760,7 +987,7 @@
           "id": "DA_Ekko19",
           "name_en": "Ekko",
           "name_de": "Ekko",
-          "count": 21,
+          "count": 22,
           "items": [
             "DA_ThiefsGloves",
             "DA_Crownguard",
@@ -771,7 +998,7 @@
           "id": "DA_Gragas19",
           "name_en": "Gragas",
           "name_de": "Gragas",
-          "count": 19,
+          "count": 20,
           "items": [
             "DA_GargoyleStoneplate",
             "DA_WarmogsArmor",
@@ -793,7 +1020,7 @@
           "id": "DA_Aurora19",
           "name_en": "Aurora",
           "name_de": "Aurora",
-          "count": 12,
+          "count": 13,
           "items": [
             "DA_Morellonomicon",
             "DA_RedBuff",
@@ -804,7 +1031,7 @@
           "id": "DA_KSante19",
           "name_en": "K'Sante",
           "name_de": "K'Sante",
-          "count": 11,
+          "count": 12,
           "items": [
             "DA_SpearOfShojin",
             "DA_GargoyleStoneplate",
@@ -829,6 +1056,123 @@
     {
       "traits": [
         {
+          "name": "DA_TrueDamage19",
+          "units": 5
+        },
+        {
+          "name": "DA_Amumu19_UniqueTrait",
+          "units": 1
+        }
+      ],
+      "games": 10,
+      "pickRate": 0.017,
+      "avgPlacement": 5.1,
+      "top4Rate": 0.3,
+      "winRate": 0.1,
+      "units": [
+        {
+          "id": "DA_Senna19",
+          "name_en": "Senna",
+          "name_de": "Senna",
+          "count": 11,
+          "items": [
+            "DA_SpearOfShojin",
+            "DA_InfinityEdge",
+            "DA_BlueBuff"
+          ]
+        },
+        {
+          "id": "DA_Amumu19",
+          "name_en": "Amumu",
+          "name_de": "Amumu",
+          "count": 10,
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_Crownguard",
+            "DA_SpiritVisage"
+          ]
+        },
+        {
+          "id": "DA_Kennen19",
+          "name_en": "Kennen",
+          "name_de": "Kennen",
+          "count": 9,
+          "items": [
+            "DA_SunfireCape"
+          ]
+        },
+        {
+          "id": "DA_Ekko19",
+          "name_en": "Ekko",
+          "name_de": "Ekko",
+          "count": 9,
+          "items": [
+            "DA_Crownguard",
+            "DA_ThiefsGloves",
+            "DA_DragonsClaw"
+          ]
+        },
+        {
+          "id": "DA_Yasuo19",
+          "name_en": "Yasuo",
+          "name_de": "Yasuo",
+          "count": 8,
+          "items": [
+            "DA_GuinsoosRageblade",
+            "DA_LastWhisper",
+            "DA_KrakensFury"
+          ]
+        },
+        {
+          "id": "DA_Qiyana19",
+          "name_en": "Qiyana",
+          "name_de": "Qiyana",
+          "count": 7,
+          "items": [
+            "DA_Bloodthirster",
+            "DA_RabadonsDeathcap"
+          ]
+        },
+        {
+          "id": "DA_Akali_TrueDamage19",
+          "name_en": "Akali_True Damage",
+          "name_de": "Akali_True Damage",
+          "count": 6,
+          "items": [
+            "DA_RabadonsDeathcap",
+            "DA_HextechGunblade",
+            "DA_ThiefsGloves"
+          ]
+        },
+        {
+          "id": "DA_Yone19",
+          "name_en": "Yone",
+          "name_de": "Yone",
+          "count": 4,
+          "items": [
+            "DA_ThiefsGloves",
+            "DA_InfinityEdge",
+            "DA_GiantSlayer"
+          ]
+        },
+        {
+          "id": "DA_Xayah19",
+          "name_en": "Xayah",
+          "name_de": "Xayah",
+          "count": 4,
+          "items": [
+            "DA_InfinityEdge",
+            "DA_BlueBuff",
+            "DA_Deathblade"
+          ]
+        }
+      ],
+      "augments": [],
+      "tier": null
+    },
+    {
+      "traits": [
+        {
           "name": "DA_Garen19_UniqueTrait",
           "units": 1
         },
@@ -838,7 +1182,7 @@
         }
       ],
       "games": 21,
-      "pickRate": 0.036,
+      "pickRate": 0.035,
       "avgPlacement": 5.1,
       "top4Rate": 0.43,
       "winRate": 0.05,
@@ -951,20 +1295,20 @@
           "units": 1
         }
       ],
-      "games": 17,
-      "pickRate": 0.03,
-      "avgPlacement": 5.53,
-      "top4Rate": 0.29,
+      "games": 16,
+      "pickRate": 0.027,
+      "avgPlacement": 5.5,
+      "top4Rate": 0.31,
       "winRate": 0.06,
       "units": [
         {
           "id": "DA_Aurora19",
           "name_en": "Aurora",
           "name_de": "Aurora",
-          "count": 20,
+          "count": 19,
           "items": [
-            "DA_JeweledGauntlet",
             "DA_NashorsTooth",
+            "DA_JeweledGauntlet",
             "DA_RabadonsDeathcap"
           ]
         },
@@ -972,7 +1316,7 @@
           "id": "DA_Alistar19",
           "name_en": "Alistar",
           "name_de": "Alistar",
-          "count": 18,
+          "count": 17,
           "items": [
             "DA_ProtectorsVow",
             "DA_WarmogsArmor",
@@ -983,18 +1327,18 @@
           "id": "DA_Swain19",
           "name_en": "Swain",
           "name_de": "Swain",
-          "count": 17,
+          "count": 16,
           "items": [
-            "DA_IonicSpark",
             "DA_ThiefsGloves",
-            "DA_ProtectorsVow"
+            "DA_ProtectorsVow",
+            "DA_StrikersFlail"
           ]
         },
         {
           "id": "DA_Galio19",
           "name_en": "Galio",
           "name_de": "Galio",
-          "count": 17,
+          "count": 16,
           "items": [
             "DA_AdaptiveHelm",
             "DA_ThiefsGloves",
@@ -1005,7 +1349,7 @@
           "id": "DA_Pyke19",
           "name_en": "Pyke",
           "name_de": "Pyke",
-          "count": 17,
+          "count": 16,
           "items": [
             "DA_ThiefsGloves",
             "DA_Quicksilver",
@@ -1016,7 +1360,7 @@
           "id": "DA_Bard19",
           "name_en": "Bard",
           "name_de": "Bard",
-          "count": 17,
+          "count": 16,
           "items": [
             "DA_VoidStaff",
             "DA_Morellonomicon",
@@ -1027,7 +1371,7 @@
           "id": "DA_Mel19",
           "name_en": "Mel",
           "name_de": "Mel",
-          "count": 17,
+          "count": 16,
           "items": [
             "DA_VoidStaff",
             "DA_Morellonomicon",
@@ -1038,7 +1382,7 @@
           "id": "DA_Locke19",
           "name_en": "Locke",
           "name_de": "Locke",
-          "count": 17,
+          "count": 16,
           "items": [
             "DA_ThiefsGloves",
             "DA_EdgeOfNight",
@@ -1052,30 +1396,136 @@
     {
       "traits": [
         {
+          "name": "DA_Swiftstriker19",
+          "units": 3
+        }
+      ],
+      "games": 24,
+      "pickRate": 0.041,
+      "avgPlacement": 5.67,
+      "top4Rate": 0.21,
+      "winRate": 0,
+      "units": [
+        {
+          "id": "DA_Bard19",
+          "name_en": "Bard",
+          "name_de": "Bard",
+          "count": 23,
+          "items": [
+            "DA_VoidStaff",
+            "DA_Morellonomicon",
+            "DA_SpearOfShojin"
+          ]
+        },
+        {
+          "id": "DA_Galio19",
+          "name_en": "Galio",
+          "name_de": "Galio",
+          "count": 23,
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage",
+            "DA_ThiefsGloves"
+          ]
+        },
+        {
+          "id": "DA_Yorick19",
+          "name_en": "Yorick",
+          "name_de": "Yorick",
+          "count": 22,
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage",
+            "DA_ProtectorsVow"
+          ]
+        },
+        {
+          "id": "DA_Olaf19",
+          "name_en": "Olaf",
+          "name_de": "Olaf",
+          "count": 22,
+          "items": []
+        },
+        {
+          "id": "DA_Kayle19",
+          "name_en": "Kayle",
+          "name_de": "Kayle",
+          "count": 22,
+          "items": [
+            "DA_JeweledGauntlet",
+            "DA_GuinsoosRageblade",
+            "DA_StrikersFlail"
+          ]
+        },
+        {
+          "id": "DA_Swain19",
+          "name_en": "Swain",
+          "name_de": "Swain",
+          "count": 22,
+          "items": [
+            "DA_BrambleVest",
+            "DA_WarmogsArmor",
+            "DA_ZekesHerald"
+          ]
+        },
+        {
+          "id": "DA_Locke19",
+          "name_en": "Locke",
+          "name_de": "Locke",
+          "count": 22,
+          "items": [
+            "DA_EdgeOfNight",
+            "DA_ThiefsGloves",
+            "DA_HandOfJustice"
+          ]
+        },
+        {
+          "id": "DA_Mel19",
+          "name_en": "Mel",
+          "name_de": "Mel",
+          "count": 20,
+          "items": [
+            "DA_VoidStaff",
+            "DA_SpearOfShojin",
+            "DA_Morellonomicon"
+          ]
+        },
+        {
+          "id": "DA_Jax19",
+          "name_en": "Jax",
+          "name_de": "Jax",
+          "count": 3,
+          "items": []
+        }
+      ],
+      "augments": [],
+      "tier": "C"
+    },
+    {
+      "traits": [
+        {
           "name": "DA_Juggernaut19",
           "units": 4
         }
       ],
-      "games": 18,
-      "pickRate": 0.031,
-      "avgPlacement": 5.72,
-      "top4Rate": 0.11,
+      "games": 17,
+      "pickRate": 0.029,
+      "avgPlacement": 5.76,
+      "top4Rate": 0.12,
       "winRate": 0,
       "units": [
         {
           "id": "DA_Taric19",
           "name_en": "Taric",
           "name_de": "Taric",
-          "count": 18,
-          "items": [
-            "DA_Evenshroud"
-          ]
+          "count": 17,
+          "items": []
         },
         {
           "id": "DA_Zac19",
           "name_en": "Zac",
           "name_de": "Zac",
-          "count": 18,
+          "count": 17,
           "items": [
             "DA_Crownguard",
             "DA_ProtectorsVow",
@@ -1159,110 +1609,110 @@
     {
       "traits": [
         {
-          "name": "DA_Swiftstriker19",
-          "units": 3
+          "name": "DA_IonicSpark19",
+          "units": 7
+        },
+        {
+          "name": "DA_Gwen19_UniqueTrait",
+          "units": 1
         }
       ],
-      "games": 25,
-      "pickRate": 0.043,
-      "avgPlacement": 5.76,
+      "games": 10,
+      "pickRate": 0.017,
+      "avgPlacement": 5.9,
       "top4Rate": 0.2,
-      "winRate": 0,
+      "winRate": 0.1,
       "units": [
         {
-          "id": "DA_Bard19",
-          "name_en": "Bard",
-          "name_de": "Bard",
-          "count": 24,
+          "id": "DA_Gwen19",
+          "name_en": "Gwen",
+          "name_de": "Gwen",
+          "count": 11,
           "items": [
-            "DA_VoidStaff",
-            "DA_Morellonomicon",
-            "DA_SpearOfShojin"
-          ]
-        },
-        {
-          "id": "DA_Galio19",
-          "name_en": "Galio",
-          "name_de": "Galio",
-          "count": 24,
-          "items": [
-            "DA_GargoyleStoneplate",
-            "DA_SpiritVisage",
-            "DA_ThiefsGloves"
-          ]
-        },
-        {
-          "id": "DA_Yorick19",
-          "name_en": "Yorick",
-          "name_de": "Yorick",
-          "count": 23,
-          "items": [
-            "DA_GargoyleStoneplate",
-            "DA_SpiritVisage",
-            "DA_ProtectorsVow"
-          ]
-        },
-        {
-          "id": "DA_Olaf19",
-          "name_en": "Olaf",
-          "name_de": "Olaf",
-          "count": 23,
-          "items": []
-        },
-        {
-          "id": "DA_Kayle19",
-          "name_en": "Kayle",
-          "name_de": "Kayle",
-          "count": 23,
-          "items": [
-            "DA_JeweledGauntlet",
-            "DA_GuinsoosRageblade",
-            "DA_StrikersFlail"
-          ]
-        },
-        {
-          "id": "DA_Swain19",
-          "name_en": "Swain",
-          "name_de": "Swain",
-          "count": 23,
-          "items": [
-            "DA_GargoyleStoneplate",
-            "DA_BrambleVest",
-            "DA_WarmogsArmor"
-          ]
-        },
-        {
-          "id": "DA_Locke19",
-          "name_en": "Locke",
-          "name_de": "Locke",
-          "count": 23,
-          "items": [
-            "DA_EdgeOfNight",
+            "DA_AdaptiveHelm",
             "DA_ThiefsGloves",
-            "DA_HandOfJustice"
-          ]
-        },
-        {
-          "id": "DA_Mel19",
-          "name_en": "Mel",
-          "name_de": "Mel",
-          "count": 21,
-          "items": [
-            "DA_VoidStaff",
-            "DA_SpearOfShojin",
             "DA_Morellonomicon"
           ]
         },
         {
-          "id": "DA_Jax19",
-          "name_en": "Jax",
-          "name_de": "Jax",
+          "id": "DA_Elise19",
+          "name_en": "Elise",
+          "name_de": "Elise",
+          "count": 9,
+          "items": []
+        },
+        {
+          "id": "DA_Jinx19",
+          "name_en": "Jinx",
+          "name_de": "Jinx",
+          "count": 9,
+          "items": [
+            "DA_GuinsoosRageblade",
+            "DA_InfinityEdge",
+            "DA_KrakensFury"
+          ]
+        },
+        {
+          "id": "DA_Annie19",
+          "name_en": "Annie",
+          "name_de": "Annie",
+          "count": 8,
+          "items": [
+            "DA_JeweledGauntlet",
+            "DA_Crownguard",
+            "DA_ThiefsGloves"
+          ]
+        },
+        {
+          "id": "DA_Tibbers19",
+          "name_en": "Tibbers",
+          "name_de": "Tibbers",
+          "count": 8,
+          "items": [
+            "DA_ThiefsGloves",
+            "DA_HextechGunblade",
+            "DA_ArchangelsStaff"
+          ]
+        },
+        {
+          "id": "DA_Shyvana19",
+          "name_en": "Shyvana",
+          "name_de": "Shyvana",
+          "count": 8,
+          "items": [
+            "DA_SpiritVisage",
+            "DA_GargoyleStoneplate",
+            "DA_WarmogsArmor"
+          ]
+        },
+        {
+          "id": "DA_Aurora19",
+          "name_en": "Aurora",
+          "name_de": "Aurora",
+          "count": 6,
+          "items": [
+            "DA_SpearOfShojin",
+            "DA_Morellonomicon",
+            "DA_RabadonsDeathcap"
+          ]
+        },
+        {
+          "id": "DA_KSante19",
+          "name_en": "K'Sante",
+          "name_de": "K'Sante",
+          "count": 4,
+          "items": []
+        },
+        {
+          "id": "DA_Briar19",
+          "name_en": "Briar",
+          "name_de": "Briar",
           "count": 3,
           "items": []
         }
       ],
       "augments": [],
-      "tier": "C"
+      "tier": null
     },
     {
       "traits": [
@@ -1271,17 +1721,17 @@
           "units": 4
         }
       ],
-      "games": 12,
-      "pickRate": 0.021,
-      "avgPlacement": 6.58,
-      "top4Rate": 0.25,
+      "games": 11,
+      "pickRate": 0.019,
+      "avgPlacement": 6.82,
+      "top4Rate": 0.18,
       "winRate": 0,
       "units": [
         {
           "id": "DA_KSante19",
           "name_en": "K'Sante",
           "name_de": "K'Sante",
-          "count": 12,
+          "count": 11,
           "items": [
             "DA_Evenshroud",
             "DA_GargoyleStoneplate",
@@ -1292,7 +1742,7 @@
           "id": "DA_Thresh19",
           "name_en": "Thresh",
           "name_de": "Thresh",
-          "count": 12,
+          "count": 11,
           "items": [
             "DA_GargoyleStoneplate",
             "DA_SpiritVisage",
@@ -1303,25 +1753,25 @@
           "id": "DA_Lucian19",
           "name_en": "Lucian",
           "name_de": "Lucian",
-          "count": 12,
+          "count": 11,
           "items": []
         },
         {
           "id": "DA_Mel19",
           "name_en": "Mel",
           "name_de": "Mel",
-          "count": 12,
+          "count": 11,
           "items": [
             "DA_Morellonomicon",
-            "DA_VoidStaff",
-            "DA_HextechGunblade"
+            "DA_HextechGunblade",
+            "DA_VoidStaff"
           ]
         },
         {
           "id": "DA_Jhin19",
           "name_en": "Jhin",
           "name_de": "Jhin",
-          "count": 12,
+          "count": 11,
           "items": [
             "DA_InfinityEdge",
             "DA_Deathblade",
@@ -1332,7 +1782,7 @@
           "id": "DA_Galio19",
           "name_en": "Galio",
           "name_de": "Galio",
-          "count": 12,
+          "count": 11,
           "items": [
             "DA_Evenshroud",
             "DA_TitansResolve",
@@ -1343,7 +1793,7 @@
           "id": "DA_Nasus19",
           "name_en": "Nasus",
           "name_de": "Nasus",
-          "count": 12,
+          "count": 11,
           "items": [
             "DA_SpiritVisage",
             "DA_AdaptiveHelm"
@@ -1353,11 +1803,11 @@
           "id": "DA_Vladimir19",
           "name_en": "Vladimir",
           "name_de": "Vladimir",
-          "count": 12,
+          "count": 11,
           "items": [
             "DA_BlueBuff",
-            "DA_AdaptiveHelm",
-            "DA_Morellonomicon"
+            "DA_Morellonomicon",
+            "DA_AdaptiveHelm"
           ]
         },
         {
