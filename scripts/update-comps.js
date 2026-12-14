@@ -27,8 +27,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // champions.json laden und nach apiName indizieren (fehlt die Datei, bleibt die Map leer)
 function loadChampionNames() {
   const map = new Map();
+  let set = null;
   try {
     const data = JSON.parse(fs.readFileSync(CHAMPIONS_FILE, "utf8"));
+    set = data.set ?? null;
     for (const c of data.champions || []) {
       if (c.apiName) map.set(c.apiName, { en: c.en, de: c.de });
     }
@@ -36,10 +38,10 @@ function loadChampionNames() {
   } catch (e) {
     console.warn("champions.json nicht lesbar:", e.message);
   }
-  return map;
+  return { map, set };
 }
 
-const CHAMPION_NAMES = loadChampionNames();
+const { map: CHAMPION_NAMES, set: CHAMPIONS_SET } = loadChampionNames();
 
 // Fallback, solange champions.json das aktuelle Set nicht kennt:
 // DA_KSante19 -> KSante, DA_Seraphine19_Indie -> Seraphine, DA_19_Ahri -> Ahri, TFT18_Lux -> Lux
@@ -48,7 +50,28 @@ function nameFromId(id) {
     .replace(/^(DA|TFT\d*)_/, "")
     .replace(/^\d+_/, "")
     .replace(/\d+(_.*)?$/, "");
-  return s || id;
+  const specialNames = {
+    KSante: "K'Sante",
+    Kaisa: "Kai'Sa",
+    Khazix: "Kha'Zix",
+    Velkoz: "Vel'Koz",
+    Chogath: "Cho'Gath",
+    Reksai: "Rek'Sai",
+    Belveth: "Bel'Veth",
+    MonkeyKing: "Wukong",
+    DrMundo: "Dr. Mundo",
+    JarvanIV: "Jarvan IV",
+    MissFortune: "Miss Fortune",
+    TwistedFate: "Twisted Fate",
+    LeeSin: "Lee Sin",
+    MasterYi: "Master Yi",
+    AurelionSol: "Aurelion Sol",
+    TahmKench: "Tahm Kench",
+    XinZhao: "Xin Zhao",
+    Nunu: "Nunu & Willump",
+  };
+  const name = specialNames[s] || s.replace(/([a-z])([A-Z])/g, "$1 $2");
+  return name || id;
 }
 
 async function riot(url, attempt = 0) {
@@ -215,8 +238,16 @@ function detectPatch(matches) {
   }
   if (!matches.length) throw new Error("Keine Matches geladen");
 
+  const matchSet = matches[0].info.tft_set_number ?? null;
+  if (CHAMPIONS_SET != null && matchSet != null && CHAMPIONS_SET !== matchSet) {
+    console.warn(`WARNUNG: champions.json ist Set ${CHAMPIONS_SET}, die Matches sind Set ${matchSet} - Einheiten-Namen kommen aus dem Fallback, Icons/Kosten fehlen bis champions.json aktualisiert ist`);
+  } else if (CHAMPIONS_SET == null) {
+    console.warn("WARNUNG: Set-Nummer in champions.json fehlt - Set-Abgleich nicht möglich, Einheiten-Namen kommen ggf. aus dem Fallback");
+  }
+
   const data = {
     set: matches[0].info.tft_set_number ?? null,
+    championsSet: CHAMPIONS_SET,
     patch: detectPatch(matches),
     updatedAt: new Date().toISOString(),
     matches: matches.length,
