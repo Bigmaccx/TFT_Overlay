@@ -6,7 +6,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const KEY = process.env.RIOT_API_KEY;
+const KEY = (process.env.RIOT_API_KEY || "").trim().replace(/^["']|["']$/g, "");
 if (!KEY) {
   console.error("RIOT_API_KEY fehlt");
   process.exit(1);
