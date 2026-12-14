@@ -22,6 +22,15 @@ jobs:
         with:
           node-version: 20
 
+      - name: Key-Format pruefen (ohne Ausgabe des Keys)
+        env:
+          K: ${{ secrets.RIOT_API_KEY }}
+        run: |
+          echo "Laenge: ${#K} (erwartet 42)"
+          [[ "$K" == RGAPI-* ]] && echo "Beginnt mit RGAPI-: ja" || echo "Beginnt mit RGAPI-: NEIN"
+          [[ "$K" =~ [[:space:]] ]] && echo "Leerzeichen/Umbruch: JA" || echo "Leerzeichen/Umbruch: nein"
+          [[ "$K" == *'"'* || "$K" == *"="* ]] && echo "Anfuehrungszeichen oder = : JA" || echo "Anfuehrungszeichen oder = : nein"
+
       - name: Comps aktualisieren
         env:
           RIOT_API_KEY: ${{ secrets.RIOT_API_KEY }}
