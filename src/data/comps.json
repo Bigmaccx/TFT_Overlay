@@ -1,7 +1,7 @@
 {
   "set": 19,
   "patch": null,
-  "updatedAt": "2026-12-14T00:02:52.827Z",
+  "updatedAt": "2026-12-14T00:14:13.382Z",
   "matches": 70,
   "comps": [
     {
@@ -304,8 +304,8 @@
           "count": 10,
           "items": [
             "DA_BrambleVest",
-            "DA_SunfireCape",
-            "DA_ThiefsGloves"
+            "DA_GargoyleStoneplate",
+            "DA_AdaptiveHelm"
           ]
         },
         {
@@ -432,8 +432,8 @@
           "count": 12,
           "items": [
             "DA_SteadfastHeart",
-            "DA_WarmogsArmor",
-            "DA_Crownguard"
+            "DA_Crownguard",
+            "DA_WarmogsArmor"
           ]
         },
         {
@@ -921,8 +921,8 @@
           "count": 11,
           "items": [
             "DA_JeweledGauntlet",
-            "DA_HextechGunblade",
-            "DA_ArchangelsStaff"
+            "DA_ArchangelsStaff",
+            "DA_HextechGunblade"
           ]
         },
         {
@@ -1004,8 +1004,8 @@
           "count": 17,
           "items": [
             "DA_ThiefsGloves",
-            "DA_EdgeOfNight",
-            "DA_Deathblade"
+            "DA_Quicksilver",
+            "DA_EdgeOfNight"
           ]
         },
         {
@@ -1135,8 +1135,8 @@
           "name_de": "Gnar",
           "count": 14,
           "items": [
-            "DA_RedBuff",
-            "DA_LastWhisper"
+            "DA_LastWhisper",
+            "DA_RedBuff"
           ]
         },
         {
