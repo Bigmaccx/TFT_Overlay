@@ -41,14 +41,29 @@ function loadChampionNames() {
 
 const CHAMPION_NAMES = loadChampionNames();
 
-// Fallback, solange champions.json das aktuelle Set nicht kennt:
-// DA_KSante19 -> KSante, DA_Seraphine19_Indie -> Seraphine, DA_19_Ahri -> Ahri, TFT18_Lux -> Lux
+// Fallback, solange champions.json das aktuelle Set nicht kennt.
 function nameFromId(id) {
   const s = String(id || "")
     .replace(/^(DA|TFT\d*)_/, "")
     .replace(/^\d+_/, "")
     .replace(/\d+(_.*)?$/, "");
-  return s || id;
+  if (!s) return id;
+
+  const specialNames = {
+    KSante: "K'Sante",
+    Kaisa: "Kai'Sa",
+    Khazix: "Kha'Zix",
+    Velkoz: "Vel'Koz",
+    Chogath: "Cho'Gath",
+    Reksai: "Rek'Sai",
+    Belveth: "Bel'Veth",
+    Kogmaw: "Kog'Maw",
+    Nunu: "Nunu & Willump",
+    MonkeyKing: "Wukong",
+    JarvanIV: "Jarvan IV",
+    RenataGlasc: "Renata Glasc",
+  };
+  return specialNames[s] || s.replace(/([a-z0-9])([A-Z])/g, "$1 $2");
 }
 
 async function riot(url, attempt = 0) {
@@ -174,21 +189,31 @@ function extractComps(matches) {
   return comps;
 }
 
-// Patch aus game_version ("Version 18.7.123 ...") auf "18.7" kuerzen
+// Patch aus game_version bevorzugt nach "Version" und sonst an beliebiger Stelle finden.
 function parsePatch(gameVersion) {
-  const m = /(\d+\.\d+)/.exec(gameVersion || "");
+  const version = String(gameVersion || "");
+  const m = /Version\s+(\d+\.\d+)/i.exec(version) || /(\d+\.\d+)/.exec(version);
   return m ? m[1] : null;
 }
 
-// Patch über alle Matches ermitteln: häufigster Wert gewinnt
+// Patch über alle Matches ermitteln: häufigster Wert gewinnt.
+// Unbekannte Formate fallen auf die häufigste unveränderte game_version zurück.
 function detectPatch(matches) {
   const counter = new Map();
+  const rawVersions = new Map();
   for (const m of matches) {
-    const p = parsePatch(m.info.game_version);
+    const rawVersion = m.info.game_version;
+    if (rawVersion != null && String(rawVersion).trim()) {
+      const raw = String(rawVersion).trim();
+      rawVersions.set(raw, (rawVersions.get(raw) || 0) + 1);
+    }
+    const p = parsePatch(rawVersion);
     if (p) counter.set(p, (counter.get(p) || 0) + 1);
   }
   const top = topN(counter, 1);
-  return top.length ? top[0][0] : null;
+  if (top.length) return top[0][0];
+  const rawTop = topN(rawVersions, 1);
+  return rawTop.length ? rawTop[0][0] : null;
 }
 
 (async () => {
